@@ -5,13 +5,13 @@
     "value": "2/20",
     "sub": "第三人称相机跟随",
     "items": [
-      "LateUpdate 平滑跟随玩家",
-      "鼠标环绕，俯仰限 -30°~70°",
-      "WASD 按相机朝向移动",
-      "鼠标锁定，Esc 解锁"
+      "相机平滑跟随无抖动",
+      "鼠标环绕一整圈",
+      "俯仰角限制-30°~70°",
+      "WASD按相机朝向移动"
     ],
     "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-11-29T08:01:41+08:00"
+    "updated": "2026-11-30T08:01:54+08:00"
   },
   {
     "id": "test",
@@ -25,52 +25,52 @@
     "value": "实战任务 2",
     "sub": "做完 5 题再切到第 2 天变体题",
     "items": [
-      "写相机跟随脚本",
-      "改 PlayerController 方向",
-      "调俯仰角限制"
+      "搭相机跟随脚本",
+      "改PlayerController",
+      "锁定隐藏鼠标"
     ],
-    "updated": "2026-11-29T08:01:41+08:00"
+    "updated": "2026-11-30T08:01:54+08:00"
   },
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-11-29T08:01:41+08:00",
+    "updated": "2026-11-30T08:01:54+08:00",
     "items": [
       {
-        "title": "DeepSeekMath-V2 开源达IMO金牌",
-        "summary": "DeepSeek 以 Apache 2.0 开源 6850 亿参数数学模型，IMO 2025 解出 5/6，Putnam 2024 得 118/120，并用验证器让模型自我检查证明。",
-        "source": "AI Weekly",
-        "url": "https://aiweekly.co/alerts/deepseek-ships-math-v2-first-open-weight-imo-gold-model"
+        "title": "Gemini 4 Carbon 全面开放",
+        "summary": "谷歌将 Gemini 4 Carbon 向开发者与消费者开放，主打多步编码与科研推理；优惠价 11 月 30 日截止，12 月 1 日起输入/输出价翻倍。",
+        "source": "DEV Community（引谷歌博客）",
+        "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-november-30-2026-gemini-4-carbon-opens-wide-cursor-agents-go-multiplayer-and-1d1k"
       },
       {
-        "title": "DeepMind发布“人类第一考”基准",
-        "summary": "HFE 用简单题测可靠性：顶级模型单次准确率96%以上，但要求16次全对时 GPT-6.2 Astra 仅92.4%，Claude Opus 5.5 为63%。",
-        "source": "MLQ.ai",
-        "url": "https://mlq.ai/news/deepminds-humanitys-first-exam-top-ai-models-stumble-on-easy-tasks/"
+        "title": "Cursor 云端智能体支持多人协作",
+        "summary": "团队成员可在 Slack、Linear、GitHub 等处共同驱动同一个云端 agent，以团队服务账号运行，并保留各人的权限与提交署名。",
+        "source": "DEV Community（引 Cursor 更新日志）",
+        "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-november-30-2026-gemini-4-carbon-opens-wide-cursor-agents-go-multiplayer-and-1d1k"
       },
       {
-        "title": "美芯片限制拖慢中国AI实验室",
-        "summary": "路透称算力新规与反蒸馏措施让智谱 GLM-5.5 延期，月之暗面的大版本间隔可能拉长到一年以上。",
-        "source": "AI Pro Playbook（引路透）",
-        "url": "https://aiproplaybook.com/top-ai-stories/2026-11-28"
+        "title": "Anthropic 将 API 核心改写为 Rust",
+        "summary": "Messages API 从 Python 迁至 Rust，单请求 CPU 降约 70%、首 token 延迟中位数缩短约 20%；靠与旧版并行比对线上流量才把匹配率拉到 99.6%。",
+        "source": "BYOBot",
+        "url": "https://byobot.ai/ai-news/all-things-agentic-november-30-2026"
       },
       {
-        "title": "日本拟对无视政府命令的AI企业处罚",
-        "summary": "日本草案将让 AI 促进法有强制力，外国开发商也在涵盖范围；Nikkei 称罚款最高1亿日元，法案目标2027年国会。",
-        "source": "AI Pro Playbook",
-        "url": "https://aiproplaybook.com/top-ai-stories/2026-11-28"
+        "title": "蚂蚁开源 Ling-3.2-air",
+        "summary": "MIT 协议，总参数 124B、每 token 仅激活约 5.5B，支持文本/图像/视频，面向工具调用型 agent；性能数字为官方自测。",
+        "source": "BYOBot",
+        "url": "https://byobot.ai/ai-news/all-things-agentic-november-30-2026"
       },
       {
-        "title": "Unity资源库向AI代理开放",
-        "summary": "Unity 的 Asset Library 插件可只导入包内单个资源，配套 CLI 支持 Claude Code 等代理调用，目前仍属实验性。",
-        "source": "Indie Tooling",
-        "url": "https://indietooling.com/posts/unity-unreal-agents-asset-library"
+        "title": "Character.AI 聊天记录拍卖遭围堵",
+        "summary": "破产重组计划要拍卖逾 2100 万账号的对话记录，42 个州总检察长联手反对；拍卖定于 12 月 1 日，唯一披露的买家背景不明。",
+        "source": "BYOBot",
+        "url": "https://byobot.ai/ai-news/all-things-agentic-november-30-2026"
       },
       {
-        "title": "Unity 6.7 LTS 与 Unity 7 路线图",
-        "summary": "6.7 LTS 以2D和UI为主；Unity 7 带来 CoreCLR、ECS for All、热重载，预计2027年Q1发布，12月进入beta。",
-        "source": "Indie Tooling",
-        "url": "https://indietooling.com/posts/unity-6-7-lts-unity-7-roadmap"
+        "title": "Unity 6000.6.11f1 发布",
+        "summary": "11 月 26 日发布，大场景下 Hierarchy 响应改善并新增 Update Time Budget（默认 0.5ms），修复多项 DX12 崩溃；仍有 2 个已知阻塞问题。",
+        "source": "Unity Releases",
+        "url": "https://unityreleases.com/releases/6000.6.11f1"
       }
     ]
   }
