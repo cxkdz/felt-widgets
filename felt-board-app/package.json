@@ -4,10 +4,13 @@
   "description": "毛毡板桌面 - Electron 版",
   "main": "main.js",
   "scripts": {
-    "start": "node scripts/launch.cjs --no-sandbox"
+    "start": "node scripts/launch.cjs --no-sandbox",
+    "test": "node --test test/*.test.cjs",
+    "dist:win": "node scripts/build-installer.cjs"
   },
   "devDependencies": {
-    "electron": "33.4.11"
+    "electron": "33.4.11",
+    "electron-builder": "24.13.3"
   },
   "dependencies": {
     "koffi": "^2.9.0",

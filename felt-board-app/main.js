@@ -12,6 +12,9 @@ const fs = require("fs");
 const crypto = require("crypto");
 const http = require("http");
 const os = require("node:os");
+const { getRuntimePaths, getLauncherShortcut } = require("./runtime-paths");
+const RUNTIME_PATHS = getRuntimePaths();
+const LAUNCHER_SHORTCUT = getLauncherShortcut();
 
 const SELFTEST = process.argv.includes("--selftest");
 
@@ -28,15 +31,16 @@ const SELFTEST = process.argv.includes("--selftest");
 // 这样之后锁返回 false 才真的等于“已有实例在跑”，静默退出才是对的。
 // ══════════════════════════════════════════════
 function ensureUserData() {
-  const def = app.getPath("userData");
+  const def = RUNTIME_PATHS.userData || app.getPath("userData");
   try {
     fs.mkdirSync(def, { recursive: true });
     const t = path.join(def, ".write-test");
     fs.writeFileSync(t, "x");
     fs.unlinkSync(t);
+    if (RUNTIME_PATHS.installed) app.setPath("userData", def);
     return { dir: def, portable: false };
   } catch (e) {
-    const alt = path.join(__dirname, ".userdata");
+    const alt = RUNTIME_PATHS.fallbackUserData;
     try { fs.mkdirSync(alt, { recursive: true }); } catch {}
     try { app.setPath("userData", alt); } catch {}
     return { dir: alt, portable: true, err: e.code };
@@ -52,7 +56,7 @@ if (!gotLock) {
   // 到这里 userData 已确定可写 → 锁失败只能是“真有实例”；
   // 已有实例会收到 second-instance 并 pin()，就是用户看到的反馈。
   try {
-    fs.appendFileSync(path.join(__dirname, "run-error.log"),
+    fs.appendFileSync(RUNTIME_PATHS.logFile,
       new Date().toISOString() + " second instance, exiting. userData=" + UD.dir + "\n");
   } catch {}
   app.quit();
@@ -67,7 +71,7 @@ function start() {
   const PREVIEW_TOP_TIMEOUT = 60 * 1000;   // 前置预览最长 60s → 自动回桌面（防"盖满屏"事故复发）
   const WATCHDOG_MS = 3000;
 
-  const RENDERER_DIR    = path.join(__dirname, "renderer");
+  const RENDERER_DIR    = RUNTIME_PATHS.rendererDir;
   const LAYOUT_FILE     = path.join(RENDERER_DIR, "layout.json");
   const MAPDATA_DIR     = path.join(RENDERER_DIR, "mapdata");
   const MAP_PHOTOS_FILE = path.join(MAPDATA_DIR, "photo-map.json");
@@ -75,8 +79,8 @@ function start() {
   const PHOTO_DIR       = path.join(RENDERER_DIR, "photos");
   const LYRICS_DIR      = path.join(RENDERER_DIR, "lyrics");
   const MYWIDGETS_DIR   = path.join(require("os").homedir(), ".mywidgets");   // AI 推送小组件：~/.mywidgets/*.json
-  const AI_REMOTE_FILE  = path.join(__dirname, "ai-remote.json");            // 本地接口令牌/端口（独立文件，不与 settings.json 混写）
-  const SETTINGS_FILE   = path.join(__dirname, "settings.json");
+  const AI_REMOTE_FILE  = path.join(RUNTIME_PATHS.configDir, "ai-remote.json"); // 本地接口令牌/端口（独立文件，不与 settings.json 混写）
+  const SETTINGS_FILE   = path.join(RUNTIME_PATHS.configDir, "settings.json");
   const TRAY_ICO        = path.join(__dirname, "assets", "tray.ico");
 
   let win = null, inputOverlay = null, tray = null, watchdog = null, previewTimer = null;
@@ -133,7 +137,7 @@ function start() {
     ].join(" ");
     if (detail === lastDesktopLayerStatus) return;
     lastDesktopLayerStatus = detail;
-    try { fs.appendFileSync(path.join(__dirname, "run-error.log"), new Date().toISOString() + " desktop-layer-request: " + detail + "\n"); } catch {}
+    try { fs.appendFileSync(RUNTIME_PATHS.logFile, new Date().toISOString() + " desktop-layer-request: " + detail + "\n"); } catch {}
   }
   async function requestDesktopLayer(mode, regions = [], point = null) {
     if (!desktopLayerUrl || !desktopLayerToken) return { ok: false, mode, attached: false, reason: "bridge-unavailable" };
@@ -405,7 +409,7 @@ function start() {
       syncWindowFocusability();
       clearInterval(wallpaperRevealTimer); wallpaperRevealTimer = null;
       void wallpaperClient.request("close");
-      try { fs.appendFileSync(path.join(__dirname, "run-error.log"), "renderer gone: " + JSON.stringify(d) + "\n"); } catch {}
+      try { fs.appendFileSync(RUNTIME_PATHS.logFile, "renderer gone: " + JSON.stringify(d) + "\n"); } catch {}
     });
     win.webContents.on("did-start-loading", () => {
       wallpaperImmersive = false; wallpaperViewActive = false; editFocusRequested = false;
@@ -507,12 +511,9 @@ function start() {
     const dirs = [
       { dir: app.getPath("desktop"), label: "桌面" },
       { dir: path.join(require("os").homedir()), label: "主目录" },
-      { dir: __dirname, label: "应用目录" }
+      { dir: RUNTIME_PATHS.dataDir, label: RUNTIME_PATHS.installed ? "数据目录" : "应用目录" }
     ];
-    const target = path.join(process.env.WINDIR || "C:\\Windows", "System32", "wscript.exe");
-    const shortcutArgs = '//nologo "' + path.join(__dirname, "start.vbs") + '"';
-    const cwd = __dirname;
-    const icon = path.join(__dirname, "assets", "tray.ico");
+    const { target, cwd, icon, args: shortcutArgs } = LAUNCHER_SHORTCUT;
     const errs = [];
     let i = 0;
     const tryOne = () => {
@@ -1258,7 +1259,7 @@ function start() {
             },
           },
           { label: "端口 " + aiRemote.port + "（只听 127.0.0.1）", enabled: false },
-          { label: "令牌文件 ai-remote.json（应用目录）", enabled: false },
+          { label: "令牌文件 ai-remote.json（" + (RUNTIME_PATHS.installed ? "用户数据目录" : "应用目录") + "）", enabled: false },
           { label: "重置令牌", click: () => { aiRemote.token = crypto.randomBytes(24).toString("hex"); saveAIRemote(); try { tray.displayBalloon({ title: "毛毡板 · AI 推送", content: "令牌已重置，旧令牌立即失效" }); } catch {} } },
         ],
       },
@@ -1294,23 +1295,19 @@ function start() {
     startAIRemotePolling();               // HTTPS JSON 远程源（每 5 分钟轮询）
     systemMedia.start();                 // Windows SMTC 会话 → 播放器跟随模式
     if (!SELFTEST) createTray();
-    // 桌面快捷方式与 start.cmd 共用隐藏 Node 启动入口；旧快捷方式也更新。
-    try {
+    // 开发态修复旧快捷方式；安装态由安装器管理，尊重用户不创建快捷方式的选择。
+    if (!RUNTIME_PATHS.installed) try {
       const lnk = path.join(app.getPath("desktop"), "毛毡板.lnk");
       {
         const shortcutOK = shell.writeShortcutLink(lnk, fs.existsSync(lnk) ? "update" : "create", {
-          target: path.join(process.env.WINDIR || "C:\\Windows", "System32", "wscript.exe"),
-          args: '//nologo "' + path.join(__dirname, "start.vbs") + '"',
-          cwd: __dirname,
-          icon: path.join(__dirname, "assets", "tray.ico"),
-          description: "毛毡板桌面（双击启动，无 SmartScreen 确认）"
+          ...LAUNCHER_SHORTCUT,
         });
         if (!shortcutOK) throw new Error("Unable to create or update desktop launcher shortcut");
         console.log("[shortcut] updated launcher:", lnk);
       }
     } catch (e) {
       console.error("[shortcut] FAILED:", e.message);
-      try { fs.appendFileSync(path.join(__dirname, "run-error.log"), new Date().toISOString() + " shortcut fail: " + (e && e.message) + "\n"); } catch {}
+      try { fs.appendFileSync(RUNTIME_PATHS.logFile, new Date().toISOString() + " shortcut fail: " + (e && e.message) + "\n"); } catch {}
     }
     if (previewTop) setPreviewTop(true);
 
@@ -1348,12 +1345,12 @@ function start() {
         pathChecks, pathOk,
         ok: !!(r1.ok && r2.ok && photos.length > 0 && pathOk),
       };
-      try { fs.writeFileSync(path.join(__dirname, "selftest.log"), JSON.stringify(out, null, 1), "utf-8"); } catch {}
+      try { fs.writeFileSync(RUNTIME_PATHS.selfTestLogFile, JSON.stringify(out, null, 1), "utf-8"); } catch {}
       app.quit();
     }
   }).catch(e => {
-    try { fs.appendFileSync(path.join(__dirname, "run-error.log"), String((e && e.stack) || e) + "\n"); } catch {}
-    if (SELFTEST) { try { fs.writeFileSync(path.join(__dirname, "selftest.log"), JSON.stringify({ ok: false, error: String(e) }, null, 1), "utf-8"); } catch {} }
+    try { fs.appendFileSync(RUNTIME_PATHS.logFile, String((e && e.stack) || e) + "\n"); } catch {}
+    if (SELFTEST) { try { fs.writeFileSync(RUNTIME_PATHS.selfTestLogFile, JSON.stringify({ ok: false, error: String(e) }, null, 1), "utf-8"); } catch {} }
     app.quit();
   });
 }

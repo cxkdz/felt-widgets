@@ -1,0 +1,23 @@
+毛毡板桌面 1.0.0 — Windows x64
+
+将 FeltBoard-Setup-1.0.0-x64.exe 发给对方即可。需要 64 位 Windows 10 或 Windows 11。
+安装包包含 Node.js、Electron 和自包含音乐辅助程序；对方不需要配置开发环境。
+
+1. 双击安装程序，选择安装位置；默认仅为当前用户安装。
+2. 安装完成后，从桌面“毛毡板桌面”或开始菜单 FeltBoard 启动。
+3. 在系统托盘右键毛毡板图标可以进入交互模式或退出。
+4. 照片、布局、配置、缓存位于当前用户 LocalLow\FeltBoard 文件夹。
+   常见位置：%USERPROFILE%\AppData\LocalLow\FeltBoard
+   升级或卸载保留这些个人数据。
+5. 从 Windows 设置“已安装的应用”卸载毛毡板桌面。
+
+此版本没有代码签名证书，Windows 可能显示“未知发布者”或信誉提示。
+仅在确认文件来自你信任的发送者并核对 SHA256SUMS.txt 后运行。
+
+第一次打开不包含开发者照片、个人布局、接口密钥或远程卡片订阅。
+请使用右下角“＋”导入自己的照片。地图中通过城市便签导入照片。
+Wallpaper Engine 场景播放需要对方自行安装 Wallpaper Engine；基础照片墙不需要它。
+系统音乐功能取决于音乐软件是否提供 Windows 媒体会话。
+台湾地图当前仅含省级轮廓，尚无内部县市细分。
+
+项目源码：https://github.com/cxkdz/felt-widgets

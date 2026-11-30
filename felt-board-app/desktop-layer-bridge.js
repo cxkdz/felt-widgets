@@ -320,7 +320,10 @@ function createDesktopLayerBridge({ native = createWindowsNative(), token = cryp
   function logOnce(key, message) {
     if (key === lastLogged) return;
     lastLogged = key;
-    try { fs.appendFileSync(path.join(__dirname, "run-error.log"), new Date().toISOString() + " desktop-bridge: " + message + "\n"); } catch {}
+    try {
+      const logFile = process.env?.FELT_DATA_DIR ? require("./runtime-paths").getRuntimePaths().logFile : path.join(__dirname, "run-error.log");
+      fs.appendFileSync(logFile, new Date().toISOString() + " desktop-bridge: " + message + "\n");
+    } catch {}
   }
 
   function clearInputOverlay() {

@@ -27,7 +27,7 @@ function validBody(body) {
 
 async function createWallpaperBroker({ library, controller, token = crypto.randomBytes(32).toString("hex") } = {}) {
   if (!/^[a-f0-9]{64}$/.test(token)) throw new Error("Invalid wallpaper broker token");
-  library ||= require("./wallpaper-library").createWallpaperLibrary({ configPath: path.join(__dirname, "wallpaper-library.json") });
+  library ||= require("./wallpaper-library").createWallpaperLibrary({ configPath: require("./runtime-paths").getRuntimePaths().wallpaperConfigFile });
   controller ||= require("./wallpaper-native").createWallpaperNative();
   let closed = false, loaded = false, refreshPromise = null;
   const sockets = new Set();

@@ -1,0 +1,32 @@
+Felt Board desktop distribution
+
+This package includes these third-party components. Their respective licenses apply.
+
+Electron 33.4.11 (MIT and Chromium third-party licenses)
+  runtime/electron/LICENSE; runtime/electron/LICENSES.chromium.html
+  https://github.com/electron/electron
+
+Node.js (MIT and bundled third-party components)
+  runtime/node-LICENSE.txt
+  https://nodejs.org/
+
+Koffi (MIT)
+  app/node_modules/koffi/LICENSE.txt
+  https://github.com/Koromix/koffi
+
+windows-media-sessions 1.0.3 (MIT; self-contained .NET 8 backend)
+  app/node_modules/windows-media-sessions/LICENSE
+  https://github.com/Gyom03/windows-media-sessions
+
+Apache ECharts 5.5.0 and ECharts GL 2.0.9
+  licenses/echarts-LICENSE.txt; licenses/echarts-gl-LICENSE.txt
+  https://github.com/apache/echarts
+  https://github.com/ecomfe/echarts-gl
+
+The self-contained Felt Media Bridge bundles the Microsoft .NET runtime.
+  licenses/dotnet-LICENSE.txt; licenses/dotnet-THIRD-PARTY-NOTICES.txt
+  https://github.com/dotnet/runtime
+
+NSIS installer software (zlib/libpng license)
+  licenses/nsis-COPYING.txt
+  https://nsis.sourceforge.io/

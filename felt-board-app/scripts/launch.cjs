@@ -9,7 +9,7 @@ const { createDesktopLayerBridge } = require("../desktop-layer-bridge");
 async function launch(args = process.argv.slice(2), { spawnProcess = spawn, createBroker = createMediaBroker, createWallpaperService = createWallpaperBroker, createDesktopService = createDesktopLayerBridge } = {}) {
   if (process.versions.electron) throw new Error("请使用已安装的 Node.js 启动 scripts/launch.cjs。");
   const root = path.resolve(__dirname, "..");
-  const electron = path.join(root, "node_modules", "electron", "dist", "electron.exe");
+  const electron = process.env.FELT_ELECTRON_EXE || path.join(root, "node_modules", "electron", "dist", "electron.exe");
   if (!fs.existsSync(electron)) throw new Error("未找到 Electron，请检查毛毡板安装目录。");
   const broker = await createBroker();
   let wallpapers = null;

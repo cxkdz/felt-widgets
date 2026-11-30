@@ -3,30 +3,23 @@
 把 Windows 桌面变成一块挂在木框里的毛毡板：拍立得照片、晴天娃娃、歌词纸带、热点资讯卡、便签。
 所有部件**可拖动、可删除、可添加**，位置自动记忆。Electron 应用，窗口自动沉底到所有普通窗口之下（保留鼠标交互），与 GlassBoard 的 Dock/时钟/天气组件完美互补。
 
-## 从源码安装
+## Windows 安装包
 
-在 Windows 上安装 Node.js 和 npm 后，进入本目录执行：
+可分发的安装文件为 `dist/FeltBoard-Setup-1.0.0-x64.exe`，适用于 Windows 10/11 的 x64 电脑。安装包带有 Node.js、Electron 和自包含音乐辅助程序，收件人无需安装开发环境。安装后从桌面「毛毡板桌面」或开始菜单 FeltBoard 启动；在系统托盘菜单退出。
+
+安装版的个人照片、布局、接口配置与缓存独立保存在当前用户的 `LocalLow/FeltBoard`，常见路径为 `%USERPROFILE%/AppData/LocalLow/FeltBoard`；升级或卸载保留个人数据。安装包不含开发者的照片、布局、令牌、媒体库、远程卡片订阅或验证截图。Wallpaper Engine 的场景播放仍需收件人自行安装该软件。
+
+安装程序尚未进行代码签名，Windows 可能显示未知发布者或信誉提示。分发时同时提供 `dist/SHA256SUMS.txt` 与 `dist/安装说明.txt`。
+
+开发者重建安装包需在 Windows x64 安装 Node.js、npm 和 .NET 9 SDK，然后执行：
 
 ```powershell
 npm ci
+npm run dist:win
 ```
 
-系统音乐播放/暂停、切歌和受支持的进度控制需要原生辅助程序。安装 .NET 9 SDK 后，在本目录构建 Windows x64 版本：
+构建脚本通过源码白名单组装离线运行环境、编译自包含媒体辅助程序及隐藏式原生启动器，再生成支持选择安装目录、快捷方式和卸载的当前用户 NSIS 安装包。卸载仅删除构建清单中的程序文件；不递归清空安装目录或用户数据。
 
-```powershell
-dotnet publish native/system-media/Felt.MediaBridge.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o native/system-media/control
-npm start
-```
-
-原生程序的其他构建选项见 `native/system-media/README.md`。请通过 `npm start` 或 `start.cmd` 启动，以同时运行桌面输入、媒体与壁纸辅助服务。
-
-运行自动测试：
-
-```powershell
-node --test test/*.test.cjs
-```
-
-本仓库仅发布源码与通用资源。照片、布局、接口令牌、媒体库配置和缓存在本机使用时生成；下文引用的 `verification/` 验收记录和截图保留在开发机器上，不随源码发布。仓库根目录的 `widgets.json` 是独立卡片源，本应用如需订阅，可在本机 `ai-remote.json` 中配置其 HTTPS 地址。
 ## 启动
 
 **双击桌面「毛毡板」快捷方式或 `start.cmd`** 即可。启动入口会：
@@ -35,7 +28,7 @@ node --test test/*.test.cjs
 2. 传入 `--no-sandbox` —— **本机必需**：Electron 沙箱初始化会以 `STATUS_BREAKPOINT (0x80000003)` 直接崩溃，窗口都建不出来。
 3. 由已安装的 Node.js 启动本次应用专用的媒体辅助进程；本机的 Electron 权限低于网易云，辅助进程使拖动进度能真正传达给网易云。仅监听本机随机端口、使用一次性令牌，只接受跳转当前歌曲，随应用退出关闭。
 
-启动成功后托盘会弹一次提示，Node 控制台隐藏。启动错误见 `run-error.log`；未找到 Node.js 时会显示提示。从源码部署时需先安装 Node.js 并执行 `npm ci`。
+启动成功后托盘会弹一次提示，Node 控制台隐藏。启动错误见 `run-error.log`；未找到 Node.js 时会显示提示。本机已安装 Node.js，无需额外安装。
 
 或在终端：`npm start`（等价于 `node scripts/launch.cjs --no-sandbox`）。直接运行 Electron 会缺少网易云进度辅助进程，界面会提示改用正常启动入口。
 
