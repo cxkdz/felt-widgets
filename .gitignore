@@ -1,0 +1,28 @@
+# Dependencies and build outputs
+**/node_modules/
+**/bin/
+**/obj/
+/felt-board-app/native/system-media/control/
+/felt-board-app/native/system-media/publish/
+
+# Local runtime data, credentials, media, and diagnostics
+**/.userdata/
+**/verification/
+**/.netease-refresh-test-*/
+/felt-board-app/ai-remote.json
+/felt-board-app/settings.json
+/felt-board-app/wallpaper-library.json
+/felt-board-app/renderer/layout.json
+/felt-board-app/renderer/mapdata/photo-map.json
+/felt-board-app/renderer/photos/
+/felt-board-app/renderer/lyrics/
+/felt-board-app/renderer/aiwidgets-fallback/
+/felt-board-app/HANDOFF.md
+*.log
+*.out
+*.bak
+*.bak-*
+.env
+.env.*
+*.pem
+*.key

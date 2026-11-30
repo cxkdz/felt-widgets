@@ -1,0 +1,4145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Felt Board 毛毡板桌面</title>
+<style>
+  :root {
+    --fw: 3vmin;               /* 实木外框宽度 */
+    --felt: #877d6f;           /* 灰驼色毛毡（参考实体毛毡板） */
+    --felt-dark: #2e2822;
+    --wood-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='140'%3E%3Cfilter id='w1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.09' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w1)'/%3E%3C/svg%3E");
+    --wood-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='1200'%3E%3Cfilter id='w2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.09 0.006' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w2)'/%3E%3C/svg%3E");
+    --paper: #f7f3ea;
+    --note: #f2d98c;
+    --card: rgba(46, 40, 34, 0.72);
+    --ink: #4a4238;
+    --pin-red: #c0392b;
+    --pin-blue: #2e6da4;
+    --pin-yellow: #d4a017;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: #221709;      /* 框后暗色背板/墙 */
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    cursor: default;
+    user-select: none;
+  }
+
+  /* ── 毛毡板本体：嵌在木框里的毛毡片 ── */
+  .felt {
+    position: fixed; inset: var(--fw); border-radius: 0.8vmin;
+    overflow: hidden; pointer-events: none;
+    background:
+      radial-gradient(ellipse 75% 62% at 50% 38%, rgba(255, 246, 228, 0.10), transparent 62%),
+      var(--felt);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.35), 0 2px 10px rgba(0,0,0,0.45);
+  }
+  .noise-hi, .fuzz, .fuzz2, .holes, .noise-lo, .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .noise-hi {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    opacity: 0.19; mix-blend-mode: overlay;
+  }
+  /* 绒面起伏：各向同性 fractalNoise + 轻模糊 = 毛茸茸而非编织纹 */
+  .fuzz {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='fz'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' seed='5'/%3E%3CfeGaussianBlur stdDeviation='0.5'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fz)'/%3E%3C/svg%3E");
+    background-size: 300px 300px;
+    opacity: 0.68; mix-blend-mode: soft-light;
+  }
+  /* 毛尖闪：超细高频绒毛反光 */
+  .fuzz2 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='9'/%3E%3CfeGaussianBlur stdDeviation='0.3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f2)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    opacity: 0.13; mix-blend-mode: overlay;
+  }
+  .holes {
+    background-image: radial-gradient(rgba(30, 24, 16, 0.42) 0.9px, transparent 1.4px);
+    background-size: 8px 8px;
+    opacity: 0.11; mix-blend-mode: multiply;
+  }
+  .noise-lo {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    background-size: 700px 700px;
+    opacity: 0.12; mix-blend-mode: soft-light;
+  }
+  .vignette {
+    background: radial-gradient(ellipse 75% 62% at 50% 40%, rgba(255, 246, 228, 0.05), transparent 62%);
+    box-shadow: inset 0 0 13vmin rgba(24, 19, 13, 0.4);
+  }
+
+  /* ── 毛毡四边：先"沉在框内"的内投影，再"微微卷起"的暗缝/卷唇/落影 ── */
+  .curl {
+    position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background:
+      linear-gradient(180deg, rgba(12,8,4,.42) 0, rgba(12,8,4,.14) 1.1vmin, transparent 2.6vmin),
+      linear-gradient(0deg,   rgba(12,8,4,.34) 0, transparent 2.2vmin),
+      linear-gradient(90deg,  rgba(12,8,4,.36) 0, transparent 2.4vmin),
+      linear-gradient(270deg, rgba(12,8,4,.36) 0, transparent 2.4vmin),
+      linear-gradient(180deg, rgba(26,18,10,.55) 0, rgba(255,247,232,.17) 0.8vmin, rgba(255,247,232,.04) 1.5vmin, rgba(24,16,9,.30) 2.8vmin, transparent 4.6vmin),
+      linear-gradient(0deg,   rgba(26,18,10,.55) 0, rgba(255,247,232,.09) 0.8vmin, rgba(24,16,9,.34) 2.8vmin, transparent 4.6vmin),
+      linear-gradient(90deg,  rgba(26,18,10,.55) 0, rgba(255,247,232,.12) 0.8vmin, rgba(24,16,9,.28) 2.8vmin, transparent 4.4vmin),
+      linear-gradient(270deg, rgba(26,18,10,.55) 0, rgba(255,247,232,.07) 0.8vmin, rgba(24,16,9,.32) 2.8vmin, transparent 4.4vmin),
+      radial-gradient(9vmin 9vmin at 0 0,        rgba(22,14,8,.20), transparent 68%),
+      radial-gradient(9vmin 9vmin at 100% 0,     rgba(22,14,8,.20), transparent 68%),
+      radial-gradient(9vmin 9vmin at 0 100%,     rgba(22,14,8,.24), transparent 68%),
+      radial-gradient(9vmin 9vmin at 100% 100%,  rgba(22,14,8,.24), transparent 68%);
+  }
+
+  /* ── 实木外框 + 螺丝 ── */
+  .fbar { position: fixed; z-index: 40; pointer-events: none; }
+  .ft { top:0; left:0; right:0; height: var(--fw);
+    background-image: var(--wood-h), linear-gradient(180deg, #6d4b2a 0%, #52341a 55%, #36210f 100%);
+    background-size: 1200px 140px, 100% 100%;
+    box-shadow: inset 0 2px 3px rgba(255,232,196,.20), inset 0 -3px 7px rgba(0,0,0,.55), inset 3px 0 4px rgba(0,0,0,.35), inset -3px 0 4px rgba(0,0,0,.35); }
+  .fb { bottom:0; left:0; right:0; height: var(--fw);
+    background-image: var(--wood-h), linear-gradient(180deg, #4d3118 0%, #38220e 60%, #221304 100%);
+    background-size: 1200px 140px, 100% 100%;
+    box-shadow: inset 0 -2px 3px rgba(255,232,196,.10), inset 0 4px 8px rgba(0,0,0,.6), inset 3px 0 4px rgba(0,0,0,.35), inset -3px 0 4px rgba(0,0,0,.35); }
+  .fl { top:0; bottom:0; left:0; width: var(--fw);
+    background-image: var(--wood-v), linear-gradient(90deg, #644527 0%, #4a2e15 60%, #2f1c0a 100%);
+    background-size: 140px 1200px, 100% 100%;
+    box-shadow: inset 2px 2px 3px rgba(255,232,196,.15), inset -3px 0 7px rgba(0,0,0,.5); }
+  .fr { top:0; bottom:0; right:0; width: var(--fw);
+    background-image: var(--wood-v), linear-gradient(270deg, #644527 0%, #4a2e15 60%, #2f1c0a 100%);
+    background-size: 140px 1200px, 100% 100%;
+    box-shadow: inset -2px 2px 3px rgba(255,232,196,.15), inset 3px 0 7px rgba(0,0,0,.5); }
+  .screw { position: fixed; z-index: 41; pointer-events: none;
+    width: 1.1vmin; height: 1.1vmin; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e8e2d4, #8a8375 55%, #464036);
+    box-shadow: 0 1px 2px rgba(0,0,0,.65), inset 0 -1px 2px rgba(0,0,0,.45); }
+  .screw::after { content:""; position:absolute; left:16%; right:16%; top:44%; height:12%;
+    background: rgba(28,22,14,.85); border-radius: 2px; transform: rotate(var(--sa, 35deg)); }
+
+  /* ── 木夹子（照片/纸品用，替代圆图钉）── */
+  .clip {
+    position: absolute; top: -16px; left: 50%; margin-left: -7px;
+    width: 14px; height: 30px; border-radius: 3px 3px 2px 2px;
+    background: linear-gradient(90deg, #77572f 0%, #c59d64 36%, #e2bf88 50%, #b3874e 68%, #6b4d28 100%);
+    box-shadow: 0 3px 5px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,240,210,.5);
+    transform: rotate(var(--ct, -2deg)); z-index: 6;
+  }
+  .clip::before { content:""; position:absolute; left:-2px; right:-2px; top:11px; height:4px;
+    background: linear-gradient(180deg, #e2ddd2, #8b8578 55%, #d5cfc3);
+    border-radius: 2px; box-shadow: 0 1px 1px rgba(0,0,0,.4); }
+  .clip::after { content:""; position:absolute; left:50%; top:20px; bottom:2px; width:2px; margin-left:-1px;
+    background: rgba(48,30,14,.7); border-radius: 1px; }
+
+  /* ── 图钉 ── */
+  .pin {
+    position: absolute; top: -7px; left: 50%; margin-left: -7px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #fff8 0 18%, transparent 42%), var(--pin-c, var(--pin-red));
+    box-shadow: 0 3px 4px rgba(0,0,0,0.45), inset -1px -2px 3px rgba(0,0,0,0.35);
+    z-index: 5;
+  }
+
+  /* ── 照片（独立部件，#photoWall 仅作全屏定位层）── */
+  #photoWall { position: absolute; inset: 0; pointer-events: none; }
+  .polaroid {
+    position: absolute; pointer-events: auto;
+    width: 210px;                    /* 每张照片宽度由 JS 按层级设定 */
+    background: linear-gradient(180deg, #fbf7ee 0%, #f3ecdc 100%);
+    padding: 12px 12px 32px;
+    box-shadow: 0 10px 18px rgba(0,0,0,0.34), 0 2px 4px rgba(0,0,0,0.26);
+    transform: rotate(var(--rot, 0deg));
+  }
+  .polaroid .ph { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #d8d2c6; position: relative; }
+  .polaroid .ph img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: center; will-change: transform; }
+  .polaroid .cap {
+    position: absolute; left: 0; right: 0; bottom: 8px;
+    text-align: center; font-size: clamp(11px, 0.9vw, 16px);
+    color: var(--ink); font-family: "KaiTi", "STKaiti", cursive;
+  }
+  /* 双击改字时：允许选中文字，给个浅底提示正在编辑 */
+  .polaroid .cap[contenteditable="true"] {
+    user-select: text; outline: none; cursor: text;
+    background: rgba(255,253,245,.82); border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgba(138,111,66,.25);
+  }
+  .polaroid img { cursor: pointer; }
+  .polaroid { transform: rotate(var(--rot, 0deg)) scale(var(--s, 1)); }
+  /* 缩放手柄：左下角青玉旋钮，拖远=放大 拖近=缩小 */
+  .scale-h {
+    position: absolute; left: -13px; bottom: -13px;
+    width: 26px; height: 26px; border-radius: 50%; z-index: 8;
+    cursor: nwse-resize; display: grid; place-items: center;
+    font-size: 14px; font-style: normal; color: #2c4234;
+    background: radial-gradient(circle at 35% 30%, #e4ecdf, #8fae83 58%, #4e6a52);
+    box-shadow: 0 2px 6px rgba(0,0,0,.45), 0 0 0 2px rgba(255,253,245,.6), inset 0 1px 1px rgba(255,255,255,.55);
+    opacity: 0; transition: opacity .18s, transform .18s;
+  }
+  .item:hover > .scale-h, .item.desktop-hover > .scale-h, body.edit .scale-h { opacity: 1; }
+  .item:hover > .scale-h:hover { transform: scale(1.12); }
+  /* 自由旋转手柄：照片下方黄铜旋钮，悬停浮现 */
+  .rot-h {
+    position: absolute; left: 50%; bottom: -30px; margin-left: -11px;
+    width: 22px; height: 22px; border-radius: 50%; z-index: 8;
+    cursor: grab; display: grid; place-items: center;
+    font-size: 12px; color: #3f2d12; font-style: normal;
+    background: radial-gradient(circle at 35% 30%, #f0dcae, #b3874e 62%, #6b4d28);
+    box-shadow: 0 2px 5px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,242,214,.55);
+    opacity: 0; transition: opacity .18s;
+  }
+  .polaroid:hover .rot-h, .polaroid.desktop-hover .rot-h, body.edit .rot-h { opacity: 1; }
+  .rot-h:active { cursor: grabbing; }
+
+  /* ── 和纸胶带：胶带是有功能的固定件，不是装饰贴纸 ── */
+  .tape {
+    position: absolute; width: 5.2em; height: 1.7em; z-index: 6; pointer-events: none;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.15) 0 6px, transparent 6px 12px),
+      linear-gradient(180deg, rgba(240,214,150,.92), rgba(228,196,128,.88));
+    box-shadow: 0 2px 3px rgba(0,0,0,.30);
+    opacity: .95;
+  }
+  .tape.tl { left: -3.2em; top: -.7em; transform: rotate(-38deg); }
+  .tape.tr { right: -3.2em; top: -.7em; transform: rotate(38deg); }
+
+  /* ── 热点资讯：一封平贴在毛毡上的手写信 ── */
+  .news-card {
+    position: absolute; width: 20%; min-width: 272px; max-width: 352px;
+    pointer-events: auto;
+    background: linear-gradient(180deg, #fdf8ec 0%, #f6ecd6 86%, #eeddbd 100%);
+    color: #3d4d75;                                   /* 钢笔蓝黑 */
+    padding: 1.05em 1.35em 1.2em;
+    transform: rotate(var(--rot, -1.8deg)) scale(var(--s, 1));
+    box-shadow: 0 8px 16px rgba(0,0,0,.32), 0 2px 4px rgba(0,0,0,.22);
+  }
+  .news-card .tape { width: 58px; height: 18px; }
+  .news-card .tape.tl { left: -22px; top: -7px; }
+  .news-card .tape.tr { right: -22px; top: -7px; }
+  .news-card .nc-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .news-card h2 {
+    font-size: 17px; font-weight: 700; color: #a13528;
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    display: flex; align-items: center; gap: .5em;
+  }
+  .news-card h2::before {
+    content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 32% 30%, #fff8, transparent 45%), var(--pin-red);
+    box-shadow: 0 2px 3px rgba(0,0,0,.35);
+  }
+  .news-card .nc-action {
+    flex: none; border: 1px solid #cfbb98; border-radius: 5px; padding: 4px 8px;
+    background: rgba(255,253,245,.55); color: #6a4b2b; font: inherit; font-size: 12px;
+    cursor: pointer;
+  }
+  .news-card .nc-action:hover:not(:disabled) { background: #fff8e8; color: #a13528; }
+  .news-card .nc-action:disabled { opacity: .7; cursor: wait; }
+  .news-card .nc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  #newsList { max-height: min(310px, 38vh); overflow: auto; overscroll-behavior: contain; }
+  .news-card li { list-style: none; border-bottom: 1px solid rgba(90,110,150,.19); }
+  .news-card .nc-title {
+    color: #33436a; font-size: 13px; font-weight: 600; line-height: 1.5;
+    padding: 7px 3px; overflow-wrap: anywhere;
+  }
+  .news-card summary { cursor: pointer; }
+  .news-card summary:hover { color: #a13528; }
+  .news-card .nc-detail {
+    padding: 0 3px 8px 15px; color: #443c31;
+    font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line;
+  }
+  .news-card .nc-source {
+    color: #625748; margin-top: 5px; font-size: 11px;
+  }
+  .news-card .nc-copy {
+    margin-top: 5px;
+  }
+  .news-card .nc-meta {
+    margin-top: 8px; color: #625748; font-size: 11px; line-height: 1.5;
+  }
+
+  /* ── 便签（可拖动部件）── */
+  #stickyZone { position: absolute; inset: 0; pointer-events: none; }
+  .sticky {
+    position: absolute; pointer-events: auto;
+    width: 12vw; min-width: 150px; max-width: 230px; aspect-ratio: 1;
+    display: grid; place-items: center;
+    background: linear-gradient(180deg, #f6e3a1 0%, var(--note) 100%);
+    box-shadow: 0 7px 14px rgba(0,0,0,0.38);
+    padding: 1.4em 1.1em; color: #5c4d22;
+    font-size: clamp(13px, 1vw, 17px); line-height: 1.9;
+    font-family: "KaiTi", "STKaiti", cursive;
+    transform: rotate(var(--tilt, 0deg)) scale(var(--s, 1));
+    clip-path: polygon(0 4%, 3% 0, 100% 2%, 99% 100%, 1% 98%);
+  }
+  .sticky .txt { width: 100%; max-height: 100%; overflow: auto; text-align: center; white-space: pre-wrap; }
+  .sticky .scale-h { left: 7px; bottom: 7px; }   /* clip-path 会裁掉外部，放内部 */
+
+  /* ── 晴天娃娃（右上，动漫风）── */
+  #teruZone { position: absolute; inset: 0; pointer-events: none; }
+  .teru {
+    position: absolute; top: 0; width: 0;   /* 零宽容器：子元素以中轴对齐 */
+    pointer-events: auto;
+    display: flex; flex-direction: column; align-items: center;
+    transform-origin: top center;
+    scale: var(--s, 1);                     /* 缩放用独立属性，不与摆动动画的 rotate 冲突 */
+    animation: teruSway var(--dur, 4.4s) ease-in-out var(--dl, 0s) infinite alternate;
+  }
+  .teru .scale-h { left: -30px; top: 38%; }
+  .teru .nail { width: 0.85em; height: 0.85em; border-radius: 50%; z-index: 3;
+    background: radial-gradient(circle at 35% 30%, #d8cdb4, #6b6152 72%);
+    box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .teru .rope { width: 0.2em; height: var(--rope, 60px); z-index: 2;
+    background: linear-gradient(90deg, #c3b69b, #877c66); }
+  .teru .head {
+    position: relative; width: 4.6em; height: 4.4em; margin-top: -0.25em; z-index: 2;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #ffffff 0%, #f4efe4 55%, #d9d2c0 100%);
+    box-shadow: 0 0.3em 0.6em rgba(0,0,0,.3), inset -0.4em -0.6em 1em rgba(140,125,95,.3);
+  }
+  .teru .eye { position: absolute; top: 40%; width: 0.95em; height: 0.55em;
+    border: 0.16em solid #5a4a38; border-bottom: none;
+    border-radius: 1em 1em 0 0; }               /* ∧∧ 闭眼笑 */
+  .teru .eye.l { left: 21%; } .teru .eye.r { right: 21%; }
+  .teru .blush { position: absolute; top: 57%; width: 0.95em; height: 0.5em;
+    border-radius: 50%; background: rgba(242,146,132,.55); filter: blur(0.1em); }
+  .teru .blush.l { left: 12%; } .teru .blush.r { right: 12%; }
+  .teru .mouth { position: absolute; top: 59%; left: 50%; margin-left: -0.4em;
+    width: 0.8em; height: 0.45em;
+    border: 0.16em solid #5a4a38; border-top: none;
+    border-radius: 0 0 1em 1em; }               /* ω 微笑 */
+  .teru .skirt {
+    position: relative; margin-top: -0.75em; width: 6.4em; height: 4.8em; z-index: 1;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 1.15em, rgba(96,78,54,.10) 1.15em calc(1.15em + 1px)),
+      linear-gradient(100deg, #ffffff 0%, #f1ebdd 52%, #d3cbb7 100%);
+    clip-path: polygon(29% 0, 71% 0, 97% 100%, 3% 100%);
+    filter: drop-shadow(0 0.3em 0.35em rgba(0,0,0,.3));
+    transform-origin: top center;
+    animation: skirtSway var(--dur, 4.4s) ease-in-out calc(var(--dl, 0s) - 0.3s) infinite alternate;
+  }
+  .sparkle { position: absolute; pointer-events: none;
+    background: #fff6dd;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    animation: twinkle 2.6s ease-in-out infinite; }
+  .sparkle.s1 { top: 4.5%; left: 84.5%; width: 22px; height: 22px; }
+  .sparkle.s2 { top: 24%; left: 77%; width: 14px; height: 14px; animation-delay: -1.3s; }
+  @keyframes teruSway { from { rotate: var(--amp2, -4deg); } to { rotate: var(--amp, 4deg); } }
+  @keyframes skirtSway { from { rotate: -2deg; } to { rotate: 2deg; } }
+  @keyframes twinkle { 0%, 100% { opacity: 0.12; scale: 0.5; } 50% { opacity: 0.9; scale: 1; } }
+
+  /* ── 自由区小物（右下）── */
+  .mini-card {
+    position: absolute; width: 200px;
+    background: linear-gradient(180deg, #fbf7ee 0%, #f3ecdc 100%);
+    padding: 12px 12px 30px;
+    box-shadow: 0 10px 18px rgba(0,0,0,0.34), 0 2px 4px rgba(0,0,0,0.26);
+    transform: rotate(2.4deg) scale(var(--s, 1));
+  }
+  .mini-card img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #d8d2c6; }
+  .mini-card .cap { position: absolute; left: 0; right: 0; bottom: 7px; text-align: center; font-size: clamp(10px, 0.8vw, 14px); color: var(--ink); font-family: "KaiTi", cursive; }
+
+  /* ── MP3 播放器：钉在毡上的复古随身听 ── */
+  #mp3 {
+    position: absolute; pointer-events: auto;
+    width: 280px; padding: 13px 14px 14px; border-radius: 19px;
+    border: 1px solid rgba(255,253,244,.7);
+    background: linear-gradient(160deg, #fffaf0 0%, #eae1ce 64%, #d6c9af 100%);
+    transform: rotate(var(--rot, -1.4deg)) scale(var(--s, 1));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(120,100,70,.2),
+      0 14px 26px rgba(0,0,0,.38), 0 3px 6px rgba(0,0,0,.28);
+  }
+  #mp3 .tape.tc { left: 50%; top: -.8em; margin-left: -2.6em; transform: rotate(-2deg); }
+  .mp3-brand { padding: 0 4px 8px; color: #8c7c5f; font: 8px/1.1 Consolas, monospace; letter-spacing: .2em; }
+  .mp3-screen {
+    position: relative; border-radius: 10px; padding: 12px 11px 10px;
+    background: linear-gradient(160deg, #29392f 0%, #17251d 100%);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.65), inset 0 0 24px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.5);
+    color: #d7e6cf; overflow: hidden;
+  }
+  .mp3-screen::before {   /* LCD 扫描线 */
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: repeating-linear-gradient(180deg, rgba(0,0,0,.065) 0 1px, transparent 1px 3px);
+  }
+  .mp3-screen::after {    /* 玻璃斜向反光 */
+    content: ""; position: absolute; top: -30%; left: -20%; width: 45%; height: 160%;
+    background: linear-gradient(100deg, rgba(255,255,255,.10), rgba(255,255,255,0) 60%);
+    transform: rotate(14deg); pointer-events: none; z-index: 1; opacity: .45;
+  }
+  .ms-top, .ms-transport { position: relative; z-index: 3; }
+  .ms-top { display: grid; grid-template-columns: auto minmax(0,1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 4px 8px; min-height: 44px; padding-bottom: 10px; margin-bottom: 7px; border-bottom: 1px solid rgba(201,224,196,.12); }
+  .ms-cover { display: none; grid-column: 1; grid-row: 1 / 3; width: 44px; height: 44px; object-fit: cover; border-radius: 5px; background: rgba(0,0,0,.25); box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  .ms-top.has-cover .ms-badge { display: none !important; }
+  .ms-mode {
+    all: unset; grid-column: 3; grid-row: 1 / 3; cursor: pointer; font-size: 9px; color: #c8d4b8;
+    border: 1px solid rgba(200,212,184,.35); border-radius: 4px; padding: 3px 5px;
+    letter-spacing: .03em; line-height: 1.3;
+  }
+  .ms-mode:hover { color: #f2f8ea; border-color: rgba(230,245,220,.8); }
+  .ms-mode:focus-visible { outline: 1px solid #d4e4c9; outline-offset: 1px; }
+  .ms-title {
+    grid-column: 2; grid-row: 1; min-width: 0; font-size: 13px; line-height: 1.45; font-weight: 600; letter-spacing: .03em;
+    color: #eef7e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ms-transport { display: flex; align-items: center; gap: 9px; margin-top: 7px; padding-top: 9px; border-top: 1px solid rgba(201,224,196,.12); }
+  .ms-time { flex: none; font-size: 9.5px; color: rgba(215,230,207,.75); font-family: Consolas, monospace; white-space: nowrap; }
+  .ms-retry { all: unset; flex: none; cursor: pointer; font-size: 9px; line-height: 1.4; color: #d4e4c9; border: 1px solid rgba(200,212,184,.3); border-radius: 3px; padding: 1px 4px; white-space: nowrap; }
+  .ms-retry[hidden] { display: none; }
+  .ms-retry:hover { border-color: rgba(230,245,220,.75); color: #f2f8ea; }
+  .ms-retry:disabled { opacity: .5; cursor: default; }
+  .ms-retry:focus-visible { outline: 1px solid #d4e4c9; outline-offset: 2px; }
+  .ms-badge {
+    font-size: 9.5px; color: #ff9d7a; border: 1px solid rgba(255,157,122,.65);
+    border-radius: 3px; padding: 0 4px; transform: rotate(4deg);
+    display: none; grid-column: 1; grid-row: 1 / 3; letter-spacing: .08em;
+  }
+  .ms-meta {
+    grid-column: 2; grid-row: 2; min-width: 0; font-size: 9px; line-height: 1.4;
+    color: rgba(215,230,207,.58); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #lpList li.lp-empty { color: rgba(215,230,207,.56); font-size: 10px; padding: 0 9px; }
+  #lpList:has(.lp-empty) { display: grid; place-items: center; min-height: 140px; }
+  .mk:disabled { opacity: .38; cursor: default; filter: saturate(.35); }
+  .mk:disabled:active { transform: none; }
+  .mk.control-pending { position: relative; opacity: .75; }
+  .mk.control-pending svg { opacity: .2; }
+  .mk.control-pending::after {
+    content: ""; position: absolute; width: 15px; height: 15px; border-radius: 50%;
+    border: 2px solid rgba(107,90,62,.22); border-top-color: #6b5a3e;
+    animation: mp3-command-spin .7s linear infinite;
+  }
+  @keyframes mp3-command-spin { to { transform: rotate(360deg); } }
+  .ms-bar { flex: 1; min-width: 36px; height: 24px; position: relative; border-radius: 3px; }
+  .ms-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 4px; background: rgba(215,230,207,.16); border-radius: 2px; }
+  #msProg { position: absolute; top: 10px; display: block; height: 4px; width: 0%; background: #9fd08a; border-radius: 2px; pointer-events: none; }
+  .ms-seek { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
+  .ms-seek::-webkit-slider-runnable-track { height: 4px; background: transparent; }
+  .ms-seek::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 10px; height: 10px; margin-top: -3px; border-radius: 50%; background: #cfedba; box-shadow: 0 0 0 2px rgba(22,42,27,.8); }
+  .ms-seek:hover::-webkit-slider-thumb, .ms-seek:focus-visible::-webkit-slider-thumb { background: #f0ffe2; box-shadow: 0 0 0 3px rgba(180,216,158,.2); }
+  .ms-seek:focus-visible { outline: 1px solid rgba(207,237,186,.65); outline-offset: 1px; border-radius: 4px; }
+  .ms-seek:disabled { cursor: not-allowed; }
+  .ms-seek:disabled::-webkit-slider-thumb { opacity: .35; }
+  .ms-bar.seek-pending { opacity: .65; }
+  /* LCD 里的歌词 */
+  #lpList li { color: rgba(215,230,207,.35); }
+  #lpList li.near { color: rgba(215,230,207,.72); }
+  #lpList li.on {
+    color: #edffdf; font-weight: 600;
+    text-shadow: 0 0 8px rgba(180,255,150,.22);
+  }
+  /* 实体按键 */
+  .mp3-keys { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 12px; }
+  .mk {
+    all: unset; cursor: pointer; width: 39px; height: 39px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 28%, #fffdf6 0%, #e8dfcc 45%, #c8bca4 100%);
+    box-shadow: 0 3px 5px rgba(90,70,45,.45), 0 1px 1px rgba(255,255,255,.6), inset 0 -2px 3px rgba(120,100,70,.28);
+    transition: box-shadow .15s, transform .15s;
+  }
+  .mk:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(90,70,45,.4), inset 0 2px 4px rgba(120,100,70,.35);
+  }
+  .mk svg { width: 15px; height: 15px; fill: #6b5a3e; pointer-events: none; }
+  #lpPlay svg { width: 18px; height: 18px; }
+  .mk-main { width: 48px; height: 48px; }
+  #lpList { position: relative; list-style: none; transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1); padding: 0; will-change: transform; }
+  #lpList li {
+    min-height: 29px; padding: 4px 6px; line-height: 1.55;
+    font-size: 13px; text-align: center; white-space: normal; overflow-wrap: anywhere;
+    transition: color 0.3s;
+    font-family: "KaiTi", "STKaiti", cursive;
+  }
+  .lp-window { height: 140px; overflow: hidden; position: relative; isolation: isolate; z-index: 2; contain: paint; mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
+  .lp-window.plain-lyrics { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #7d9275 transparent; mask-image: none; }
+  .lp-window.plain-lyrics #lpList { padding-top: .4em; transition: none; will-change: auto; }
+  .lp-window.plain-lyrics #lpList li { height: auto; line-height: 1.7; white-space: normal; overflow: visible; color: rgba(215,230,207,.8); }
+
+  /* ── 足迹地图入口：牛皮纸行李牌，钉在照片墙上方 ── */
+  #mapTag {
+    position: absolute; left: 4%; top: 4.2%; z-index: 5; pointer-events: auto;
+    border: 1px solid rgba(120,90,40,.4); border-radius: 4px;
+    padding: .42em .95em .5em 1.55em; cursor: pointer;
+    background: linear-gradient(180deg, #f0dfb9 0%, #e2cb96 100%);
+    font-family: "KaiTi", "STKaiti", cursive; font-size: clamp(14px, 1.05vw, 17px);
+    color: #5a4222; letter-spacing: .16em;
+    box-shadow: 0 5px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,250,230,.6);
+    transform: rotate(-2.6deg);
+    transition: transform .18s;
+  }
+  #mapTag:hover { transform: rotate(-2.6deg) translateY(-2px) scale(1.03); }
+  #mapTag::before {   /* 行李牌穿孔 */
+    content: ""; position: absolute; left: .5em; top: 50%; width: 7px; height: 7px;
+    margin-top: -3.5px; border-radius: 50%;
+    background: #877d6f; box-shadow: inset 0 0 0 1.6px #6b5638, 0 0 0 2px rgba(60,45,20,.28);
+  }
+  #mapTag::after {    /* 小红钉 */
+    content: ""; position: absolute; top: -5px; right: 8px; width: 11px; height: 11px; border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #fff8 0 18%, transparent 42%), var(--pin-red);
+    box-shadow: 0 2px 3px rgba(0,0,0,.4);
+  }
+
+  /* ── 幕后舞台：毛毡板拉开后露出的暗墙 + 3D 地图面板（带透视，面板从下方升起）── */
+  #mapStage {
+    position: fixed; inset: var(--fw); z-index: 44; display: none;
+    align-items: center; justify-content: center;
+    perspective: 1250px; perspective-origin: 50% 58%;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% 42%, rgba(96,66,34,.4), transparent 72%),
+      linear-gradient(180deg, #241708 0%, #170e05 100%);
+  }
+  #mapStage.open { display: flex; }
+  /* 落地影：地图"升起"时脚下同步展开的影子，强化从毡板下方升出的立体感 */
+  #mapShadow {
+    position: absolute; left: 50%; bottom: 3.2%; width: min(1000px, 74%); height: 30px;
+    transform: translateX(-50%) scale(.5); opacity: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,.62), transparent 66%);
+    filter: blur(5px); border-radius: 50%;
+    transition: opacity .55s .18s, transform .8s .1s cubic-bezier(.19,.8,.26,1);
+  }
+  #mapStage.risen #mapShadow { opacity: 1; transform: translateX(-50%) scale(1); }
+  body.map-open #quickPhoto, body.map-open #editToggle, body.map-open #editBar { display: none !important; }
+
+  .map-panel {
+    position: relative; width: 94%; height: 92%;
+    background: linear-gradient(180deg, #f8f2e3 0%, #f1e7d0 100%);
+    border-radius: 10px; padding: 0 0 10px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.4);
+    display: flex; flex-direction: column;
+    opacity: 0;
+    /* 升起：沉在毡板下方、上缘后仰 → 绕底边立起落到眼前 */
+    transform: translateY(13vh) rotateX(17deg) scale(.92);
+    transform-origin: 50% 100%;
+    transition: opacity .6s .1s, transform .85s .1s cubic-bezier(.19,.8,.26,1);
+    will-change: transform, opacity;
+  }
+  .map-panel.in { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+  .map-panel .tape { width: 64px; height: 20px; }
+  .map-panel .tape.tl { left: -27px; top: -9px; }
+  .map-panel .tape.tr { right: -27px; top: -9px; }
+  .map-panel .pin { top: -6px; left: 50%; margin-left: -7px; }
+  .mp-head { display: flex; align-items: center; gap: 12px; padding: 13px 20px 8px; }
+  .mp-title { font-family: "KaiTi", "STKaiti", cursive; font-size: clamp(16px, 1.3vw, 20px); font-weight: 700; color: #6b4a26; letter-spacing: .16em; white-space: nowrap; }
+  #mpBack {
+    all: unset; cursor: pointer; font-family: "KaiTi", cursive; font-size: 13px; color: #8a6f42;
+    padding: 3px 11px; border: 1px solid rgba(138,111,66,.5); border-radius: 8px; flex: none;
+  }
+  #mpBack:hover { background: rgba(138,111,66,.12); }
+  #mpBack[hidden] { display: none; }   /* all:unset 会清掉 hidden 的 display:none，需补回 */
+  .mp-hint { flex: 1; text-align: right; font-size: clamp(10px, .78vw, 12px); color: rgba(74,66,56,.6); }
+  .mp-close {
+    all: unset; cursor: pointer; width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(180deg, #b0442c, #8e3421); color: #fff; font-size: 16px;
+    display: grid; place-items: center; flex: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .mp-close:hover { filter: brightness(1.15); }
+  #mapChart { flex: 1; min-height: 0; transition: transform .45s cubic-bezier(.6,0,.75,.35), opacity .45s ease; will-change: transform, opacity; }
+  #mapChart canvas { outline: none; }
+  /* 地图数据加载失败时的可见提示（以前只 console.warn，界面一片空白） */
+  #mapError {
+    position: absolute; left: 0; right: 0; top: 52px; bottom: 10px; z-index: 3;
+    display: grid; place-content: center; text-align: center;
+    padding: 2.2em; gap: .5em;
+    background: linear-gradient(180deg, #f8f2e3 0%, #f1e7d0 100%);
+    font-family: "KaiTi", "STKaiti", cursive; color: #6b4a26;
+    font-size: clamp(12px, 1vw, 15px); line-height: 1.9;
+  }
+  #mapError[hidden] { display: none; }
+  #mapError b { font-size: 1.15em; letter-spacing: .08em; }
+  #mapError code { background: rgba(107,74,38,.12); padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: .92em; }
+  #mapErrorDetail { margin-top: .8em; font-size: .78em; color: rgba(74,66,56,.45); word-break: break-all; }
+
+  /* 城市弹窗：贴在面板右侧的便签 */
+  .mp-pop {
+    position: absolute; right: 18px; bottom: 18px; width: 252px;
+    background: linear-gradient(180deg, #fdf7e8 0%, #f3e9d2 100%);
+    border-radius: 10px; padding: 12px 12px 12px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+    display: flex; flex-direction: column; gap: 8px;
+    transform: rotate(1.2deg);
+  }
+  .mp-pop[hidden] { display: none; }   /* display:flex 会盖掉 UA 的 [hidden]，需显式压回 */
+  .mp-pop .tape { width: 52px; height: 16px; top: -8px; left: 50%; margin-left: -26px; transform: rotate(-1.5deg); }
+  .mpp-head { display: flex; align-items: center; justify-content: space-between; }
+  .mpp-head b { font-family: "KaiTi", cursive; font-size: 15px; color: #5a4222; letter-spacing: .1em; }
+  #mppClose {
+    all: unset; cursor: pointer; width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(176,68,44,.85); color: #fff; font-size: 12px;
+    display: grid; place-items: center;
+  }
+  /* 照片堆：多张时默认收成一小摞（带随手撒的歪斜），点击展开成一字排开 */
+  .mpp-stack { position: relative; height: 108px; flex: none; cursor: pointer; }
+  .mpp-stack.flat { cursor: default; }
+  .mpp-track { position: absolute; inset: 0; }
+  .mpp-stack .th {
+    position: absolute; left: 50%; top: 50%; width: 74px;
+    transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) rotate(var(--rr, 0deg));
+    transition: transform .5s cubic-bezier(.3,1.25,.35,1);
+  }
+  .mpp-stack.spread .th { transform: translate(calc(-50% + var(--sx, 0px)), -50%) rotate(0deg); }
+  .mpp-stack .th:hover { z-index: 99 !important; }
+  .mpp-stack:not(.spread):not(.flat) .th:hover {
+    transform: translate(calc(-50% + var(--tx,0px)), calc(-50% + var(--ty,0px) - 9px)) rotate(var(--rr,0deg)) scale(1.12);
+  }
+  .mpp-stack.spread .th:hover { transform: translate(calc(-50% + var(--sx,0px)), calc(-50% - 10px)) scale(1.1); }
+  .mpp-stack img {
+    width: 74px; height: 74px; object-fit: cover; display: block;
+    border: 2px solid #fffdf5; border-radius: 4px; background: #ddd4c2;
+    box-shadow: 0 5px 12px rgba(0,0,0,.32);
+  }
+  .mpp-stack .th button {
+    position: absolute; top: -7px; right: -7px; width: 17px; height: 17px; border-radius: 50%;
+    border: none; background: #b0442c; color: #fff; font-size: 11px; line-height: 15px;
+    cursor: pointer; display: none;
+  }
+  .mpp-stack .th:hover button, .mpp-stack .th.desktop-hover button { display: block; }
+  .mpp-hint { flex: none; font-size: 11px; color: rgba(74,66,56,.55); text-align: center; font-family: "KaiTi", cursive; letter-spacing: .06em; }
+  .mpp-empty {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 12px; color: rgba(74,66,56,.5); text-align: center;
+    font-family: "KaiTi", cursive; line-height: 1.7;
+  }
+  .mpp-add {
+    all: unset; cursor: pointer; text-align: center; padding: 7px; border-radius: 8px;
+    font-size: 13px; color: #eadfc6; letter-spacing: .12em;
+    font-family: "KaiTi", "STKaiti", cursive;
+    background: linear-gradient(180deg, #5c4526, #3a2a15);
+    box-shadow: 0 2px 5px rgba(0,0,0,.3);
+  }
+  .mpp-add:hover { filter: brightness(1.18); }
+
+  /* ── 毛毡幕布：两片与毡面纹理完全一致的半板，拉开露出地图 ── */
+  .shutter {
+    position: fixed; top: var(--fw); bottom: var(--fw);
+    width: calc(50% - var(--fw)); z-index: 65;
+    display: none; pointer-events: none; overflow: hidden;
+    transition: transform .78s cubic-bezier(.6, .04, .24, 1);
+    will-change: transform;
+  }
+  .shutter.l { left: var(--fw);
+    background: radial-gradient(ellipse 75% 62% at 0% 38%, rgba(255,246,228,.10), transparent 62%), var(--felt); }
+  .shutter.r { right: var(--fw);
+    background: radial-gradient(ellipse 75% 62% at 100% 38%, rgba(255,246,228,.10), transparent 62%), var(--felt); }
+  body.map-open .shutter { display: block; }
+  body.map-opened .shutter.l { transform: translateX(-104%); }
+  body.map-opened .shutter.r { transform: translateX(104%); }
+  /* 幕布边缘：外侧沿用整板卷边，内侧是"切口"细缝（未拉开时是一道隐约的裂线） */
+  .shutter.l .curl { background:
+    linear-gradient(180deg, rgba(12,8,4,.42) 0, rgba(12,8,4,.14) 1.1vmin, transparent 2.6vmin),
+    linear-gradient(0deg,   rgba(12,8,4,.34) 0, transparent 2.2vmin),
+    linear-gradient(90deg,  rgba(26,18,10,.55) 0, rgba(255,247,232,.12) 0.8vmin, rgba(24,16,9,.28) 2.8vmin, transparent 4.4vmin),
+    linear-gradient(270deg, rgba(20,13,6,.5) 0, rgba(255,247,232,.16) 2px, rgba(24,16,9,.22) 6px, transparent 12px),
+    radial-gradient(9vmin 9vmin at 0 0,      rgba(22,14,8,.20), transparent 68%),
+    radial-gradient(9vmin 9vmin at 0 100%,   rgba(22,14,8,.24), transparent 68%),
+    radial-gradient(6vmin 6vmin at 100% 0,   rgba(22,14,8,.12), transparent 68%),
+    radial-gradient(6vmin 6vmin at 100% 100%, rgba(22,14,8,.12), transparent 68%); }
+  .shutter.r .curl { background:
+    linear-gradient(180deg, rgba(12,8,4,.42) 0, rgba(12,8,4,.14) 1.1vmin, transparent 2.6vmin),
+    linear-gradient(0deg,   rgba(12,8,4,.34) 0, transparent 2.2vmin),
+    linear-gradient(270deg, rgba(26,18,10,.55) 0, rgba(255,247,232,.12) 0.8vmin, rgba(24,16,9,.28) 2.8vmin, transparent 4.4vmin),
+    linear-gradient(90deg,  rgba(20,13,6,.5) 0, rgba(255,247,232,.16) 2px, rgba(24,16,9,.22) 6px, transparent 12px),
+    radial-gradient(9vmin 9vmin at 100% 0,  rgba(22,14,8,.20), transparent 68%),
+    radial-gradient(9vmin 9vmin at 100% 100%, rgba(22,14,8,.24), transparent 68%),
+    radial-gradient(6vmin 6vmin at 0 0,     rgba(22,14,8,.12), transparent 68%),
+    radial-gradient(6vmin 6vmin at 0 100%,  rgba(22,14,8,.12), transparent 68%); }
+
+  /* ── 编辑模式：拖动 / 删除 / 添加 ── */
+  .item .del {
+    position: absolute; top: -9px; right: -9px; z-index: 30;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: none; padding: 0; cursor: pointer;
+    background: #b0442c; color: #fff; font-size: 13px; line-height: 19px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.45);
+    display: none;
+  }
+  .item .del:hover { background: #d05038; }
+  body.edit .item .del { display: block; }
+  .item:hover > .del, .item.desktop-hover > .del { display: block; }   /* 不进编辑模式也能删：鼠标移上去就出 × */
+  body.edit .item { outline: 1px dashed rgba(255,250,235,.4); outline-offset: 5px; }
+  .sticky .del { top: 5px; right: 5px; }   /* 便签被 clip-path 裁剪，钉在内部 */
+  .sticky .txt[contenteditable="true"] { user-select: text; outline: none; cursor: text; }
+  .item { touch-action: none; }
+  .item.is-manipulating, .item.is-manipulating * { cursor: grabbing !important; }
+  [contenteditable="plaintext-only"], [contenteditable="true"] { user-select: text; cursor: text; touch-action: auto; }
+  [contenteditable="plaintext-only"] { outline: 1px dashed rgba(138,111,66,.65); outline-offset: 2px; }
+  .wg-todo-box { padding: 0; background: transparent; }
+  .wg-todo-add { border: 0; background: none; text-align: left; font: inherit; }
+  #quickPhoto, #editToggle, #editBar {
+    translate: var(--desktop-controls-x, 0px) var(--desktop-controls-y, 0px);
+  }
+  #editToggle {
+    position: fixed; right: calc(var(--fw) + 12px); bottom: calc(var(--fw) + 12px); z-index: 70;
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(0,0,0,.4);
+    background: linear-gradient(180deg, #5c4526, #3a2a15); color: #eadfc6;
+    font-size: 16px; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,235,200,.25);
+  }
+  #editToggle:hover { background: linear-gradient(180deg, #6d5330, #46331b); }
+  #editBar {
+    position: fixed; right: calc(var(--fw) + 12px); bottom: calc(var(--fw) + 58px); z-index: 70;
+    display: none; flex-direction: column; gap: 5px;
+  }
+  body.edit #editBar { display: flex; }
+  #editBar button {
+    all: unset; cursor: pointer; text-align: center;
+    padding: 5px 12px; border-radius: 9px; font-size: 12px; color: #eadfc6;
+    background: rgba(40, 28, 14, 0.88); border: 1px solid rgba(0,0,0,.35);
+    box-shadow: 0 2px 6px rgba(0,0,0,.4);
+  }
+  #editBar button:hover { background: rgba(70, 50, 26, 0.92); }
+
+  /* ── 部件库：桌面小组件 ── */
+  .widget {
+    position: absolute; pointer-events: auto;
+    width: 230px;
+    background: linear-gradient(180deg, #fbf7ee 0%, #f3ecdc 100%);
+    padding: 12px 14px 16px;
+    box-shadow: 0 10px 18px rgba(0,0,0,.34), 0 2px 4px rgba(0,0,0,.26);
+    transform: rotate(var(--rot, 0deg)) scale(var(--s, 1));
+    font-family: "KaiTi", "STKaiti", cursive; color: #4a3a22;
+  }
+  .widget .wg-title {
+    font-size: 12px; color: #8a6f42; letter-spacing: .35em; text-align: center;
+    border-bottom: 1px dashed rgba(138,111,66,.4); padding-bottom: 6px; margin-bottom: 8px;
+  }
+  /* AI 推送小组件 */
+  .ai-widget {
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    font-size: 13px; line-height: 1.55;
+    overflow-wrap: anywhere; line-break: strict;
+  }
+  .ai-widget .wg-title {
+    font-size: 13px; font-weight: 600; color: #745a36;
+    letter-spacing: normal; text-align: left; margin-bottom: 9px;
+  }
+  .ai-widget .aiw-value {
+    font-size: 21px; font-weight: 600; line-height: 1.35; color: #3a2a12;
+    white-space: pre-line; text-wrap: balance;
+  }
+  .ai-widget .aiw-sub { margin-top: 5px; color: #745e40; white-space: pre-line; }
+  .ai-widget .aiw-items { list-style: disc outside; padding-inline-start: 1.2em; margin-top: 9px; }
+  .ai-widget .aiw-items li { padding-inline-start: 2px; white-space: pre-line; }
+  .ai-widget .aiw-items li + li { margin-top: 4px; }
+  .ai-widget .aiw-items li::marker { color: #926f43; }
+  .ai-widget .aiw-upd { font-size: 11px; color: #74644b; margin-top: 10px; text-align: right; }
+  .ai-widget :is(.aiw-value, .aiw-sub, .aiw-items, .aiw-upd):empty { display: none; }
+  .ai-widget.stale { opacity: .45; filter: grayscale(.7); }
+  .ai-widget .aiw-hide {
+    position: absolute; top: -9px; right: -9px; z-index: 9;
+    width: 20px; height: 20px; border-radius: 50%; border: none;
+    background: #d05038; color: #fff; font-size: 12px; line-height: 1;
+    cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.4);
+    opacity: 0; transition: opacity .15s;
+  }
+  .ai-widget:hover .aiw-hide, .ai-widget.desktop-hover .aiw-hide { opacity: 1; }
+  .ai-widget .aiw-hide:hover { background: #b93e28; }
+  .wg-clock-time { font-size: 40px; text-align: center; letter-spacing: .06em; color: #3a2a12; }
+  .wg-clock-date { text-align: center; font-size: 13px; color: #8a6f42; margin-top: 2px; }
+  .wg-cal-head { display: grid; grid-template-columns: repeat(7,1fr); font-size: 11px; color:#a08858; text-align:center; margin-bottom:4px; }
+  .wg-cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap:2px; }
+  .wg-cal-grid span { text-align:center; font-size:13px; padding:3px 0; border-radius:4px; }
+  .wg-cal-grid span.today { background:#d05038; color:#fff7ea; font-weight:700; }
+  .wg-count-title { font-size:18px; text-align:center; color:#3a2a12; }
+  .wg-count-date { text-align:center; font-size:12px; color:#a08858; margin:2px 0 6px; cursor:text; }
+  .wg-count-num { font-size:44px; text-align:center; color:#d05038; line-height:1; }
+  .wg-count-tip { text-align:center; font-size:12px; color:#8a6f42; }
+  .wg-todo { display:flex; flex-direction:column; gap:7px; }
+  .wg-todo-item { display:flex; align-items:center; gap:8px; font-size:14px; }
+  .wg-todo-box { width:15px; height:15px; border:1.5px solid #8a6f42; border-radius:3px; cursor:pointer; flex:0 0 auto; }
+  .wg-todo-item.done .wg-todo-box { background:#8a6f42; }
+  .wg-todo-item.done .wg-todo-text { text-decoration:line-through; color:#b3a27f; }
+  .wg-todo-text { flex:1; outline:none; }
+  .wg-quote { font-size:16px; line-height:1.7; text-align:center; color:#3a2a12; }
+  .wg-quote-author { text-align:right; font-size:12px; color:#a08858; margin-top:6px; }
+  .wg-slide { aspect-ratio:4/3; overflow:hidden; background:#d8d2c6; }
+  .wg-slide img { width:100%; height:100%; object-fit:cover; display:block; transition:opacity .5s ease; }
+  .wg-weather { text-align:center; }
+  .wg-weather-temp { font-size:34px; color:#3a2a12; }
+  .wg-weather-desc { font-size:14px; color:#8a6f42; }
+  .wg-weather-place { text-align:center; font-size:11px; color:#b3a27f; margin-top:4px; cursor:pointer; text-decoration: underline dotted rgba(176,162,127,.8); }
+  #cityPicker { position: fixed; inset: 0; z-index: 97; background: rgba(16,11,5,.6); display: grid; place-items: center; }
+  #cityPicker[hidden] { display: none; }
+  .cp-box { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 18px; max-width: 600px; max-height: 72vh; overflow-y: auto; background: linear-gradient(180deg, #efe4c9, #e2d4b2); border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+  .cp-box button { border: 1px solid rgba(138,111,66,.4); cursor: pointer; padding: 9px 12px; border-radius: 6px; background: rgba(255,253,245,.6); font-family: "KaiTi","STKaiti",cursive; font-size: 15px; color: #4a3a22; }
+  .cp-box button:hover { background: #fff7ea; }
+  .cp-box .cp-close { grid-column: 1 / -1; background: rgba(208,80,56,.85); color: #fff7ea; border: none; }
+  .wg-batt-num { font-size:38px; text-align:center; color:#3a2a12; }
+  .wg-batt-tip { text-align:center; font-size:12px; color:#8a6f42; }
+  .wg-sys {
+    display: grid; gap: 6px;
+    font: 13px/1.5 "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    color: #4a3a22;
+  }
+  .wg-sys > div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 10px; }
+  .wg-sys dt { color: #745e40; }
+  .wg-sys dd { text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .wg-sys-status { color: #745e40; font-size: 12px; margin-top: 7px; }
+  .wg-pomo-time { font-size:42px; text-align:center; color:#3a2a12; cursor:pointer; }
+  .wg-pomo-tip { text-align:center; font-size:11px; color:#a08858; }
+  .wg-pomo-reset { color: #8a6f42; background: transparent; border: 1px solid #c9b68e; border-radius: 3px; padding: 1px 4px; font: inherit; cursor: pointer; }
+  .wg-sakura svg { display:block; width:100%; }
+  /* 部件库面板 */
+  #widgetLib {
+    position: fixed; z-index: 76; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 18px;
+    background: linear-gradient(180deg, #efe4c9, #e2d4b2);
+    border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.5);
+  }
+  #widgetLib[hidden] { display: none; }
+  #widgetLib button {
+    border: 1px solid rgba(138,111,66,.4); cursor: pointer;
+    padding: 10px 14px; border-radius: 6px; background: rgba(255,253,245,.6);
+    font-family: "KaiTi","STKaiti",cursive; font-size: 15px; color: #4a3a22;
+  }
+  #widgetLib button:hover { background: #fff7ea; }
+
+  /* 常驻「加照片」按钮：不用进编辑模式 */
+  #quickPhoto {
+    position: fixed; right: calc(var(--fw) + 58px); bottom: calc(var(--fw) + 12px); z-index: 70;
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(0,0,0,.4);
+    background: linear-gradient(180deg, #5c4526, #3a2a15); color: #eadfc6;
+    font-size: 19px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,235,200,.25);
+  }
+  #quickPhoto:hover { background: linear-gradient(180deg, #6d5330, #46331b); }
+
+  /* ── 照片排开层：点照片堆 → 屏幕正中横向排开 ── */
+  #spreadLayer {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(16,11,5,.82);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 20px;
+  }
+  #spreadLayer[hidden] { display: none; }
+  .sp-row {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px; width: min(88vw, 1360px); max-height: 62vh;
+    overflow-y: auto; padding: 6px 4px;
+  }
+  .sp-item { position: relative; }
+  .sp-item img {
+    width: clamp(150px, 17vw, 280px); aspect-ratio: 4 / 3; object-fit: cover;
+    border: 5px solid #fffdf5; border-radius: 3px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.55);
+    cursor: zoom-in; transition: transform .16s ease;
+    display: block; background: #d8d2c6;
+  }
+  .sp-item img:hover { transform: scale(1.05); }
+  .sp-del {
+    position: absolute; top: -11px; right: -11px; z-index: 2;
+    width: 26px; height: 26px; border-radius: 50%; border: none;
+    background: #d05038; color: #fff; font-size: 15px; line-height: 1;
+    cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.5);
+  }
+  .sp-del:hover { background: #b93e28; }
+  .sp-bar { display: flex; gap: 16px; }
+  .sp-bar button {
+    padding: 7px 18px; border-radius: 6px; border: none; cursor: pointer;
+    font-family: "KaiTi", "STKaiti", cursive; font-size: 14px; letter-spacing: .12em;
+    box-shadow: 0 3px 8px rgba(0,0,0,.4);
+  }
+  #spDelAll { background: #a63a2c; color: #ffe9dd; }
+  #spDelAll:hover { background: #8f2f22; }
+  #spClose { background: linear-gradient(180deg, #e8d9b8, #d6c39c); color: #4a3a22; }
+  #spClose:hover { filter: brightness(1.06); }
+
+  /* 照片"调整画面"模式 + 全局提示条 */
+  .polaroid.crop-mode { outline: 2px dashed #d9a441; outline-offset: 3px; }
+  .polaroid.crop-mode img { cursor: move; }
+  #appToast {
+    position: fixed; top: calc(var(--fw) + 44px); left: 50%; transform: translateX(-50%);
+    z-index: 95; padding: 8px 18px; border-radius: 6px;
+    background: rgba(42,31,16,.93); color: #f3ead6;
+    font-family: "KaiTi", "STKaiti", cursive; font-size: 14px; letter-spacing: .08em;
+    box-shadow: 0 6px 18px rgba(0,0,0,.45);
+  }
+  #appToast[hidden] { display: none; }
+  #appToast button { margin-left: 12px; padding: 2px 8px; color: #fff5d8; background: #76623b; border: 1px solid #ad9566; border-radius: 4px; cursor: pointer; }
+  #btnUndoDelete:disabled { opacity: .45; cursor: default; }
+
+  /* 风景选择菜单（右键"看风景"按钮） */
+  #sceneryMenu {
+    position: fixed; left: 50%; top: calc(var(--fw) + 44px); transform: translateX(-50%);
+    z-index: 96; display: flex; flex-direction: column; gap: 6px;
+    padding: 10px; border-radius: 8px;
+    background: linear-gradient(180deg, #e8d9b8, #d6c39c);
+    box-shadow: 0 10px 26px rgba(0,0,0,.45);
+  }
+  #sceneryMenu[hidden] { display: none; }
+  #sceneryMenu button {
+    border: none; cursor: pointer; padding: 8px 18px; border-radius: 5px;
+    background: rgba(255,253,245,.55); color: #4a3a22;
+    font-family: "KaiTi", "STKaiti", cursive; font-size: 14px; letter-spacing: .1em;
+    white-space: nowrap;
+  }
+  #sceneryMenu button:hover { background: rgba(255,253,245,.92); }
+
+  /* 照片灯箱：点缩略图 → 从原位飞到屏幕中心 */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(16,11,5,.74);
+    display: grid; place-items: center;
+    cursor: zoom-out;
+  }
+  #lightbox[hidden] { display: none; }
+  #lightbox img {
+    max-width: 84vw; max-height: 84vh;
+    border: 6px solid #fffdf5; border-radius: 4px;
+    box-shadow: 0 28px 80px rgba(0,0,0,.65);
+    background: #ddd4c2;
+    will-change: transform, opacity;
+  }
+
+  /* ── 开窗看风景：木框内换成一片山谷湖景 ── */
+  #sceneryBtn {
+    position: fixed; left: 50%; top: calc(var(--fw) + 9px);
+    transform: translateX(-50%) rotate(-1.4deg);
+    z-index: 70; cursor: pointer; border: none;
+    padding: 6px 16px 7px; border-radius: 3px 3px 8px 8px;
+    font-family: "KaiTi", "STKaiti", cursive; font-size: clamp(12px, 1vw, 15px);
+    letter-spacing: .18em; color: #4a3a22;
+    background: linear-gradient(180deg, #e8d9b8 0%, #d6c39c 100%);
+    box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  #sceneryBtn:hover { filter: brightness(1.06); }
+  body.map-open #sceneryBtn { display: none; }
+
+  #scenery {
+    position: fixed; inset: var(--fw); z-index: 39;
+    opacity: 0; pointer-events: none; overflow: hidden;
+    border-radius: .7vmin;
+    background: #0b1220;
+    transition: opacity .8s ease;
+  }
+  body.scenery-open #scenery { opacity: 1; pointer-events: auto; }
+  #scenery svg { width: 100%; height: 100%; display: block; }
+  /* 云缓慢漂移 / 星光呼吸 / 水波轻推 */
+  #scenery .clouds { animation: scDrift 80s ease-in-out infinite alternate; }
+  @keyframes scDrift { from { transform: translateX(-3.2%); } to { transform: translateX(3.2%); } }
+  #scenery .stars circle { animation: scTwinkle 4.5s ease-in-out infinite; }
+  #scenery .stars circle:nth-child(2n) { animation-delay: 1.6s; }
+  #scenery .stars circle:nth-child(3n) { animation-delay: 2.8s; }
+  @keyframes scTwinkle { 0%,100% { opacity: .22; } 50% { opacity: .95; } }
+  #scenery .ripple { animation: scRipple 7s ease-in-out infinite alternate; }
+  @keyframes scRipple { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+</style>
+<link rel="stylesheet" href="wallpaper-ui.css">
+<link rel="stylesheet" href="board-polish.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<!-- ── 编辑模式 ── -->
+<button id="quickPhoto" title="添加照片（也可以直接把图片拖进来）">＋</button>
+<button id="editToggle" title="编辑模式：拖动 / 删除 / 添加" aria-label="编辑桌面" aria-controls="editBar" aria-pressed="false">✎</button>
+<div id="editBar">
+  <div class="edit-bar-title">桌面工具</div>
+  <button data-add="sticky">＋ 便签</button>
+  <button data-add="teru">＋ 晴天娃娃</button>
+  <button data-add="widget" aria-controls="widgetLib" aria-expanded="false">＋ 部件</button>
+  <button data-restore="news">恢复资讯卡</button>
+  <button data-restore="mp3">恢复播放器</button>
+  <button data-restore="mini">恢复小卡</button>
+  <button id="btnUndoDelete" disabled>撤销删除</button>
+  <button id="btnAiToken" title="复制 AI 推送令牌（等效托盘菜单 AI 推送 → 复制推送令牌）">AI 令牌</button>
+  <button id="btnShortcut" title="在桌面创建「毛毡板」启动图标（起始位置自动配好）">建桌面图标</button>
+  <button id="btnTheme" title="桌面调色：换毛毡、纸卡和播放器的配色">桌面调色</button>
+  <button id="btnMp3Theme" title="播放器单独调色（不影响桌面配色）">播放器调色</button>
+  <button id="btnQuit" title="退出毛毡板（点两次确认）">退出毛毡板</button>
+  <button id="btnReset">复位布局</button>
+</div>
+
+<!-- 桌面调色面板 -->
+<div id="themePanel" hidden>
+  <h3>桌面调色</h3>
+  <p class="tp-hint">选一个主色，毛毡、纸卡和播放器会一起换色</p>
+  <div class="tp-swatches" id="tpSwatches"></div>
+  <div class="tp-custom">
+    <span>自定义</span>
+    <input type="color" id="tpColor" value="#798174" aria-label="自定义主色">
+    <span id="tpColorLabel">#798174</span>
+  </div>
+  <div class="tp-actions">
+    <button id="tpReset">恢复默认</button>
+    <button id="tpClose">完成</button>
+  </div>
+</div>
+
+<!-- MP3 专属调色面板（与桌面配色独立） -->
+<div id="mp3ThemePanel" hidden>
+  <h3>播放器调色</h3>
+  <p class="tp-hint">只改播放器外壳/屏幕/按键，不影响桌面配色</p>
+  <div class="tp-swatches" id="mp3Swatches"></div>
+  <div class="tp-custom">
+    <span>自定义</span>
+    <input type="color" id="mp3Color" value="#4a6076" aria-label="播放器主色">
+    <span id="mp3ColorLabel">跟随桌面</span>
+  </div>
+  <div class="tp-actions">
+    <button id="mp3Follow">跟随桌面</button>
+    <button id="mp3Close">完成</button>
+  </div>
+</div>
+
+<!-- 部件库：编辑模式「＋ 部件」打开，点一个加一个 -->
+<div id="widgetLib" role="dialog" aria-labelledby="widgetLibTitle" hidden>
+  <div class="widget-lib-header">
+    <div class="widget-lib-heading">
+      <h2 id="widgetLibTitle">部件库</h2>
+      <p>选择部件，轻放桌面。</p>
+    </div>
+    <button id="widgetLibClose" type="button" aria-label="关闭部件库" title="关闭部件库">×</button>
+  </div>
+  <button data-w="news">热点资讯</button>
+  <button data-w="clock">时钟</button>
+  <button data-w="cal">日历</button>
+  <button data-w="count">倒数日</button>
+  <button data-w="todo">待办清单</button>
+  <button data-w="quote">每日一句</button>
+  <button data-w="slide">照片轮播</button>
+  <button data-w="weather">天气</button>
+  <button data-w="battery">电量</button>
+  <button data-w="sys">系统卡</button>
+  <button data-w="pomo">番茄钟</button>
+</div>
+
+<!-- ═════════ CONFIG：改这里即可 ═════════ -->
+<script>
+const CONFIG = {
+  // 照片：放 photos/ 文件夹。
+  // w=宽度px z=叠放层级(大在上) rot=初始角度 tape=true用和纸胶带(否则木夹子)
+  // 一大带三小、轻微重叠 = 软木板的"物理叠放"感，别摆成整齐网格
+  PHOTOS: [
+    { file: "photos/1.jpg", label: "夏天的风", w: 300, z: 3, rot: -3.2 },
+    { file: "photos/2.jpg", label: "路上",     w: 210, z: 4, rot:  2.6, tape: true },
+    { file: "photos/3.jpg", label: "旧时光",   w: 220, z: 2, rot: -1.6 },
+    { file: "photos/4.jpg", label: "留白",     w: 190, z: 1, rot:  3.4, tape: true },
+  ],
+  // 便签（可加多张；文字双击可改，位置拖动后自动记忆）
+  STICKIES: [
+    { text: "记得喝水\n和伸展", tilt: -2.5 },
+  ],
+  // 晴天娃娃：left/top=挂点(视口%) size=基准字号px(决定大小) rope=绳长px dur=摆动周期s amp=摆幅deg
+  TERUS: [
+    { left: 79,   top: 3.2, size: 15,   rope: 46,  dur: 4.4, amp: 4   },
+    { left: 88.5, top: 6.4, size: 12.5, rope: 88,  dur: 5.2, amp: 5   },
+    { left: 81.5, top: 4.6, size: 10,   rope: 128, dur: 3.7, amp: 3.5 },
+  ],
+};
+</script>
+
+<div class="felt">
+  <div class="noise-hi"></div>
+  <div class="fuzz"></div>
+  <div class="fuzz2"></div>
+  <div class="holes"></div>
+  <div class="noise-lo"></div>
+  <div class="vignette"></div>
+  <div class="curl"></div>
+</div>
+
+<!-- 实木外框与螺丝 -->
+<div class="fbar ft"></div><div class="fbar fb"></div>
+<div class="fbar fl"></div><div class="fbar fr"></div>
+<div class="screw" style="top:.95vmin;left:.95vmin"></div>
+<div class="screw" style="top:.95vmin;right:.95vmin;--sa:-20deg"></div>
+<div class="screw" style="bottom:.95vmin;left:.95vmin;--sa:70deg"></div>
+<div class="screw" style="bottom:.95vmin;right:.95vmin;--sa:-55deg"></div>
+<div class="screw" style="top:.95vmin;left:50%;margin-left:-.55vmin;--sa:10deg"></div>
+<div class="screw" style="bottom:.95vmin;left:50%;margin-left:-.55vmin;--sa:-40deg"></div>
+
+<button id="mapTag" title="拉开毛毡板，看看你的足迹地图">足迹地图</button>
+<button id="sceneryBtn" title="看风景（右键：壁纸库与自选图片）">看风景</button>
+<div id="sceneryMenu" hidden>
+  <button id="scLibrary">Wallpaper Engine 壁纸库…</button>
+  <button id="scCustom">换成我的图片…</button>
+  <button id="scDefault">恢复默认风景</button>
+</div>
+
+<div class="photo-wall" id="photoWall"></div>
+
+<div class="news-card" id="newsCard">
+  <button class="del" title="删除">×</button>
+  <i class="tape tl"></i><i class="tape tr"></i>
+  <div class="nc-head">
+    <h2>热点资讯</h2>
+    <button type="button" class="nc-action" id="newsRefresh" title="从已连接的数据源拉取资讯">同步</button>
+  </div>
+  <ul id="newsList" data-no-drag></ul>
+  <p class="nc-meta" id="newsStatus" role="status">把提示词发给你常用的 AI，复制它整理的结果后点「粘贴导入」。</p>
+  <div class="nc-actions">
+    <button type="button" class="nc-action" id="newsCopyPrompt">复制提示词</button>
+    <button type="button" class="nc-action" id="newsImport">粘贴导入</button>
+  </div>
+</div>
+
+<div id="stickyZone"></div>
+
+<div id="teruZone"><i class="sparkle s1"></i><i class="sparkle s2"></i></div>
+
+<div class="mini-card" id="miniCard">
+  <button class="del" title="删除">×</button>
+  <i class="tape tl"></i><i class="tape tr"></i>
+  <img id="miniImg" alt="">
+  <div class="cap">自由发挥位</div>
+</div>
+
+<!-- ── MP3 播放器 ── -->
+<div id="mp3">
+  <button class="del" title="删除">×</button>
+  <button class="mp3-tint" id="mp3Tint" title="播放器单独调色" aria-label="播放器单独调色"></button>
+  <i class="tape tc"></i>
+  <div class="mp3-brand">FELT / PERSONAL AUDIO</div>
+  <div class="mp3-screen">
+    <div class="ms-top">
+      <img class="ms-cover" id="msCover" alt="专辑封面">
+      <span class="ms-badge" id="lpBadge" hidden></span>
+      <span class="ms-title" id="msTitle">…</span>
+      <div class="ms-meta" id="msMeta"></div>
+    </div>
+    <div class="lp-window"><ul id="lpList"></ul></div>
+    <div class="ms-transport"><div class="ms-bar"><i id="msProg"></i><input type="range" class="ms-seek" id="lpSeek" min="0" max="1000" step="1" value="0" aria-label="歌曲播放进度" disabled></div><span class="ms-time" id="msTime">0:00</span><button type="button" class="ms-retry" id="lpRetry" title="重新获取当前歌曲的封面、时长和歌词" hidden>重试</button></div>
+  </div>
+  <div class="mp3-keys">
+    <button id="lpPrev" class="mk" title="上一首"><svg viewBox="0 0 24 24"><path d="M7 5h2.4v14H7zM20 5.8v12.4c0 .8-.9 1.3-1.6.9l-8-6.2c-.6-.5-.6-1.4 0-1.9l8-6.2c.7-.4 1.6.1 1.6.9z"/></svg></button>
+    <button id="lpPlay" class="mk mk-main" title="播放 / 暂停">
+      <svg id="icPlay" viewBox="0 0 24 24" style="display:none"><path d="M8 5.1c0-.9 1-1.4 1.7-1l10 6.9c.7.5.7 1.5 0 2l-10 6.9c-.8.5-1.7-.1-1.7-1V5.1z"/></svg>
+      <svg id="icPause" viewBox="0 0 24 24"><path d="M6.5 5h3.2v14H6.5zM14.3 5h3.2v14h-3.2z"/></svg>
+    </button>
+    <button id="lpNext" class="mk" title="下一首"><svg viewBox="0 0 24 24"><path d="M14.6 5H17v14h-2.4zM4 5.8v12.4c0 .8.9 1.3 1.6.9l8-6.2c.6-.5.6-1.4 0-1.9l-8-6.2C4.9 4.4 4 4.9 4 5.8z"/></svg></button>
+  </div>
+</div>
+
+<!-- ── 幕后：3D 中国足迹地图（点足迹地图标签，毛毡板向两侧拉开露出）── -->
+<div id="mapStage">
+  <div id="mapShadow"></div>
+  <div class="map-panel" id="mapPanel">
+    <i class="tape tl"></i><i class="tape tr"></i>
+    <span class="pin" style="--pin-c: var(--pin-red)"></span>
+    <div class="mp-head">
+      <button id="mpBack" hidden>‹ 全国</button>
+      <div class="mp-title" id="mpTitle">足迹地图</div>
+      <div class="mp-hint">亮起 = 已存照片 · 点省份放大下钻 · 点城市照片堆可展开 / 插入 / 删除</div>
+      <button class="mp-close" id="mpClose" title="合上毛毡板">×</button>
+    </div>
+    <div id="mapChart"></div>
+    <div id="mapError" hidden>
+      <b>地图数据加载失败</b>
+      <p>预览面板里没有 Electron 的文件接口，读不到 <code>mapdata/*.json</code>。</p>
+      <p>请双击 <code>start.cmd</code> 启动应用后查看地图。</p>
+      <span id="mapErrorDetail"></span>
+    </div>
+    <div class="mp-pop" id="mpPop" hidden>
+      <i class="tape"></i>
+      <div class="mpp-head"><b id="mppName"></b><button id="mppClose" title="关闭">×</button></div>
+      <div class="mpp-stack" id="mppStack"><div class="mpp-track" id="mppTrack"></div></div>
+      <div class="mpp-hint" id="mppHint"></div>
+      <button class="mpp-add" id="mppAdd">＋ 插入照片到该市</button>
+    </div>
+  </div>
+</div>
+<div class="shutter l"><div class="noise-hi"></div><div class="fuzz"></div><div class="fuzz2"></div><div class="holes"></div><div class="noise-lo"></div><div class="curl"></div></div>
+<div class="shutter r"><div class="noise-hi"></div><div class="fuzz"></div><div class="fuzz2"></div><div class="holes"></div><div class="noise-lo"></div><div class="curl"></div></div>
+
+<!-- ── 开窗：框内换成一片山谷湖景（纯 SVG，无外部图片） ── -->
+<div id="scenery">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="scSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0d1830"/>
+        <stop offset="38%" stop-color="#2b3a63"/>
+        <stop offset="62%" stop-color="#7a5a7a"/>
+        <stop offset="80%" stop-color="#d98b5f"/>
+        <stop offset="100%" stop-color="#f6c882"/>
+      </linearGradient>
+      <linearGradient id="scWater" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a8776e"/>
+        <stop offset="30%" stop-color="#39425f"/>
+        <stop offset="100%" stop-color="#080d18"/>
+      </linearGradient>
+      <radialGradient id="scGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffe3ad" stop-opacity=".95"/>
+        <stop offset="55%" stop-color="#f7b26a" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#f7b26a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="scReflect" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffd79b" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="#ffd79b" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="scSoft" x="-30%" y="-60%" width="160%" height="220%">
+        <feGaussianBlur stdDeviation="11"/>
+      </filter>
+    </defs>
+
+    <rect width="1600" height="900" fill="url(#scSky)"/>
+
+    <g class="stars" fill="#fff8e6">
+      <circle cx="180" cy="120" r="2.4"/>
+      <circle cx="340" cy="70" r="2"/>
+      <circle cx="520" cy="150" r="2.8"/>
+      <circle cx="700" cy="90" r="1.8"/>
+      <circle cx="880" cy="160" r="2.2"/>
+      <circle cx="1180" cy="80" r="2.6"/>
+      <circle cx="1360" cy="140" r="1.9"/>
+      <circle cx="1470" cy="60" r="2.3"/>
+    </g>
+
+    <g class="clouds" fill="#f3e2d0" opacity=".22" filter="url(#scSoft)">
+      <ellipse cx="380" cy="250" rx="190" ry="34"/>
+      <ellipse cx="470" cy="232" rx="120" ry="26"/>
+      <ellipse cx="1050" cy="300" rx="220" ry="38"/>
+      <ellipse cx="1180" cy="282" rx="130" ry="26"/>
+      <ellipse cx="760" cy="380" rx="160" ry="26" opacity=".7"/>
+    </g>
+
+    <circle cx="1120" cy="450" r="230" fill="url(#scGlow)"/>
+    <circle cx="1120" cy="450" r="52" fill="#ffe1a0"/>
+
+    <path d="M0 560 L150 470 L300 535 L470 440 L640 520 L810 455 L980 530 L1150 470 L1330 540 L1480 490 L1600 545 L1600 700 L0 700 Z" fill="#5a5d86" opacity=".85"/>
+    <path d="M0 620 L190 530 L370 600 L560 505 L750 590 L940 520 L1120 605 L1310 540 L1490 610 L1600 575 L1600 720 L0 720 Z" fill="#2f3654"/>
+    <path d="M0 690 L230 620 L430 685 L640 612 L860 692 L1080 625 L1300 700 L1500 645 L1600 705 L1600 900 L0 900 Z" fill="#111726"/>
+
+    <rect y="700" width="1600" height="200" fill="url(#scWater)"/>
+
+    <g class="ripple">
+      <ellipse cx="1120" cy="730" rx="46" ry="10" fill="url(#scReflect)"/>
+      <rect x="1085" y="742" width="70" height="3" rx="1.5" fill="#ffd79b" opacity=".38"/>
+      <rect x="1096" y="756" width="48" height="2.5" rx="1.2" fill="#ffd79b" opacity=".28"/>
+      <rect x="1104" y="770" width="32" height="2" rx="1" fill="#ffd79b" opacity=".2"/>
+      <rect x="1112" y="784" width="18" height="1.6" rx=".8" fill="#ffd79b" opacity=".14"/>
+    </g>
+
+    <g stroke="#cbd6ea" stroke-opacity=".12" stroke-width="1.2">
+      <path d="M60 740 H420"/><path d="M480 768 H860"/><path d="M920 726 H1280"/>
+      <path d="M140 800 H600"/><path d="M700 830 H1160"/><path d="M1220 792 H1560"/>
+    </g>
+  </svg>
+</div>
+
+<!-- 照片排开层：点城市照片堆 → 屏幕正中一字排开 -->
+<div id="appToast" hidden></div>
+<div id="spreadLayer" hidden>
+  <div class="sp-bar">
+    <button id="spDelAll" title="删除这个城市的全部照片">一键删除全部</button>
+    <button id="spClose">收起</button>
+  </div>
+  <div class="sp-row" id="spRow"></div>
+</div>
+
+<!-- 照片灯箱：从缩略图位置飞到屏幕中心 -->
+<div id="lightbox" hidden><img id="lbImg" alt=""></div>
+
+<script src="board-interactions.js"></script>
+<script src="desktop-input-defaults.js"></script>
+<script src="desktop-control-placement.js"></script>
+<script src="wallpaper-ui.js"></script>
+<script>
+/* ══════════ 布局引擎：位置持久化 + 拖动 + 增删 ══════════ */
+const BI = window.BoardInteractions;
+let LAYOUT = { items: {}, deleted: [], added: [] };
+let saveTimer = null;
+// 编辑文字的焦点开关：focusable:false 的窗口拿不到键盘焦点，双击/点击时才临时放开
+function focusForEdit() { try { window.felt && window.felt.editFocus && window.felt.editFocus(true); } catch (e) {} }
+function releaseEditFocus() { try { window.felt && window.felt.editFocus && window.felt.editFocus(false); } catch (e) {} }
+function boardEditor(element, options) { return BI.bindEditor(element, { focus: focusForEdit, release: releaseEditFocus, ...options }); }
+function showToast(msg, action) {
+  const t = document.getElementById("appToast");
+  if (!t) return;
+  t.textContent = msg;
+  if (action) {
+    const button = document.createElement("button");
+    button.type = "button"; button.textContent = action.label;
+    button.addEventListener("click", action.run);
+    t.appendChild(button);
+  }
+  t.hidden = false;
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => { t.hidden = true; }, action ? 8000 : 2800);
+}
+function persist() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { window.felt.saveLayout(LAYOUT); } catch (e) {} }, 300);
+}
+function isDead(id) { return LAYOUT.deleted.includes(id); }
+function placeEl(el, id, dx, dy) {   // 左上角语义（便签/娃娃/单件部件）
+  const p = BI.position(LAYOUT.items[id], dx, dy);
+  el.style.left = p.x + "%";
+  el.style.top = p.y + "%";
+}
+// 照片等可旋转部件按"中心点"记忆位置（旋转时包围盒会变，中心不变）
+function placeC(el, id, dx, dy) {
+  const { x, y } = BI.position(LAYOUT.items[id], dx, dy);
+  el.style.left = "calc(" + x + "% - " + (el.offsetWidth / 2) + "px)";
+  el.style.top  = "calc(" + y + "% - " + (el.offsetHeight / 2) + "px)";
+}
+function boardPosition(el) {
+  const style = getComputedStyle(el);
+  return { x: BI.finite(parseFloat(style.left), el.offsetLeft), y: BI.finite(parseFloat(style.top), el.offsetTop) };
+}
+function boardBounds(el) {
+  const r = el.getBoundingClientRect();
+  if (!el.classList.contains("teru")) return r;
+  const rects = [r, ...[...el.querySelectorAll(".head,.skirt,.nail")].map(part => part.getBoundingClientRect())];
+  const left = Math.min(...rects.map(b => b.left)), top = Math.min(...rects.map(b => b.top));
+  return { left, top, width: Math.max(...rects.map(b => b.right)) - left, height: Math.max(...rects.map(b => b.bottom)) - top };
+}
+function saveBoardPosition(el) {
+  const p = boardPosition(el), center = el.dataset.center === "true";
+  LAYOUT.items[el.dataset.id] = Object.assign({}, LAYOUT.items[el.dataset.id], {
+    x: +((p.x + (center ? el.offsetWidth / 2 : 0)) / innerWidth * 100).toFixed(3),
+    y: +((p.y + (center ? el.offsetHeight / 2 : 0)) / innerHeight * 100).toFixed(3),
+  });
+  const saved = LAYOUT.items[el.dataset.id];
+  // 松手后恢复百分比定位，分辨率变化时与下次启动使用同一坐标语义。
+  if (center) placeC(el, el.dataset.id, saved.x, saved.y);
+  else placeEl(el, el.dataset.id, saved.x, saved.y);
+}
+function keepBoardItemVisible(el, save = true) {
+  if (!el.isConnected || !el.getClientRects().length || el.style.display === "none") return false;
+  const margin = Math.max(20, Math.min(innerWidth, innerHeight) * .03 + 14);
+  let rect = boardBounds(el), changed = false;
+  const fit = Math.min(1, (innerWidth - margin * 2) / Math.max(1, rect.width), (innerHeight - margin * 2) / Math.max(1, rect.height));
+  if (fit < .999) {
+    const scale = parseFloat(el.style.getPropertyValue("--s")) || 1;
+    const next = Math.max(.35, +(scale * fit).toFixed(3));
+    if (next < scale) {
+      el.style.setProperty("--s", next);
+      LAYOUT.items[el.dataset.id] = Object.assign({}, LAYOUT.items[el.dataset.id], { s: next });
+      rect = boardBounds(el); changed = true;
+    }
+  }
+  const shift = BI.boundaryShift(rect, innerWidth, innerHeight, margin);
+  if (Math.abs(shift.x) > .1 || Math.abs(shift.y) > .1) {
+    const p = boardPosition(el);
+    el.style.left = (p.x + shift.x) + "px"; el.style.top = (p.y + shift.y) + "px";
+    changed = true;
+  }
+  if (changed && save) { saveBoardPosition(el); persist(); }
+  return changed;
+}
+const boardResizeObserver = new ResizeObserver(entries => {
+  for (const { target: el } of entries) {
+    if (!el.isConnected || !el.getClientRects().length || el.style.display === "none") continue;
+    const previous = el._boardSize, width = el.offsetWidth, height = el.offsetHeight;
+    el._boardSize = { width, height };
+    if (previous && el.dataset.center === "true" && (previous.width !== width || previous.height !== height)) {
+      const p = boardPosition(el);
+      el.style.left = (p.x - (width - previous.width) / 2) + "px";
+      el.style.top = (p.y - (height - previous.height) / 2) + "px";
+    }
+    if (!el.classList.contains("is-manipulating")) keepBoardItemVisible(el);
+  }
+});
+let boardResizeTimer;
+addEventListener("resize", () => {
+  clearTimeout(boardResizeTimer);
+  boardResizeTimer = setTimeout(() => document.querySelectorAll(".item").forEach(el => keepBoardItemVisible(el)), 100);
+});
+function makeDraggable(el, id, center) {
+  el.classList.add("item");
+  el.dataset.id = id;
+  el.dataset.center = center ? "true" : "false";
+  el._boardSize = { width: el.offsetWidth, height: el.offsetHeight };
+  boardResizeObserver.observe(el);
+  el.addEventListener("dragstart", e => { if (!e.target.isContentEditable) e.preventDefault(); });
+  let origin, zIndex;
+  BI.bindGesture(el, {
+    allow: e => !BI.interactive(e.target) && !el.classList.contains("crop-mode"),
+    start: () => { origin = boardPosition(el); zIndex = el.style.zIndex; el.style.zIndex = 60; el.classList.add("is-manipulating"); },
+    move: (e, down) => {
+      el.style.left = (origin.x + e.clientX - down.clientX) + "px";
+      el.style.top = (origin.y + e.clientY - down.clientY) + "px";
+      keepBoardItemVisible(el, false);
+    },
+    end: () => {
+      el.style.zIndex = zIndex; el.classList.remove("is-manipulating");
+      keepBoardItemVisible(el, false); saveBoardPosition(el); persist();
+    },
+  });
+}
+// 自由旋转：拖照片下方的黄铜旋钮，任意角度，松手记忆
+function makeRotatable(el, id, defRot) {
+  const h = el.querySelector(".rot-h");
+  if (!h) return;
+  const saved = LAYOUT.items[id] && LAYOUT.items[id].rot;
+  let rot = BI.finite(saved, defRot || 0);
+  el.style.setProperty("--rot", rot + "deg");
+  let cx, cy, previousAngle;
+  BI.bindGesture(h, { scope: el,
+    start: down => {
+      const r = el.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+      previousAngle = Math.atan2(down.clientY - cy, down.clientX - cx);
+      el.classList.add("is-manipulating");
+    },
+    move: e => {
+      const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+      const delta = Math.atan2(Math.sin(angle - previousAngle), Math.cos(angle - previousAngle));
+      rot += delta * 180 / Math.PI; previousAngle = angle;
+      el.style.setProperty("--rot", rot.toFixed(1) + "deg");
+    },
+    end: () => {
+      rot = +rot.toFixed(1); LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { rot });
+      el.classList.remove("is-manipulating"); keepBoardItemVisible(el, false); saveBoardPosition(el); persist();
+    },
+  });
+}
+// 缩放：拖左下角青玉旋钮，以部件中心为锚缩放，松手记忆
+function makeScalable(el, id) {
+  const h = document.createElement("i");
+  h.className = "scale-h"; h.title = "拖动缩放"; h.textContent = "⤢";
+  el.appendChild(h);
+  const saved = LAYOUT.items[id] && LAYOUT.items[id].s;
+  el.style.setProperty("--s", BI.clamp(BI.finite(saved, 1), .35, 2.6));
+  let cx, cy, distance, initialScale;
+  BI.bindGesture(h, { scope: el,
+    start: down => {
+      const r = el.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+      distance = Math.hypot(down.clientX - cx, down.clientY - cy) || 1;
+      initialScale = parseFloat(el.style.getPropertyValue("--s")) || 1;
+      el.classList.add("is-manipulating");
+    },
+    move: e => { el.style.setProperty("--s", BI.clamp(initialScale * Math.hypot(e.clientX - cx, e.clientY - cy) / distance, .35, 2.6).toFixed(3)); },
+    end: () => {
+      const s = +parseFloat(el.style.getPropertyValue("--s")).toFixed(3);
+      LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { s });
+      el.classList.remove("is-manipulating"); keepBoardItemVisible(el, false); saveBoardPosition(el); persist();
+    },
+  });
+}
+const boardUndo = [];
+function updateBoardUndo() { document.getElementById("btnUndoDelete").disabled = !boardUndo.length; }
+function undoBoardDelete() {
+  const entry = boardUndo.pop();
+  if (!entry) return;
+  LAYOUT.deleted = LAYOUT.deleted.filter(id => id !== entry.id);
+  if (entry.added && !LAYOUT.added.some(a => a.id === entry.id)) LAYOUT.added.splice(Math.min(entry.index, LAYOUT.added.length), 0, entry.added);
+  entry.el.style.display = entry.display;
+  entry.el.dispatchEvent(new Event("board-show"));
+  keepBoardItemVisible(entry.el); updateBoardUndo(); persist(); showToast("已恢复部件");
+}
+// 删除只隐藏当前节点，保留该部件状态；撤销不回滚其他部件的编辑。
+document.addEventListener("click", e => {
+  const b = e.target.closest(".del");
+  if (!b) return;
+  const it = b.closest(".item");
+  if (!it) return;
+  BI.finishEditing();
+  const id = it.dataset.id, index = LAYOUT.added.findIndex(a => a.id === id);
+  boardUndo.push({ id, el: it, display: it.style.display, index, added: index >= 0 ? LAYOUT.added[index] : null });
+  if (boardUndo.length > 20) boardUndo.shift();
+  it.dispatchEvent(new Event("board-hide"));
+  it.style.display = "none";
+  if (!LAYOUT.deleted.includes(id)) LAYOUT.deleted.push(id);
+  const ai = LAYOUT.added.findIndex(a => a.id === id);
+  if (ai >= 0) LAYOUT.added.splice(ai, 1);
+  updateBoardUndo(); persist();
+  showToast("部件已删除", { label: "撤销", run: undoBoardDelete });
+});
+
+/* ────────── 照片 ────────── */
+const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'>" +
+  "<rect width='400' height='300' fill='#cfc6b4'/>" +
+  "<path d='M0 230 L120 120 L210 200 L280 150 L400 240 L400 300 L0 300 Z' fill='#a89a82'/>" +
+  "<circle cx='310' cy='70' r='28' fill='#e8ddc8'/></svg>");
+const wall = document.getElementById("photoWall");
+/* ── 部件库：11 种桌面小组件（编辑模式「＋ 部件」按需添加）── */
+/* 天气城市表：点击天气卡的城市名可切换（IP 定位对代理用户不可靠，改手动选择） */
+const WEATHER_CITIES = [
+  { n: "北京", lat: 39.9, lon: 116.4 }, { n: "上海", lat: 31.2, lon: 121.5 },
+  { n: "广州", lat: 23.1, lon: 113.3 }, { n: "深圳", lat: 22.5, lon: 114.1 },
+  { n: "杭州", lat: 30.3, lon: 120.2 }, { n: "成都", lat: 30.7, lon: 104.1 },
+  { n: "武汉", lat: 30.6, lon: 114.3 }, { n: "西安", lat: 34.3, lon: 108.9 },
+  { n: "南京", lat: 32.1, lon: 118.8 }, { n: "重庆", lat: 29.6, lon: 106.5 },
+  { n: "长沙", lat: 28.2, lon: 113.0 }, { n: "青岛", lat: 36.1, lon: 120.4 },
+  { n: "厦门", lat: 24.5, lon: 118.1 }, { n: "大连", lat: 38.9, lon: 121.6 },
+  { n: "沈阳", lat: 41.8, lon: 123.4 }, { n: "哈尔滨", lat: 45.8, lon: 126.5 },
+  { n: "郑州", lat: 34.7, lon: 113.6 }, { n: "济南", lat: 36.7, lon: 117.1 },
+  { n: "合肥", lat: 31.8, lon: 117.2 }, { n: "福州", lat: 26.1, lon: 119.3 },
+  { n: "昆明", lat: 25.0, lon: 102.7 }, { n: "贵阳", lat: 26.6, lon: 106.6 },
+  { n: "南宁", lat: 22.8, lon: 108.3 }, { n: "兰州", lat: 36.1, lon: 103.8 },
+  { n: "乌鲁木齐", lat: 43.8, lon: 87.6 }, { n: "拉萨", lat: 29.7, lon: 91.1 },
+  { n: "海口", lat: 20.0, lon: 110.3 }, { n: "太原", lat: 37.9, lon: 112.5 },
+  { n: "石家庄", lat: 38.0, lon: 114.5 }, { n: "南昌", lat: 28.7, lon: 115.9 },
+  { n: "长春", lat: 43.9, lon: 125.3 }, { n: "西宁", lat: 36.6, lon: 101.8 },
+  { n: "银川", lat: 38.5, lon: 106.2 }, { n: "呼和浩特", lat: 40.8, lon: 111.7 },
+  { n: "天津", lat: 39.1, lon: 117.2 }, { n: "宁波", lat: 29.9, lon: 121.5 },
+  { n: "香港", lat: 22.3, lon: 114.2 }, { n: "澳门", lat: 22.2, lon: 113.5 },
+  { n: "台北", lat: 25.0, lon: 121.5 }
+];
+function showCityPicker(cb) {
+  let layer = document.getElementById("cityPicker");
+  if (!layer) { layer = document.createElement("div"); layer.id = "cityPicker"; document.body.appendChild(layer); }
+  layer.innerHTML = '<div class="cp-box">' +
+    WEATHER_CITIES.map(c => '<button data-c="' + c.n + '">' + c.n + '</button>').join("") +
+    '<button class="cp-close">取消</button></div>';
+  layer.hidden = false;
+  layer.onclick = e => {
+    if (e.target === layer) { layer.hidden = true; return; }
+    const b = e.target.closest("button");
+    if (!b) return;
+    layer.hidden = true;
+    if (b.classList.contains("cp-close")) return;
+    const c = WEATHER_CITIES.find(x => x.n === b.dataset.c);
+    if (c) cb(c);
+  };
+}
+
+const WIDGET_DEFS = {
+  clock: {
+    html: () => '<div class="wg-title">时刻</div><div class="wg-clock-time">--:--</div><div class="wg-clock-date"></div>',
+    init: d => {
+      const t = d.querySelector(".wg-clock-time"), dt = d.querySelector(".wg-clock-date");
+      const tick = () => {
+        const now = new Date();
+        t.textContent = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        dt.textContent = (now.getMonth() + 1) + "月" + now.getDate() + "日 · 星期" + "日一二三四五六"[now.getDay()];
+      };
+      tick();
+      const tm = setInterval(() => { if (!document.body.contains(d)) { clearInterval(tm); return; } tick(); }, 1000);
+    }
+  },
+  cal: {
+    html: () => '<div class="wg-title">本月</div><div class="wg-cal-head"></div><div class="wg-cal-grid"></div>',
+    init: d => {
+      const now = new Date();
+      const first = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+      const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      d.querySelector(".wg-cal-head").innerHTML = "日一二三四五六".split("").map(c => "<span>" + c + "</span>").join("");
+      let h = "";
+      for (let i = 0; i < first; i++) h += "<span></span>";
+      for (let i = 1; i <= days; i++) h += "<span class='" + (i === now.getDate() ? "today" : "") + "'>" + i + "</span>";
+      d.querySelector(".wg-cal-grid").innerHTML = h;
+    }
+  },
+  count: {
+    html: () => '<div class="wg-title">倒数日</div><div class="wg-count-title" title="点一下改名字">元旦</div><div class="wg-count-date" title="点一下改日期">2027-01-01</div><div class="wg-count-num">--</div><div class="wg-count-tip">天</div>',
+    init: (d, id) => {
+      const wd = Object.assign({ title: "元旦", date: "2027-01-01" }, (LAYOUT.items[id] || {}).wd || {});
+      const tt = d.querySelector(".wg-count-title"), dt = d.querySelector(".wg-count-date"), num = d.querySelector(".wg-count-num");
+      tt.textContent = wd.title; dt.textContent = wd.date;
+      const calc = () => {
+        const t = new Date(wd.date + "T00:00:00");
+        num.textContent = isNaN(t) ? "--" : Math.max(0, Math.ceil((t - new Date()) / 86400000));
+      };
+      calc();
+      [tt, dt].forEach(el => {
+        const editor = boardEditor(el, { selectAll: true, change: (text, { draft }) => {
+          const value = text.trim();
+          if (el === tt) wd.title = value || "倒数日";
+          else {
+            const date = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + "T00:00:00") : null;
+            if (!date || !Number.isFinite(+date) || [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-") !== value) {
+              if (!draft) showToast("日期请填写真实日期，例如 2027-01-01");
+              return wd.date;
+            }
+            wd.date = value;
+          }
+          LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { wd: { ...wd } });
+          persist(); calc(); return el === tt ? wd.title : wd.date;
+        } });
+        el.addEventListener("click", () => editor.begin());
+      });
+      const timer = setInterval(() => {
+        if (!d.isConnected) { clearInterval(timer); return; }
+        calc();
+      }, 60000);
+    }
+  },
+  todo: {
+    html: () => '<div class="wg-title">待办</div><div class="wg-todo"></div>',
+    init: (d, id) => {
+      const box = d.querySelector(".wg-todo");
+      const key = "wg-todo-" + id;
+      let list = LAYOUT.items[id]?.todo || null;
+      if (!list) { try { list = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {} }
+      if (!Array.isArray(list) || !list.length) list = [
+        { text: "整理桌面", done: false }, { text: "给朋友回消息", done: false }, { text: "睡前读书 30 分钟", done: false }
+      ];
+      list = list.map(item => ({ text: String(item.text || "新条目"), done: !!item.done }));
+      const save = () => { LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { todo: list.map(item => ({ ...item })) }); persist(); };
+      const render = () => {
+        box.innerHTML = list.map((it, i) =>
+          '<div class="wg-todo-item' + (it.done ? " done" : "") + '">' +
+          '<button type="button" class="wg-todo-box" role="checkbox" aria-label="完成待办" aria-checked="' + it.done + '" data-i="' + i + '"></button>' +
+          '<span class="wg-todo-text" data-i="' + i + '" title="点一下编辑 · Enter保存 · Esc取消">' + esc(it.text) + '</span></div>').join("") +
+          '<button type="button" class="wg-todo-add" style="color:#a08858;cursor:pointer;padding-top:4px">＋ 新条目</button>';
+        box.querySelectorAll(".wg-todo-text").forEach(tx => {
+          boardEditor(tx, { change: (text, { draft }) => {
+            const value = draft ? text : text.trim() || "新条目";
+            list[+tx.dataset.i].text = value; save(); return value;
+          } });
+        });
+      };
+      render();
+      // 提交文字不重建box，避免失焦重绘把这次勾选/添加click的目标移除。
+      box.addEventListener("click", e => {
+        const tx0 = e.target.closest(".wg-todo-text");
+        if (tx0) { tx0._boardEditor.begin(); return; }
+        const bx = e.target.closest(".wg-todo-box");
+        if (bx) {
+          const it = list[+bx.dataset.i]; it.done = !it.done;
+          bx.setAttribute("aria-checked", String(it.done)); bx.closest(".wg-todo-item").classList.toggle("done", it.done);
+          save(); return;
+        }
+        if (e.target.closest(".wg-todo-add")) {
+          BI.finishEditing();
+          list.push({ text: "新条目", done: false }); save(); render();
+          const tx = box.querySelectorAll(".wg-todo-text")[list.length - 1];
+          tx?._boardEditor.begin();
+        }
+      });
+    }
+  },
+  quote: {
+    html: () => '<div class="wg-title">每日一句</div><div class="wg-quote"></div><div class="wg-quote-author"></div>',
+    init: d => {
+      const Q = [
+        ["慢慢来，比较快。", "佚名"], ["凡是过往，皆为序章。", "莎士比亚"],
+        ["山不过来，我就过去。", "谚语"], ["日日是好日。", "碧岩录"],
+        ["种一棵树最好的时间是十年前，其次是现在。", "谚语"],
+        ["万物皆有裂痕，那是光照进来的地方。", "莱昂纳德·科恩"],
+        ["生活明朗，万物可爱。", "佚名"], ["保持热爱，奔赴山海。", "佚名"],
+        ["星垂平野阔，月涌大江流。", "杜甫"], ["不畏浮云遮望眼。", "王安石"],
+        ["长风破浪会有时。", "李白"], ["过去心不可得，现在心不可得。", "金刚经"]
+      ];
+      const now = new Date();
+      const q = Q[(now.getFullYear() * 372 + now.getMonth() * 31 + now.getDate()) % Q.length];
+      d.querySelector(".wg-quote").textContent = "「" + q[0] + "」";
+      d.querySelector(".wg-quote-author").textContent = "—— " + q[1];
+    }
+  },
+  slide: {
+    html: () => '<div class="wg-title">相册</div><div class="wg-slide"><img alt=""></div>',
+    init: d => {
+      const img = d.querySelector("img");
+      let srcs = [];
+      try {
+        srcs = Object.values(MAPD.photos || {}).reduce((a, b) => a.concat(b), []);
+        (CONFIG.PHOTOS || []).forEach(p => { if (p.file) srcs.push(p.file); });
+      } catch (e) {}
+      if (!srcs.length) srcs = [PLACEHOLDER];
+      let i = 0;
+      img.src = srcs[0];
+      const tm = setInterval(() => {
+        if (!document.body.contains(d)) { clearInterval(tm); return; }
+        i = (i + 1) % srcs.length;
+        img.style.opacity = "0";
+        setTimeout(() => { img.src = srcs[i]; img.style.opacity = "1"; }, 480);
+      }, 6000);
+    }
+  },
+  weather: {
+    html: () => '<div class="wg-title">天气</div><div class="wg-weather"><div class="wg-weather-temp">--</div><div class="wg-weather-desc" role="status">获取中…</div><div class="wg-weather-place" role="button" tabindex="0" title="选择或更换城市">选择城市</div></div>',
+    init: d => {
+      const box = d.querySelector(".wg-weather");
+      const place = d.querySelector(".wg-weather-place");
+      const temperature = box.querySelector(".wg-weather-temp");
+      const description = box.querySelector(".wg-weather-desc");
+      const WMO = { 0: "晴", 1: "大部晴", 2: "多云", 3: "阴", 45: "雾", 48: "雾凇", 51: "毛毛雨", 53: "毛毛雨", 55: "毛毛雨", 61: "小雨", 63: "中雨", 65: "大雨", 71: "小雪", 73: "中雪", 75: "大雪", 80: "阵雨", 81: "阵雨", 82: "强阵雨", 95: "雷雨", 96: "雷雨伴冰雹", 99: "雷雨伴冰雹" };
+      let version = 0;
+      const cancellations = new Set();
+      const current = requestVersion => requestVersion === version && d.isConnected !== false;
+      const begin = () => {
+        ++version;
+        for (const cancel of cancellations) cancel();
+        cancellations.clear();
+        return version;
+      };
+      // The deadline includes body/JSON parsing even when fetch ignores abort.
+      const requestJSON = async (url, milliseconds) => {
+        const controller = new AbortController();
+        let timer, cancel;
+        const cancelled = new Promise((_resolve, reject) => {
+          cancel = () => { controller.abort(); reject(new Error("cancelled")); };
+          cancellations.add(cancel);
+        });
+        const timeout = new Promise((_resolve, reject) => {
+          timer = setTimeout(() => { controller.abort(); reject(new Error("timeout")); }, milliseconds);
+        });
+        const response = Promise.resolve().then(() => fetch(url, { signal: controller.signal })).then(value => {
+          if (!value || value.ok === false || typeof value.json !== "function") throw new Error("weather-response");
+          return value.json();
+        });
+        try { return await Promise.race([response, timeout, cancelled]); }
+        finally { clearTimeout(timer); cancellations.delete(cancel); }
+      };
+      const fail = (requestVersion, message = "暂时无法获取，请选择城市") => {
+        if (!current(requestVersion)) return;
+        temperature.textContent = "--";
+        description.textContent = message;
+      };
+      const load = async city => {
+        const requestVersion = begin();
+        if (!current(requestVersion)) return;
+        place.textContent = city.n + " · open-meteo";
+        temperature.textContent = "--";
+        description.textContent = "获取中…";
+        try {
+          const value = await requestJSON("https://api.open-meteo.com/v1/forecast?latitude=" + city.lat + "&longitude=" + city.lon + "&current_weather=true", 6000);
+          if (!current(requestVersion)) return;
+          const weather = value?.current_weather;
+          if (!weather || typeof weather.temperature !== "number" || !Number.isFinite(weather.temperature) || weather.temperature < -100 || weather.temperature > 70 || !Number.isInteger(weather.weathercode)) throw new Error("weather-data");
+          temperature.textContent = Math.round(weather.temperature) + "°C";
+          description.textContent = WMO[weather.weathercode] || "天气暂无描述";
+        } catch { fail(requestVersion); }
+      };
+      // 初始：用户选过的城市（localStorage）优先 → 否则 IP 定位（对代理用户会偏，故提供点选城市）
+      let city = null;
+      try {
+        const sn = localStorage.getItem("weather-city");
+        city = sn ? WEATHER_CITIES.find(c => c.n === sn) : null;
+      } catch (e) {}
+      if (city) load(city);
+      else {
+        const requestVersion = begin();
+        description.textContent = "正在定位…";
+        void (async () => {
+          for (const url of ["https://ipapi.co/json/", "https://freeipapi.com/api/json"]) {
+            try {
+              const value = await requestJSON(url, 4500);
+              if (!current(requestVersion)) return;
+              const lat = value?.latitude, lon = value?.longitude;
+              if (typeof lat !== "number" || typeof lon !== "number" || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) throw new Error("no-geo");
+              void load({ lat, lon, n: value.city || value.cityName || "当前位置" });
+              return;
+            } catch { if (!current(requestVersion)) return; }
+          }
+          fail(requestVersion, "暂时无法定位，请选择城市");
+        })();
+      }
+      // 点城市名 → 换城市
+      place.addEventListener("mousedown", e => e.stopPropagation());
+      const chooseCity = () => {
+        showCityPicker(sel => {
+          if (d.isConnected === false) return;
+          try { localStorage.setItem("weather-city", sel.n); } catch (e) {}
+          void load(sel);
+        });
+      };
+      place.addEventListener("click", chooseCity);
+      place.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        event.stopPropagation();
+        chooseCity();
+      });
+    }
+  },
+  battery: {
+    html: () => '<div class="wg-title">电量</div><div class="wg-batt-num">--%</div><div class="wg-batt-tip"></div>',
+    init: d => {
+      const num = d.querySelector(".wg-batt-num"), tip = d.querySelector(".wg-batt-tip");
+      if (!navigator.getBattery) { num.textContent = "—"; tip.textContent = "此设备不支持电量读取"; return; }
+      navigator.getBattery().then(b => {
+        const upd = () => {
+          num.textContent = Math.round(b.level * 100) + "%";
+          tip.textContent = b.charging ? "充电中" : "使用电池";
+        };
+        upd();
+        b.addEventListener("levelchange", upd);
+        b.addEventListener("chargingchange", upd);
+      }).catch(() => { num.textContent = "—"; });
+    }
+  },
+  sys: {
+    html: () => '<div class="wg-title">系统卡</div>' +
+      '<dl class="wg-sys">' +
+        '<div><dt>操作系统</dt><dd data-stat="version">—</dd></div>' +
+        '<div><dt title="已用内存 / 系统可见的物理内存">物理内存</dt><dd data-stat="memory">—</dd></div>' +
+        '<div><dt>系统运行</dt><dd data-stat="uptime">—</dd></div>' +
+      '</dl><div class="wg-sys-status" role="status">读取中…</div>',
+    init: d => {
+      const version = d.querySelector('[data-stat="version"]');
+      const memory = d.querySelector('[data-stat="memory"]');
+      const uptime = d.querySelector('[data-stat="uptime"]');
+      const status = d.querySelector(".wg-sys-status");
+      const gib = bytes => (bytes / 1024 ** 3).toFixed(1);
+      let timer, pending = false;
+      const update = async () => {
+        clearTimeout(timer);
+        if (pending || !d.isConnected || d.style.display === "none") return;
+        pending = true;
+        try {
+          const stats = await window.felt?.getSystemStats?.();
+          if (!stats) throw new Error("Missing system stats");
+          version.textContent = stats.version || "—";
+          const { totalMemory, availableMemory, uptimeSeconds } = stats;
+          memory.textContent = Number.isFinite(totalMemory) && totalMemory > 0 &&
+            Number.isFinite(availableMemory) && availableMemory >= 0 && availableMemory <= totalMemory
+            ? gib(totalMemory - availableMemory) + " / " + gib(totalMemory) + " GiB" : "—";
+          let duration = "—";
+          if (Number.isFinite(uptimeSeconds) && uptimeSeconds >= 0) {
+            const mins = Math.floor(uptimeSeconds / 60);
+            const days = Math.floor(mins / 1440);
+            const hours = Math.floor(mins / 60) % 24;
+            duration = mins ? (days ? days + " 天 " : "") + hours + " 小时 " + (mins % 60) + " 分" : "不到 1 分钟";
+          }
+          uptime.textContent = duration;
+          status.hidden = true;
+        } catch {
+          version.textContent = memory.textContent = uptime.textContent = "—";
+          status.textContent = "暂时无法读取系统数据";
+          status.hidden = false;
+        } finally {
+          pending = false;
+          if (d.isConnected && d.style.display !== "none") timer = setTimeout(update, 10000);
+        }
+      };
+      d.addEventListener("board-hide", () => clearTimeout(timer));
+      d.addEventListener("board-show", update);
+      update();
+    }
+  },
+  pomo: {
+    html: () => '<div class="wg-title">番茄钟</div><div class="wg-pomo-time" role="button" title="点击开始或暂停">25:00</div><div class="wg-pomo-tip">点击开始/暂停 · 双击重置 <button type="button" class="wg-pomo-reset">重置</button></div>',
+    init: (d, id) => {
+      const tEl = d.querySelector(".wg-pomo-time");
+      const duration = 25 * 60 * 1000, saved = LAYOUT.items[id]?.pomo || {};
+      let remaining = BI.clamp(BI.finite(saved.remainingMs, duration), 0, duration);
+      let deadline = BI.finite(saved.deadline, 0), running = saved.running === true && deadline > 0, timer = null;
+      const save = () => {
+        LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { pomo: { remainingMs: remaining, deadline, running } }); persist();
+      };
+      const render = () => {
+        const seconds = Math.ceil(Math.max(0, running ? deadline - Date.now() : remaining) / 1000);
+        tEl.textContent = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+        tEl.setAttribute("aria-label", (running ? "暂停专注" : "开始专注") + "，剩余" + tEl.textContent);
+      };
+      const pause = () => {
+        if (running) remaining = Math.max(0, deadline - Date.now());
+        running = false; deadline = 0; clearInterval(timer); timer = null; save(); render();
+      };
+      const tick = () => {
+        if (!d.isConnected) { clearInterval(timer); return; }
+        if (running && Date.now() >= deadline) {
+          running = false; deadline = 0; remaining = duration; clearInterval(timer); timer = null;
+          save(); showToast("番茄钟：25 分钟专注完成！");
+        }
+        render();
+      };
+      tEl.addEventListener("click", e => {
+        if (e.detail > 1) return;
+        if (running) { pause(); showToast("番茄钟已暂停：" + tEl.textContent); return; }
+        if (remaining <= 0) remaining = duration;
+        running = true; deadline = Date.now() + remaining; save(); render(); timer = setInterval(tick, 250);
+      });
+      const reset = () => { running = false; remaining = duration; deadline = 0; clearInterval(timer); timer = null; save(); render(); showToast("番茄钟已重置"); };
+      tEl.addEventListener("dblclick", reset);
+      d.querySelector(".wg-pomo-reset").addEventListener("click", reset);
+      d.addEventListener("board-hide", pause);
+      tick();
+      if (running) timer = setInterval(tick, 250);
+    }
+  }
+};
+
+function makeWidget(kind, id, x, y) {
+  const def = WIDGET_DEFS[kind];
+  if (!def) return null;
+  const d = document.createElement("div");
+  d.className = "item widget w-" + kind;
+  d.innerHTML = '<button class="del" title="删除">×</button>' + def.html();
+  wall.appendChild(d);
+  placeC(d, id, x, y);          // 先入 DOM 再定位（要量 offsetWidth）
+  makeDraggable(d, id, true);
+  makeScalable(d, id);
+  def.init && def.init(d, id);
+  return d;
+}
+
+function makePhoto(file, label, id, x, y, cfg) {
+  cfg = cfg || {};
+  const d = document.createElement("div");
+  d.className = "polaroid";
+  if (cfg.w) d.style.width = cfg.w + "px";
+  d.dataset.z = cfg.z || "";
+  if (cfg.z) d.style.zIndex = cfg.z;
+  const fastener = cfg.tape
+    ? '<i class="tape tl"></i><i class="tape tr"></i>'
+    : '<span class="clip" style="--ct:' +
+      (((cfg.rot || 0) > 0 ? -1 : 1) * (1.5 + Math.random() * 2)).toFixed(1) + 'deg"></span>';
+  d.innerHTML =
+    '<button class="del" title="删除">×</button>' + fastener +
+    '<div class="ph"><img alt=""></div><div class="cap"></div>' +
+    '<i class="rot-h" title="拖动旋转">⟳</i>';
+  const img = d.querySelector("img");
+  const ph = d.querySelector(".ph");
+  const cap = d.querySelector(".cap");
+  const saved = LAYOUT.items[id] || {};            // 用户此前换过的图 / 改过的字
+  if (saved.imgAR) ph.style.aspectRatio = saved.imgAR;   // 相纸窗口比例跟随图片
+  img.src = saved.file || file;
+  img.onerror = () => { img.src = PLACEHOLDER; };
+  cap.textContent = saved.label != null ? saved.label : label;
+
+  // ── 显示范围：双击进入"调整模式"（拖动=平移画面、滚轮=缩放画面），右键=换图 ──
+  let imgFit = Object.assign({ zoom: 1, tx: 0, ty: 0 }, saved.imgFit || {});
+  let cropMode = false;
+  const applyImgFit = () => {
+    const tx = +imgFit.tx || 0, ty = +imgFit.ty || 0;
+    const z = Math.min(3, Math.max(1, +imgFit.zoom || 1));
+    img.style.transform = "translate(" + tx.toFixed(1) + "%," + ty.toFixed(1) + "%) scale(" + z.toFixed(3) + ")";
+  };
+  applyImgFit();
+  const saveImgFit = () => {
+    LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { imgFit });
+    persist();
+  };
+  const setCrop = on => {
+    cropMode = on;
+    d.classList.toggle("crop-mode", on);
+    showToast(on ? "调整画面：拖动平移 · 滚轮缩放 · 双击完成" : "画面已保存");
+    if (!on) saveImgFit();
+  };
+
+  // 右键图片 → 换成自己的照片（相纸窗口自动跟随图片比例，画面完整不裁切）
+  const fitPhotoRatio = src => {
+    const probe = new Image();
+    probe.onload = () => {
+      if (!probe.naturalWidth || !probe.naturalHeight) return;
+      const ar = Math.min(1.9, Math.max(0.55, probe.naturalWidth / probe.naturalHeight));
+      ph.style.aspectRatio = ar.toFixed(3);
+      LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { imgAR: +ar.toFixed(3) });
+      persist();
+    };
+    probe.src = src;
+  };
+  // 新插入/恢复的图都 probe 比例：占位图 404 会静默跳过，真实图片自动适配相纸
+  if (saved.file || file) fitPhotoRatio(saved.file || file);
+
+  img.title = "双击调画面 · 右键换图";
+  img.addEventListener("contextmenu", async e => {
+    e.preventDefault(); e.stopPropagation();
+    if (!(window.felt && window.felt.pickPhoto)) return;
+    const files = await window.felt.pickPhoto();
+    if (!files || !files.length) return;
+    img.src = files[0];
+    img.onerror = () => { img.src = PLACEHOLDER; };
+    imgFit = { zoom: 1, tx: 0, ty: 0 };
+    applyImgFit();
+    LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { file: files[0], imgFit });
+    persist();
+    fitPhotoRatio(files[0]);
+    setCrop(true);
+  });
+
+  // 双击图片 → 进入/退出调整模式
+  img.addEventListener("dblclick", e => {
+    e.stopPropagation();
+    setCrop(!cropMode);
+  });
+
+  // 调整模式中：拖动 = 平移画面（否则冒泡为移动整张照片）
+  img.draggable = false;
+  let cropX, cropY, cropScale, cropRotation;
+  BI.bindGesture(img, { scope: d, allow: () => cropMode,
+    start: () => {
+      cropX = +imgFit.tx || 0; cropY = +imgFit.ty || 0;
+      cropScale = parseFloat(d.style.getPropertyValue("--s")) || 1;
+      cropRotation = parseFloat(d.style.getPropertyValue("--rot")) || 0;
+    },
+    move: (e, down) => {
+      const delta = BI.localDelta(e.clientX - down.clientX, e.clientY - down.clientY, cropRotation, cropScale);
+      imgFit.tx = cropX + delta.x / Math.max(1, img.offsetWidth) * 100;
+      imgFit.ty = cropY + delta.y / Math.max(1, img.offsetHeight) * 100;
+      applyImgFit();
+    },
+    end: saveImgFit,
+  });
+
+  // 点文字 → 直接改（文字区专用于编辑，按住它不会拖动照片）
+  cap.title = "点一下改字 · Enter保存 · Esc取消";
+  const captionEditor = boardEditor(cap, { selectAll: true, change: (text, { draft }) => {
+    const label = draft ? text : text.trim();
+    LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { label }); persist(); return label;
+  } });
+  cap.addEventListener("click", () => captionEditor.begin());
+
+  wall.appendChild(d);
+  placeC(d, id, x, y);        // 必须先入 DOM 再定位（要量 offsetWidth）
+  makeDraggable(d, id, true);
+  makeRotatable(d, id, cfg.rot);
+  makeScalable(d, id);
+
+  // 滚轮：调整模式 = 缩放画面内容；普通 = 缩放照片本体
+  d.addEventListener("wheel", e => {
+    if (!e.deltaY || e.target.closest('[contenteditable]:not([contenteditable="false"])')) return;
+    e.preventDefault();
+    if (cropMode) {
+      imgFit.zoom = Math.min(3, Math.max(1, (+imgFit.zoom || 1) + (e.deltaY < 0 ? 0.08 : -0.08)));
+      applyImgFit();
+      saveImgFit();
+      return;
+    }
+    const cur = parseFloat(d.style.getPropertyValue("--s")) || 1;
+    const next = Math.min(2.6, Math.max(0.35, cur + (e.deltaY < 0 ? 0.07 : -0.07)));
+    d.style.setProperty("--s", next.toFixed(3));
+    LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { s: +next.toFixed(3) });
+    keepBoardItemVisible(d, false); saveBoardPosition(d);
+    persist();
+  }, { passive: false });
+}
+// 选图并钉到板上（编辑模式的「＋照片」与常驻 ＋ 按钮共用）
+async function addPhotosFromPicker() {
+  if (!(window.felt && window.felt.pickPhoto)) return;
+  const files = await window.felt.pickPhoto();
+  files.forEach((f, i) => {
+    const id = "photo:" + f;
+    const x = 46 + i * 4, y = 36 + i * 4;      // 落在板中央附近，多张错开
+    const rot = +(Math.random() * 6 - 3).toFixed(1);
+    makePhoto(f, "新照片", id, x, y, { rot, w: 300 });
+    LAYOUT.added.push({ type: "photo", file: f, id, x, y, rot, w: 300 });
+  });
+  if (files.length) persist();
+}
+// 从资源管理器把图片直接拖上毛毡板 = 钉照片
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", async e => {
+  e.preventDefault();
+  const files = [...e.dataTransfer.files].filter(f => /\.(jpe?g|png|gif|webp|bmp)$/i.test(f.name));
+  for (const f of files) {
+    const src = window.felt.pathForFile && window.felt.pathForFile(f);
+    if (!src) continue;
+    const file = await window.felt.importPhoto(src);
+    if (!file) continue;
+    const id = "photo:" + file;
+    const x = Math.min(Math.max(+(e.clientX / innerWidth * 100).toFixed(1), 8), 90);
+    const y = Math.min(Math.max(+(e.clientY / innerHeight * 100).toFixed(1), 10), 86);
+    const rot = +(Math.random() * 6 - 3).toFixed(1);
+    makePhoto(file, "新照片", id, x, y, { rot, w: 210 });
+    LAYOUT.added.push({ type: "photo", file, id, x, y, rot });
+  }
+  if (files.length) persist();
+});
+document.getElementById("miniImg").src = CONFIG.PHOTOS[0] ? CONFIG.PHOTOS[0].file : "";
+document.getElementById("miniImg").onerror = e => { e.target.src = PLACEHOLDER; };
+
+/* ────────── AI 整理的热点资讯 ────────── */
+const newsRefresh = document.getElementById("newsRefresh");
+const newsStatus = document.getElementById("newsStatus");
+const newsList = document.getElementById("newsList");
+const newsImport = document.getElementById("newsImport");
+const newsCopyPrompt = document.getElementById("newsCopyPrompt");
+const newsEmptyText = newsStatus.textContent;
+const newsClock = new Intl.DateTimeFormat("zh-CN", {
+  month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false,
+});
+let renderedNewsItems = "";
+let newsSyncWarning = "";
+
+function makeNewsItem({ title, summary, source, url }) {
+  const row = document.createElement("li");
+  if (!summary && !source && !url) {
+    const label = document.createElement("div");
+    label.className = "nc-title";
+    label.textContent = title;
+    row.append(label);
+    return row;
+  }
+  const details = document.createElement("details");
+  details.setAttribute("name", "news-entry");
+  const label = document.createElement("summary");
+  label.className = "nc-title";
+  label.dataset.noDrag = "";
+  label.textContent = title;
+  const body = document.createElement("div");
+  body.className = "nc-detail";
+  if (summary) {
+    const description = document.createElement("p");
+    description.textContent = summary;
+    body.append(description);
+  }
+  if (source) {
+    const attribution = document.createElement("p");
+    attribution.className = "nc-source";
+    attribution.textContent = "来源 · " + source;
+    body.append(attribution);
+  }
+  if (url) {
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "nc-action nc-copy";
+    copy.textContent = "复制链接";
+    copy.addEventListener("click", async () => {
+      const copied = await window.felt?.copyNewsLink?.(url).catch(() => false);
+      showToast(copied ? "原文链接已复制" : "暂时无法复制链接");
+    });
+    body.append(copy);
+  }
+  details.append(label, body);
+  row.append(details);
+  return row;
+}
+
+function renderNews(snapshot) {
+  const items = snapshot?.items || [];
+  const serialized = JSON.stringify(items);
+  if (serialized !== renderedNewsItems) {
+    newsList.replaceChildren(...items.map(makeNewsItem));
+    renderedNewsItems = serialized;
+  }
+  if (!items.length) {
+    newsStatus.textContent = newsSyncWarning || newsEmptyText;
+    return;
+  }
+  const updatedAt = Date.parse(snapshot.updated);
+  newsStatus.textContent = newsSyncWarning || (Number.isFinite(updatedAt) ? "AI 整理 · " + newsClock.format(updatedAt) : "AI 整理");
+}
+
+function setupNewsActions(renderAIWidgets, getRevision = () => 0) {
+newsRefresh.addEventListener("click", async () => {
+  const revision = getRevision();
+  newsRefresh.disabled = true;
+  newsRefresh.textContent = "同步中…";
+  try {
+    const result = await window.felt.refreshAIWidgets();
+    const widgets = result.widgets;
+    const warning = result.warnings?.[0]?.message || "";
+    newsSyncWarning = warning;
+    if (revision === getRevision()) renderAIWidgets(widgets);
+    if (warning) {
+      const remaining = result.warnings.length > 1 ? `（另有 ${result.warnings.length - 1} 条资讯提示）` : "";
+      newsStatus.textContent = warning + remaining;
+      showToast(warning + remaining);
+    } else {
+      const hasNews = widgets.some(widget => widget.id === "news" && widget.items.length);
+      if (result.failed) showToast(hasNews ? "有来源暂时无法连接，已保留可用的资讯" : "暂时无法同步，可用「粘贴导入」");
+      else showToast(hasNews ? "资讯已同步" : "数据源里还没有资讯，可用「粘贴导入」");
+    }
+  } catch {
+    showToast("暂时无法同步，可用「粘贴导入」");
+  } finally {
+    newsRefresh.disabled = false;
+    newsRefresh.textContent = "同步";
+  }
+});
+newsCopyPrompt.addEventListener("click", async () => {
+  const copied = await window.felt?.copyNewsPrompt?.().catch(() => false);
+  showToast(copied ? "提示词已复制，可以发给你选的 AI" : "暂时无法复制提示词");
+});
+newsImport.addEventListener("click", async () => {
+  const revision = getRevision();
+  newsImport.disabled = true;
+  try {
+    const result = await window.felt.importNewsFromClipboard();
+    if (result.ok && revision === getRevision()) renderAIWidgets(result.widgets);
+    showToast(result.message || (result.ok ? "资讯已导入" : "无法导入资讯"));
+  } catch {
+    showToast("导入失败，请重新复制 AI 生成的资讯 JSON");
+  } finally {
+    newsImport.disabled = false;
+  }
+});
+}
+
+/* ────────── 便签 ────────── */
+const zone = document.getElementById("stickyZone");
+function makeSticky(text, id, x, y, tilt) {
+  const d = document.createElement("div");
+  d.className = "sticky";
+  d.style.setProperty("--tilt", tilt + "deg");
+  d.innerHTML =
+    '<button class="del" title="删除">×</button>' +
+    '<span class="pin" style="--pin-c: var(--pin-red)"></span>' +
+    '<div class="txt"></div>';
+  const t = d.querySelector(".txt");
+  t.textContent = LAYOUT.items[id]?.text ?? text;
+  placeEl(d, id, x, y);
+  makeDraggable(d, id);
+  t.title = "双击编辑 · Ctrl+Enter保存 · Esc取消";
+  const editor = boardEditor(t, { multiline: true, change: text => {
+    LAYOUT.items[id] = Object.assign({}, LAYOUT.items[id], { text }); persist(); return text;
+  } });
+  // 便签未编辑时仍可从正文拖动，进入编辑后由contenteditable选择器避让。
+  delete t.dataset.noDrag;
+  d.addEventListener("dblclick", e => { if (!e.target.closest("button,.scale-h")) editor.begin(); });
+  zone.appendChild(d);
+  makeScalable(d, id);
+}
+
+/* ────────── 晴天娃娃 ────────── */
+const teruZone = document.getElementById("teruZone");
+function makeTeru(t, id, x, y) {
+  const d = document.createElement("div");
+  d.className = "teru";
+  d.style.fontSize = t.size + "px";
+  d.style.setProperty("--rope", t.rope + "px");
+  d.style.setProperty("--dur", t.dur + "s");
+  d.style.setProperty("--dl", (-Math.random() * 4).toFixed(2) + "s");
+  d.style.setProperty("--amp", t.amp + "deg");
+  d.style.setProperty("--amp2", -t.amp + "deg");
+  d.innerHTML =
+    '<button class="del" title="删除">×</button>' +
+    '<i class="nail"></i><i class="rope"></i>' +
+    '<b class="head"><i class="eye l"></i><i class="eye r"></i>' +
+    '<i class="blush l"></i><i class="blush r"></i><i class="mouth"></i></b>' +
+    '<b class="skirt"></b>';
+  placeEl(d, id, x, y);
+  makeDraggable(d, id);
+  makeScalable(d, id);
+  teruZone.appendChild(d);
+}
+
+/* ══════════ 启动：读布局 → 渲染部件 → 挂编辑菜单 ══════════ */
+(async () => {
+  try {
+    const l = await window.felt.loadLayout();
+    if (l) LAYOUT = Object.assign({ items: {}, deleted: [], added: [] }, l);
+  } catch (e) {}
+  if (LAYOUT.v !== 4) {   // 旧版布局：保留增删/便签文字/照片角度，位置按新默认重排
+    const keep = {};
+    for (const k in LAYOUT.items) {
+      const it = LAYOUT.items[k], o = {};
+      if (typeof it.rot === "number") o.rot = it.rot;
+      if (it.text) o.text = it.text;
+      // 必须保留照片身份：丢了 file 就会回到不存在的 photos/1.jpg → 占位图
+      if (it.file) o.file = it.file;
+      if (it.label) o.label = it.label;
+      if (Object.keys(o).length) keep[k] = o;
+    }
+    LAYOUT.items = keep; LAYOUT.v = 4; persist();
+  }
+
+  // CONFIG 基础部件（被删过的跳过）
+  // 默认排版：一大带三小、右上压左下轻微重叠，z 值控制谁压谁
+  const PHOTO_POS = [
+    { x: 13,   y: 21 },   // 锚点大图
+    { x: 25.5, y: 14.5 }, // 压大图右肩（胶带）
+    { x: 15,   y: 45  },  // 塞进大图下缘后面
+    { x: 24.5, y: 53.5 }, // 最小，压 p3 右下角（胶带）
+  ];
+  CONFIG.PHOTOS.forEach((p, i) => {
+    if (isDead("photo:" + p.file)) return;
+    makePhoto(p.file, p.label, "photo:" + p.file, PHOTO_POS[i].x, PHOTO_POS[i].y, p);
+  });
+  CONFIG.STICKIES.forEach((s, i) => {
+    const id = "sticky:" + s.text.slice(0, 8) + i;
+    if (isDead(id)) return;
+    makeSticky(s.text, id, 39 + i * 2, 74, s.tilt);
+  });
+  CONFIG.TERUS.forEach((t, i) => {
+    if (isDead("teru" + i)) return;
+    makeTeru(t, "teru" + i, t.left, t.top);
+  });
+
+  // 用户曾添加的部件
+  LAYOUT.added.forEach(a => {
+    if (a.type === "photo") makePhoto(a.file, "新照片", a.id, a.x, a.y, { rot: a.rot, w: BI.finite(a.w, 210) });
+    if (a.type === "sticky") makeSticky("双击改字", a.id, a.x, a.y, -2);
+    if (a.type === "teru") makeTeru(a.cfg, a.id, a.x, a.y);
+    if (a.type === "widget") makeWidget(a.kind, a.id, a.x, a.y);
+  });
+
+  // 单件部件：MP3 播放器 / 资讯纸 / 小卡（可拖可删，删了可恢复）
+  [["mp3", "mp3", 72, 24], ["news", "newsCard", 6, 64], ["mini", "miniCard", 84, 72]]
+  .forEach(([id, elId, x, y]) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.classList.add("item");
+    el.dataset.id = id;
+    if (isDead(id)) el.style.display = "none";
+    placeEl(el, id, x, y);
+    makeDraggable(el, id);
+    makeScalable(el, id);
+  });
+  // 编辑开关与菜单
+  const editToggle = document.getElementById("editToggle");
+  const widgetLibrary = document.getElementById("widgetLib");
+  const widgetLibraryTrigger = document.querySelector('#editBar [data-add="widget"]');
+  const widgetLibraryClose = document.getElementById("widgetLibClose");
+  function setWidgetLibraryOpen(on) {
+    const opened = !widgetLibrary.hidden;
+    widgetLibrary.hidden = !on;
+    widgetLibraryTrigger.setAttribute("aria-expanded", String(!!on));
+    if (opened === !!on) return;
+    if (on) {
+      window.felt?.editFocus?.(true);
+      widgetLibraryClose.focus({ preventScroll: true });
+    } else {
+      if (document.body.classList.contains("edit")) widgetLibraryTrigger.focus({ preventScroll: true });
+      window.felt?.editFocus?.(false);
+    }
+  }
+  editToggle.addEventListener("click", () => {
+    const editing = document.body.classList.toggle("edit");
+    editToggle.setAttribute("aria-pressed", String(editing));
+    if (!editing) setWidgetLibraryOpen(false);
+  });
+  widgetLibraryClose.addEventListener("click", () => setWidgetLibraryOpen(false));
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.key !== "Escape" || widgetLibrary.hidden) return;
+    if (event.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setWidgetLibraryOpen(false);
+  });
+  document.getElementById("quickPhoto").addEventListener("click", addPhotosFromPicker);
+
+  // Keep the existing scenery button and wooden frame; the library owns media lifecycles.
+  window.initSceneryWallpapers({ showToast });
+
+  document.querySelectorAll("#widgetLib [data-w]").forEach(b => b.addEventListener("click", () => {
+    const kind = b.dataset.w;
+    if (kind === "news") {
+      restoreSingleBoardItem("news");
+      setWidgetLibraryOpen(false);
+      return;
+    }
+    const id = "widget-" + kind + "-" + Date.now();
+    const x = +(36 + Math.random() * 14).toFixed(1), y = +(28 + Math.random() * 12).toFixed(1);
+    makeWidget(kind, id, x, y);
+    LAYOUT.added.push({ type: "widget", kind, id, x, y });
+    persist();
+    setWidgetLibraryOpen(false);
+  }));
+
+  // AI 令牌备用入口：托盘图标找不到时，从编辑菜单一键复制（复制走主进程——
+  // navigator.clipboard 需要窗口焦点，毛毡板永不抢焦点，只能失败）
+  document.getElementById("btnAiToken").addEventListener("click", async () => {
+    if (!(window.felt && window.felt.copyAIToken)) return;
+    const r = await window.felt.copyAIToken();
+    showToast("令牌已复制 · 端口 " + r.port + " · 只听 127.0.0.1");
+  });
+
+  // 桌面快捷方式一键创建（多目录降级：桌面被拦 → 主目录 → 应用目录；结果如实提示）
+  document.getElementById("btnShortcut").addEventListener("click", async () => {
+    if (!(window.felt && window.felt.createDesktopShortcut)) return;
+    const r = await window.felt.createDesktopShortcut();
+    if (r.ok) {
+      showToast(r.where === "桌面"
+        ? "已创建桌面「毛毡板」图标，双击即启动"
+        : "已创建到 " + r.where + "：" + r.path + " （安全软件拦了桌面写入）——请在资源管理器里把它剪切到桌面");
+    } else {
+      showToast("创建失败：" + r.err);
+    }
+  });
+
+  // 应用内退出：双击确认（防误触）。毛毡板全屏铺满时任务栏是隐藏的，托盘路径不可靠，退出必须有自己的按钮
+  let quitPending = false, quitTimer = null;
+  document.getElementById("btnQuit").addEventListener("click", () => {
+    if (quitPending) {
+      quitPending = false;
+      clearTimeout(quitTimer);
+      window.felt.quitApp();
+      return;
+    }
+    quitPending = true;
+    showToast("再点一次「退出毛毡板」确认退出");
+    clearTimeout(quitTimer);
+    quitTimer = setTimeout(() => { quitPending = false; }, 3000);
+  });
+
+  /* ── 桌面调色：主色 → HSL 派生整套配色，写入 CSS 变量；毛毡/纸卡/MP3 一起变 ── */
+  const THEME_PRESETS = [
+    { n: "灰绿", c: "#798174" }, { n: "暖棕", c: "#8a6b4e" },
+    { n: "夜蓝", c: "#4a6076" }, { n: "樱粉", c: "#a97b86" },
+    { n: "苔青", c: "#5c7a72" }, { n: "墨灰", c: "#54565c" },
+    { n: "姜黄", c: "#9a7b3f" }, { n: "藕紫", c: "#7a6b86" }
+  ];
+  const DEFAULT_THEME = "#798174";
+  const hex2hsl = hex => {
+    const v = String(hex).replace("#", "");
+    let r = parseInt(v.slice(0, 2), 16) / 255, g = parseInt(v.slice(2, 4), 16) / 255, b = parseInt(v.slice(4, 6), 16) / 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    let h = 0, s = 0, l = (max + min) / 2;
+    if (d) {
+      s = l > .5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0));
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return [Math.round(h), Math.round(s * 100), Math.round(l * 100)];
+  };
+  const hsl = (h, s, l, a) => "hsl(" + ((h % 360) + 360) % 360 + " " + Math.max(0, Math.min(100, s)) + "% " + Math.max(0, Math.min(100, l)) + "%" + (a != null ? " / " + a : "") + ")";
+  function applyTheme(hex) {
+    const [h, s, l] = hex2hsl(hex);
+    const st = document.documentElement.style;
+    const fs = x => Math.max(0, Math.min(100, x));
+    st.setProperty("--theme-felt", hex);
+    st.setProperty("--theme-felt-surface",
+      "radial-gradient(ellipse 95% 100% at 34% 27%, " + hsl(h, Math.min(s, 30), fs(l + 12), .13) + ", transparent 72%), " +
+      "linear-gradient(135deg, " + hsl(h, Math.min(s, 22), fs(l + 5)) + " 0%, " + hsl(h, Math.min(s, 20), fs(l)) + " 52%, " + hsl(h, Math.min(s, 20), fs(l - 6)) + " 100%)");
+    st.setProperty("--theme-ink", hsl(h, Math.min(s, 22), fs(l - 42)));
+    st.setProperty("--theme-muted", hsl(h, Math.min(s, 18), fs(l - 18)));
+    st.setProperty("--theme-accent", hsl(h + 150, Math.max(38, Math.min(s + 24, 68)), fs(l - 8)));
+    st.setProperty("--theme-paper",
+      "radial-gradient(ellipse at 12% 0%, #ffffffb8, transparent 68%), " +
+      "linear-gradient(165deg, " + hsl(h, 26, 97) + " 0%, " + hsl(h, 24, 92) + " 100%)");
+    st.setProperty("--theme-polaroid",
+      "linear-gradient(150deg, " + hsl(h, 20, 99) + ", " + hsl(h, 22, 95) + " 82%, " + hsl(h, 24, 90) + ")");
+    try { localStorage.setItem("felt-theme", hex); } catch (e) {}
+    const color = document.getElementById("tpColor");
+    if (color) color.value = hex;
+    const label = document.getElementById("tpColorLabel");
+    if (label) label.textContent = hex;
+    document.querySelectorAll("#tpSwatches .tp-swatch").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.c.toLowerCase() === String(hex).toLowerCase()));
+    });
+    // MP3 跟随模式：桌面色变了，同步它的取色器显示（实际颜色由 CSS var(--theme-*) 自动联动）
+    try {
+      if (!localStorage.getItem("mp3-theme")) {
+        const mc = document.getElementById("mp3Color");
+        if (mc && /^#[0-9a-f]{6}$/i.test(hex)) mc.value = hex;
+      }
+    } catch (e) {}
+  }
+  (function initTheme() {
+    let saved = DEFAULT_THEME;
+    try { saved = localStorage.getItem("felt-theme") || DEFAULT_THEME; } catch (e) {}
+    const wrap = document.getElementById("tpSwatches");
+    if (wrap) {
+      THEME_PRESETS.forEach(p => {
+        const b = document.createElement("button");
+        b.className = "tp-swatch";
+        b.style.background = p.c;
+        b.title = p.n;
+        b.dataset.c = p.c;
+        b.setAttribute("aria-label", p.n);
+        b.addEventListener("click", () => applyTheme(p.c));
+        wrap.appendChild(b);
+      });
+    }
+    const color = document.getElementById("tpColor");
+    if (color) color.addEventListener("input", () => applyTheme(color.value));
+    const panel = document.getElementById("themePanel");
+    const btn = document.getElementById("btnTheme");
+    if (btn && panel) btn.addEventListener("click", () => {
+      panel.hidden = !panel.hidden;
+      btn.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+    const close = document.getElementById("tpClose");
+    if (close && panel) close.addEventListener("click", () => { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); });
+    const reset = document.getElementById("tpReset");
+    if (reset) reset.addEventListener("click", () => applyTheme(DEFAULT_THEME));
+    document.addEventListener("mousedown", e => {
+      if (panel && !panel.hidden && !panel.contains(e.target) && e.target !== btn) {
+        panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    applyTheme(saved);
+  })();
+
+  /* ── MP3 独立调色：只改播放器变量，与桌面主题互不干扰 ── */
+  const MP3_DEFAULT = null;   // null = 跟随桌面主题
+  function applyMP3Theme(hex) {
+    const st = document.documentElement.style;
+    const clr = document.getElementById("mp3Color");
+    const label = document.getElementById("mp3ColorLabel");
+    if (!hex) {
+      // 跟随桌面：移除内联覆盖，让 theme.css 的 --mp3-* 默认值（引用 --theme-*）生效
+      ["--mp3-accent", "--mp3-shell-a", "--mp3-shell-b", "--mp3-screen-a", "--mp3-screen-b"].forEach(k => st.removeProperty(k));
+      if (label) { label.textContent = "跟随桌面"; label.style.color = ""; }
+      if (clr) {
+        const base = document.documentElement.style.getPropertyValue("--theme-felt") || DEFAULT_THEME;
+        clr.value = /^#[0-9a-f]{6}$/i.test(base) ? base : (base.charAt(0) === "#" ? base : "#" + base);
+      }
+      try { localStorage.removeItem("mp3-theme"); } catch (e) {}
+    } else {
+      const [h, s, l] = hex2hsl(hex);
+      const fs = x => Math.max(0, Math.min(100, x));
+      st.setProperty("--mp3-accent", hsl(h + 150, Math.max(40, Math.min(s + 24, 68)), fs(l - 8)));
+      st.setProperty("--mp3-shell-a", hsl(h, Math.min(s, 22), fs(l + 2)));
+      st.setProperty("--mp3-shell-b", hsl(h, Math.min(s, 22), fs(l - 14)));
+      st.setProperty("--mp3-screen-a", hsl(h, Math.min(s, 26), fs(l - 36)));
+      st.setProperty("--mp3-screen-b", hsl(h, Math.min(s, 26), fs(l - 46)));
+      if (label) { label.textContent = hex; label.style.color = ""; }
+      if (clr) clr.value = hex;
+      try { localStorage.setItem("mp3-theme", hex); } catch (e) {}
+    }
+    document.querySelectorAll("#mp3Swatches .tp-swatch").forEach(b => {
+      b.setAttribute("aria-pressed", String(hex && b.dataset.c.toLowerCase() === hex.toLowerCase()));
+    });
+  }
+  (function initMP3Theme() {
+    const wrap = document.getElementById("mp3Swatches");
+    if (wrap) {
+      THEME_PRESETS.forEach(p => {
+        const b = document.createElement("button");
+        b.className = "tp-swatch"; b.style.background = p.c; b.title = p.n;
+        b.dataset.c = p.c; b.setAttribute("aria-label", p.n);
+        b.addEventListener("click", () => applyMP3Theme(p.c));
+        wrap.appendChild(b);
+      });
+    }
+    const clr = document.getElementById("mp3Color");
+    if (clr) clr.addEventListener("input", () => applyMP3Theme(clr.value));
+    const tint = document.getElementById("mp3Tint");
+    const panel = document.getElementById("mp3ThemePanel");
+    const mp3Btn = document.getElementById("btnMp3Theme");
+    const togglePanel = () => { if (panel) panel.hidden = !panel.hidden; };
+    // 色轮：mousedown/pointerdown 都拦，避免被拖动/收起逻辑吞掉 click
+    if (tint) {
+      ["mousedown", "pointerdown"].forEach(t => tint.addEventListener(t, e => e.stopPropagation()));
+      tint.addEventListener("click", e => { e.stopPropagation(); togglePanel(); });
+    }
+    // 编辑菜单的显式入口：不依赖悬停小色轮
+    if (mp3Btn) {
+      ["mousedown", "pointerdown"].forEach(t => mp3Btn.addEventListener(t, e => e.stopPropagation()));
+      mp3Btn.addEventListener("click", e => { e.stopPropagation(); togglePanel(); });
+    }
+    const close = document.getElementById("mp3Close");
+    if (close && panel) close.addEventListener("click", () => { panel.hidden = true; });
+    const follow = document.getElementById("mp3Follow");
+    if (follow) follow.addEventListener("click", () => applyMP3Theme(null));
+    document.addEventListener("mousedown", e => {
+      if (panel && !panel.hidden && !panel.contains(e.target) && e.target !== tint && e.target !== mp3Btn) panel.hidden = true;
+    });
+    let saved = MP3_DEFAULT;
+    try { saved = localStorage.getItem("mp3-theme") || MP3_DEFAULT; } catch (e) {}
+    applyMP3Theme(saved);
+  })();
+
+  /* ── AI 推送小组件：其他 AI 助手把 JSON 写进 ~/.mywidgets，毛毡板自动展示 ──
+     纯文本渲染（textContent），同 id 覆盖；× 是"隐藏"不是删除，位置/隐藏状态持久 */
+  const AI_CARDS = Object.create(null);
+  function aiRelTime(iso) {
+    const t = Date.parse(iso);
+    if (isNaN(t)) return "";
+    const m = Math.floor((Date.now() - t) / 60000);
+    if (m < 1) return "刚刚";
+    if (m < 60) return m + " 分钟前";
+    if (m < 1440) return Math.floor(m / 60) + " 小时前";
+    return Math.floor(m / 1440) + " 天前";
+  }
+  function aiFindPos(wid) {
+    return (LAYOUT.added || []).find(a => a.type === "aiwidget" && a.wid === wid);
+  }
+  function ensureAICard(w) {
+    let card = AI_CARDS[w.id];
+    if (card) return card;
+    let pos = aiFindPos(w.id);
+    if (!pos) {
+      pos = { type: "aiwidget", wid: w.id, x: +(54 + Math.random() * 14).toFixed(1), y: +(16 + Math.random() * 12).toFixed(1) };
+      LAYOUT.added.push(pos); persist();
+    }
+    const d = document.createElement("div");
+    d.className = "item widget ai-widget";
+    d.innerHTML = '<button class="aiw-hide" title="隐藏（内容更新时还会出现）">×</button>' +
+      '<div class="wg-title"></div>' +
+      '<div class="aiw-value"></div>' +
+      '<div class="aiw-sub"></div>' +
+      '<ul class="aiw-items"></ul>' +
+      '<div class="aiw-upd"></div>';
+    wall.appendChild(d);
+    placeC(d, "aiw-" + w.id, pos.x, pos.y);
+    makeDraggable(d, "aiw-" + w.id, true);
+    makeScalable(d, "aiw-" + w.id);
+    d.querySelector(".aiw-hide").addEventListener("click", () => {
+      d.style.display = "none";
+      pos.hidden = true; persist();
+      showToast("已隐藏「" + w.id + "」，删除 .mywidgets 里对应文件即彻底消失");
+    });
+    AI_CARDS[w.id] = { el: d, pos };
+    return card = AI_CARDS[w.id];
+  }
+  let aiWidgetsRenderRevision = 0;
+  function renderAIWidgets(list = []) {
+    ++aiWidgetsRenderRevision;
+    renderNews(list.find(widget => widget.id === "news"));
+    const visibleIds = new Set();
+    list.forEach(w => {
+      if (w.id === "news") return;
+      visibleIds.add(w.id);
+      const c = ensureAICard(w);
+      const el = c.el;
+      const stale = w.updated && !isNaN(Date.parse(w.updated)) && (Date.now() - Date.parse(w.updated)) > 86400000;
+      el.classList.toggle("stale", !!stale);
+      el.querySelector(".wg-title").textContent = w.title || w.id;
+      el.querySelector(".aiw-value").textContent = w.value || "";
+      el.querySelector(".aiw-sub").textContent = w.sub || "";
+      const items = document.createDocumentFragment();
+      for (const text of w.items || []) {
+        const item = document.createElement("li");
+        item.textContent = text;
+        items.appendChild(item);
+      }
+      el.querySelector(".aiw-items").replaceChildren(items);
+      const upd = aiRelTime(w.updated);
+      el.querySelector(".aiw-upd").textContent = upd ? "更新于 " + upd : "";
+      el.style.display = c.pos.hidden ? "none" : "";
+    });
+    // 本地文件删除、远程源移除或返回空列表时，让已创建的卡片同步消失。
+    Object.keys(AI_CARDS).forEach(id => {
+      if (!visibleIds.has(id)) AI_CARDS[id].el.style.display = "none";
+    });
+  }
+  function refreshAIWidgets() {
+    if (window.felt && window.felt.listAIWidgets) {
+      const revision = aiWidgetsRenderRevision;
+      window.felt.listAIWidgets().then(list => {
+        if (revision === aiWidgetsRenderRevision) renderAIWidgets(list);
+      }).catch(() => {});
+    }
+  }
+  setupNewsActions(renderAIWidgets, () => aiWidgetsRenderRevision);
+  refreshAIWidgets();
+  if (window.felt && window.felt.onAIWidgets) window.felt.onAIWidgets((list, warnings = []) => {
+    newsSyncWarning = warnings[0]?.message || "";
+    renderAIWidgets(list);
+  });
+  setInterval(refreshAIWidgets, 60000);   // 刷"更新于 N 分钟前"
+
+  // 公共编辑器在pointerdown捕获阶段提交外点，blur/input也走同一保存路径。
+  document.getElementById("btnUndoDelete").addEventListener("click", undoBoardDelete);
+  document.querySelectorAll("#editBar [data-add]").forEach(b => b.addEventListener("click", async () => {
+    const kind = b.dataset.add;
+    if (kind === "widget") {
+      setWidgetLibraryOpen(widgetLibrary.hidden);
+      return;
+    }
+    if (kind === "sticky") {
+      const id = "sticky-u" + Date.now();
+      const x = +(40 + Math.random() * 10).toFixed(1), y = +(52 + Math.random() * 8).toFixed(1);
+      makeSticky("双击改字", id, x, y, +(Math.random() * 6 - 3).toFixed(1));
+      LAYOUT.added.push({ type: "sticky", id, x, y });
+      persist();
+    }
+    if (kind === "teru") {
+      const id = "teru-u" + Date.now();
+      const cfg = {
+        size: +(9 + Math.random() * 6).toFixed(1),
+        rope: 40 + Math.round(Math.random() * 90),
+        dur: +(3.6 + Math.random() * 1.8).toFixed(2),
+        amp: +(3 + Math.random() * 2).toFixed(1),
+      };
+      const x = +(74 + Math.random() * 14).toFixed(1), y = +(4 + Math.random() * 10).toFixed(1);
+      makeTeru(cfg, id, x, y);
+      LAYOUT.added.push({ type: "teru", id, cfg, x, y });
+      persist();
+    }
+  }));
+  function restoreSingleBoardItem(id) {
+    const el = document.querySelector('.item[data-id="' + id + '"]');
+    LAYOUT.deleted = LAYOUT.deleted.filter(x => x !== id);
+    if (el) {
+      el.style.display = "";
+      el.dispatchEvent(new Event("board-show"));
+      keepBoardItemVisible(el);
+    }
+    for (let i = boardUndo.length - 1; i >= 0; i--) if (boardUndo[i].id === id) boardUndo.splice(i, 1);
+    updateBoardUndo(); persist();
+  }
+  document.querySelectorAll("#editBar [data-restore]").forEach(b =>
+    b.addEventListener("click", () => restoreSingleBoardItem(b.dataset.restore)));
+  let boardResetPending = false, boardResetTimer;
+  document.getElementById("btnReset").addEventListener("click", async () => {
+    if (!boardResetPending) {
+      boardResetPending = true;
+      showToast("再次点击「复位布局」确认，当前摆放和新增部件将重置");
+      clearTimeout(boardResetTimer);
+      boardResetTimer = setTimeout(() => { boardResetPending = false; }, 4000);
+      return;
+    }
+    boardResetPending = false; clearTimeout(boardResetTimer); BI.finishEditing();
+    // 重置 = 清空位置/角度/缩放/增删记录，但**不能把照片丢了**。
+    // 原写法 LAYOUT = {items:{}} 会连 file 映射一起抹掉；而 CONFIG.PHOTOS 指向的
+    // photos/1.jpg~4.jpg 在磁盘上并不存在（用户双击换图后存成了 pmw...），
+    // 于是四个相框全变占位图，而真实照片还在目录里无人引用。
+    // 正确做法：先问主进程要 photos/里实际有哪些图，再按槽位顺序回填 file。
+    const prevFiles = CONFIG.PHOTOS.map((p, i) => (LAYOUT.items["photo:" + p.file] || {}).file);
+    LAYOUT = { items: {}, deleted: [], added: [], v: 4 };   // 带 v:4，否则 reload 后又跑一次迁移
+    let onDisk = [];
+    try { onDisk = (window.felt && window.felt.listPhotos) ? await window.felt.listPhotos() : []; } catch (e) {}
+    CONFIG.PHOTOS.forEach((p, i) => {
+      const id = "photo:" + p.file;
+      let want = prevFiles[i];
+      // 该槽位原来的图还在 → 继续用；否则按下标取磁盘上的第 i 张
+      if (!want || !onDisk.includes(want.replace(/^photos\//, ""))) {
+        want = onDisk[i] ? "photos/" + onDisk[i] : null;
+      }
+      if (want) LAYOUT.items[id] = { file: want };
+    });
+    persist();
+    location.reload();
+  });
+  requestAnimationFrame(() => document.querySelectorAll(".item").forEach(el => keepBoardItemVisible(el)));
+  addEventListener("beforeunload", () => { BI.finishEditing(); try { window.felt.saveLayout(LAYOUT); } catch (e) {} });
+})();
+
+/* ══════════ 歌词纸带 ══════════ */
+const audio = new Audio();
+audio.preload = "auto";
+audio.volume = 0.8;
+
+const LP = {
+  songs: [], idx: 0, lines: [], cur: -2,
+  demo: false, playing: false, loadToken: 0, stateToken: 0, lyricsToken: 0,
+  mode: "follow", systemActive: false, systemKey: "", systemLyricsKey: "", systemMedia: null,
+  systemLyricsLoading: false, systemPlain: "",
+  systemControlBusy: false, systemControlAction: "",
+  systemRetryBusy: false, systemRetryToken: 0, systemRevision: 0,
+  seekDrag: null, seekPreviewMs: null, seekPendingMs: null, seekBusy: false, seekBusyKey: "", seekToken: 0,
+  coverToken: 0, coverIdentity: "", coverSource: "", coverLoader: null,
+  systemPositionMs: null, systemDurationMs: null, systemUpdatedAt: 0,
+  demoT: 0, demoLast: 0,
+  listEl: document.getElementById("lpList"),
+  titleEl: document.getElementById("msTitle"),
+  metaEl: document.getElementById("msMeta"),
+  coverEl: document.getElementById("msCover"),
+  topEl: document.querySelector(".ms-top"),
+  // 跟随/本地切换按钮已移除，modeEl 保留为 null 占位以兼容旧引用
+  modeEl: null,
+  retryEl: document.getElementById("lpRetry"),
+  progEl: document.getElementById("msProg"),
+  seekEl: document.getElementById("lpSeek"),
+  timeEl: document.getElementById("msTime"),
+  badgeEl: document.getElementById("lpBadge"),
+  winEl: document.querySelector(".lp-window"),
+  icPlay: document.getElementById("icPlay"),
+  icPause: document.getElementById("icPause"),
+  prevEl: document.getElementById("lpPrev"),
+  playEl: document.getElementById("lpPlay"),
+  nextEl: document.getElementById("lpNext"),
+};
+  // 播放器纯跟随系统媒体；无"本地/跟随"切换按钮（已按用户要求移除）
+  try { localStorage.removeItem("felt-lp-mode"); } catch {}
+
+const DEMO_LRC = `[00:02.00]阳光落在毛毡板的左上角
+[00:08.00]图钉压住了四月的信
+[00:14.00]风铃数着经过的风
+[00:20.00]一行 一行 都是慢的
+[00:26.00]歌词在纸带上轻轻滚动
+[00:32.00]像午后不慌不忙的钟
+[00:38.00]把心事钉在墙上
+[00:44.00]抬头就看得见的地方`;
+const DEMO_DUR = 50;
+
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function parseLRC(text) {
+  const out = [];
+  const offset = Number(String(text || "").match(/\[offset:\s*([+-]?\d+)\s*\]/i)?.[1] || 0) / 1000;
+  for (const raw of (text || "").split(/\r?\n/)) {
+    const times = [...raw.matchAll(/\[(\d+):(\d+)(?:[.:](\d+))?\]/g)];
+    if (!times.length) continue;
+    const content = raw.replace(/\[[^\]]*\]/g, "").trim();
+    for (const m of times) {
+      const frac = m[3] ? +("0." + m[3]) : 0;
+      out.push({ t: Math.max(0, (+m[1]) * 60 + (+m[2]) + frac - offset), content });
+    }
+  }
+  return out.sort((a, b) => a.t - b.t);
+}
+function renderLines() {
+  LP.cur = -2;
+  LP.listEl.style.transform = "translateY(0px)";
+  LP.winEl.classList.toggle("plain-lyrics", !!(LP.systemActive && LP.systemPlain));
+  LP.winEl.scrollTop = 0;
+  const status = LP.systemMedia?.lyricStatus;
+  const appLike = !LP.systemMedia?.artist && LP.systemMedia?.title === LP.systemMedia?.appName;
+  const message = appLike ? "电台/应用音源，无曲目信息可匹配歌词"
+    : LP.systemLyricsLoading ? "正在匹配歌词…" : status === "instrumental" ? "纯音乐 · 无歌词"
+    : status === "error" || LP.systemMedia?.lookupState === "error" ? (LP.systemMedia?.retryAfterMs > 0 ? "网络暂不可用，稍后自动重试" : "暂时无法加载，可点重试")
+    : LP.systemMedia?.canRetry ? "暂未匹配到歌词，可重试" : "暂无匹配歌词";
+  LP.listEl.innerHTML = LP.systemActive && LP.systemPlain
+    ? LP.systemPlain.split(/\r?\n/).map(line => "<li>" + esc(line || "♪") + "</li>").join("")
+    : LP.lines.length
+    ? LP.lines.map(l => "<li>" + esc(l.content || "♪") + "</li>").join("")
+    : (LP.systemActive ? '<li class="lp-empty">' + message + '</li>' : "");
+}
+function findCur(t) {
+  let lo = 0, hi = LP.lines.length - 1, r = -1;
+  while (lo <= hi) {
+    const m = (lo + hi) >> 1;
+    if (LP.lines[m].t <= t) { r = m; lo = m + 1; } else hi = m - 1;
+  }
+  return r;
+}
+function setPlayIcon() {
+  LP.icPlay.style.display = LP.playing ? "none" : "block";
+  LP.icPause.style.display = LP.playing ? "block" : "none";
+}
+
+function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+function syncScroll() {
+  let t, dur = 0;
+  if (LP.systemActive) {
+    const elapsed = LP.systemMedia && LP.systemMedia.playing ? Math.max(0, (Date.now() - LP.systemUpdatedAt) / 1000) : 0;
+    t = LP.systemPositionMs == null ? 0 : (LP.systemPositionMs / 1000) + elapsed;
+    dur = LP.systemDurationMs == null ? 0 : LP.systemDurationMs / 1000;
+    if (dur) t = Math.min(t, dur);
+  } else if (LP.demo) {
+    // 空状态（无系统媒体）：进度归零，不显示演示时长
+    const now = performance.now() / 1000;
+    LP.demoLast = now;
+    t = 0; dur = 0;
+  } else {
+    t = audio.currentTime; dur = audio.duration || 0;
+  }
+  const previewMs = LP.seekPreviewMs ?? LP.seekPendingMs;
+  if (previewMs != null) t = previewMs / 1000;
+  const pct = dur ? Math.min(t / dur * 100, 100) : 0;
+  LP.progEl.style.width = pct + "%";
+  if (!LP.seekDrag) LP.seekEl.value = String(Math.round(pct * 10));
+  LP.seekEl.setAttribute("aria-valuetext", LP.seekBusy ? "定位中 " + fmt(t) : fmt(t) + " / " + fmt(dur));
+  LP.timeEl.textContent = LP.seekBusy ? "定位中 " + fmt(t) : LP.systemActive
+    ? (LP.systemPositionMs == null && previewMs == null ? "--:--" : fmt(t)) + " / " + (dur ? fmt(dur) : "--:--")
+    : fmt(t) + " / " + fmt(dur);
+  if (!LP.lines.length) return;
+  const c = LP.systemActive && LP.systemPositionMs == null && previewMs == null ? -1 : findCur(t);
+  if (c !== LP.cur) {
+    LP.cur = c;
+    const items = LP.listEl.children;
+    for (let i = 0; i < items.length; i++)
+      items[i].className = c >= 0 && i === c ? "on"
+        : (c >= 0 && Math.abs(i - c) === 1 ? "near" : "");   // c<0 时全部熄灭，不误亮 near
+    const li = items[Math.max(c, 0)];
+    if (li) {
+      // 每句可自然换行，必须按实际 DOM 高度居中，不能再用行号 × 固定行高。
+      const y = LP.winEl.clientHeight / 2 - (li.offsetTop + li.offsetHeight / 2);
+      LP.listEl.style.transform = "translateY(" + y + "px)";
+    }
+  }
+}
+function getSeekState() {
+  if (LP.systemActive && LP.mode === "follow") {
+    const m = LP.systemMedia || {};
+    const durationMs = Number(LP.systemDurationMs);
+    const key = "system:" + m.sessionId + ":" + m.trackKey;
+    const reason = m.seekUnavailableReason === "launcher-required" ? "请用桌面快捷方式或 start.cmd 重新启动后拖动进度"
+      : !Number.isFinite(durationMs) || durationMs <= 0 ? "等待歌曲时长后可拖动"
+      // QQ音乐接受系统跳转命令却完全忽略（实测暂停后 seek 也不生效），单独说明，
+      // 避免用户反复拖动却以为程序坏了。
+      : !m.seekAvailable && /QQ\s*音乐|QQMusic/i.test(m.appName || "") ? "QQ音乐不开放外部进度控制，请在其客户端内调整"
+      : !m.seekAvailable || !window.felt?.seekSystemMedia ? "当前播放器不支持从毛毡板调整进度"
+      : LP.systemControlBusy ? "正在等待播放器响应" : null;
+    return { key, durationMs, reason, sessionId: m.sessionId, trackKey: m.trackKey };
+  }
+  if (LP.demo) return { key: "empty", durationMs: 0, reason: "暂无播放中的系统媒体" };
+  const durationMs = audio.duration * 1000;
+  return { key: "local:" + LP.mode + ":" + LP.idx + ":" + audio.src, durationMs,
+    reason: Number.isFinite(durationMs) && durationMs > 0 ? null : "歌曲加载完成后可拖动" };
+}
+function cancelSeek() {
+  LP.seekDrag = null;
+  LP.seekPreviewMs = null;
+  syncScroll();
+}
+function updateSeekUI() {
+  const state = getSeekState();
+  if (LP.seekDrag && LP.seekDrag.key !== state.key) cancelSeek();
+  if (LP.seekBusy && LP.seekBusyKey !== state.key) {
+    ++LP.seekToken;
+    LP.seekBusy = false;
+    LP.seekBusyKey = "";
+    LP.seekPendingMs = null;
+    syncScroll();
+  }
+  LP.seekEl.disabled = !!state.reason || LP.seekBusy;
+  LP.seekEl.title = LP.seekBusy ? "正在定位，等待播放器确认…" : state.reason || "拖动或点击跳转 · 方向键调整 5 秒 · Esc 取消";
+  LP.seekEl.setAttribute("aria-busy", LP.seekBusy ? "true" : "false");
+  LP.seekEl.parentElement.classList.toggle("seek-pending", LP.seekBusy);
+}
+function beginSeek(kind) {
+  updateSeekUI();
+  if (LP.seekEl.disabled) return false;
+  const state = getSeekState();
+  LP.seekDrag = { ...state, kind };
+  LP.seekPreviewMs = Number(LP.seekEl.value) / 1000 * state.durationMs;
+  return true;
+}
+function previewSeek() {
+  if (!LP.seekDrag && !beginSeek("input")) return;
+  LP.seekPreviewMs = Math.min(LP.seekDrag.durationMs, Math.max(0, Number(LP.seekEl.value) / 1000 * LP.seekDrag.durationMs));
+  syncScroll();
+}
+function previewSeekAt(event) {
+  if (LP.seekDrag?.kind !== "pointer") return;
+  const r = LP.seekEl.getBoundingClientRect();
+  const transform = getComputedStyle(document.getElementById("mp3")).transform;
+  const inverse = new DOMMatrix(transform === "none" ? undefined : transform).inverse();
+  const point = inverse.transformPoint(new DOMPoint(event.clientX - r.left - r.width / 2, event.clientY - r.top - r.height / 2));
+  const fraction = Math.min(1, Math.max(0, (point.x + LP.seekEl.offsetWidth / 2) / LP.seekEl.offsetWidth));
+  LP.seekEl.value = String(Math.round(fraction * 1000));
+  previewSeek();
+}
+async function commitSeek() {
+  const drag = LP.seekDrag;
+  if (!drag) return;
+  const state = getSeekState();
+  const targetMs = Math.round(Math.min(state.durationMs, Math.max(0, Number(LP.seekEl.value) / 1000 * state.durationMs)));
+  LP.seekDrag = null;
+  LP.seekPreviewMs = null;
+  if (drag.key !== state.key || state.reason || !Number.isFinite(targetMs)) { syncScroll(); return; }
+  if (!LP.systemActive) {
+    if (LP.demo) { LP.demoT = targetMs / 1000; LP.demoLast = performance.now() / 1000; }
+    else {
+      try { audio.currentTime = targetMs / 1000; }
+      catch { showToast("这首歌曲暂时无法跳转，请稍后重试"); }
+    }
+    syncScroll();
+    return;
+  }
+  const token = ++LP.seekToken;
+  LP.seekBusy = true; LP.seekBusyKey = state.key;
+  LP.seekPendingMs = targetMs;
+  syncScroll();
+  updateModeButton();
+  const stillCurrent = () => token === LP.seekToken && LP.mode === "follow" && LP.systemActive && getSeekState().key === state.key;
+  try {
+    const result = await window.felt.seekSystemMedia(targetMs, state.sessionId, state.trackKey);
+    if (!stillCurrent()) return;
+    if (!result?.ok) {
+      const messages = { unsupported: "当前播放器不支持调整进度", busy: "播放器正在处理上一条操作，请稍后再试",
+        "session-changed": "播放器已切换，请重新拖动", "track-changed": "歌曲已切换，请重新拖动",
+        timeout: "播放器未确认新的进度，请稍后重试", unavailable: "进度控制暂不可用，请重启毛毡板" };
+      showToast(messages[result?.error] || "播放器未能调整进度，请稍后重试");
+      return;
+    }
+    const stateToken = LP.stateToken;
+    const current = await window.felt.getSystemMedia();
+    if (stillCurrent() && stateToken === LP.stateToken) await acceptSystemSnapshot(current);
+  } catch {
+    if (stillCurrent()) showToast("调整进度失败，请稍后重试");
+  } finally {
+    if (token === LP.seekToken) {
+      LP.seekBusy = false;
+      LP.seekBusyKey = "";
+      LP.seekPendingMs = null;
+      syncScroll();
+    }
+    updateModeButton();
+  }
+}
+(function lpLoop() { syncScroll(); requestAnimationFrame(lpLoop); })();
+
+function play() {
+  if (LP.systemActive) return;
+  LP.playing = true;
+  if (!LP.demo) {
+    const token = LP.loadToken;
+    audio.play().catch(() => {
+      if (token !== LP.loadToken || LP.systemActive || LP.demo || !LP.playing) return;
+      LP.playing = false;
+      setPlayIcon();
+      if (typeof showToast === "function") showToast("本地歌曲未能播放，请检查文件或点播放重试");
+    });
+  }
+  setPlayIcon();
+}
+function pause() {
+  if (LP.systemActive) return;
+  LP.playing = false;
+  if (!LP.demo) audio.pause();
+  setPlayIcon();
+}
+function toggle() { LP.playing ? pause() : play(); }
+
+function clearPlayerCover() {
+  ++LP.coverToken;
+  if (LP.coverLoader) {
+    LP.coverLoader.onload = null; LP.coverLoader.onerror = null;
+    LP.coverLoader.removeAttribute("src"); LP.coverLoader = null;
+  }
+  LP.coverIdentity = ""; LP.coverSource = "";
+  LP.coverEl.onload = null; LP.coverEl.onerror = null;
+  LP.coverEl.style.display = "none";
+  LP.coverEl.removeAttribute("src");
+  LP.coverEl.removeAttribute("title");
+  LP.topEl.classList.remove("has-cover");
+}
+function updateSystemCover(m) {
+  const identity = JSON.stringify([m.sessionId || "", m.appName || "", m.title || "", m.artist || "", m.album || "", m.songId || ""]);
+  // 优先用专辑封面；没有时用播放器 App 图标当封面（电台等无曲目信息的场景）。
+  const source = (typeof m.thumbnail === "string" && m.thumbnail) ||
+    (typeof m.appIcon === "string" ? m.appIcon : "");
+  if (identity === LP.coverIdentity && source === LP.coverSource) return;
+  // 清掉已解码的旧位图，再单独预载当前曲目的图；旧请求完成也不能复活旧封面。
+  clearPlayerCover();
+  LP.coverIdentity = identity; LP.coverSource = source;
+  if (!source) return;
+  const token = LP.coverToken;
+  const current = () => token === LP.coverToken && LP.mode === "follow" && LP.systemActive &&
+    identity === LP.coverIdentity && source === LP.coverSource;
+  const fail = () => {
+    if (!current()) return;
+    clearPlayerCover();
+    // 同一条坏图片只尝试一次，直到来源或歌曲变化，避免每次快照反复加载。
+    LP.coverIdentity = identity; LP.coverSource = source;
+  };
+  const loader = new Image();
+  LP.coverLoader = loader;
+  loader.onload = () => {
+    if (!current()) return;
+    LP.coverLoader = null;
+    LP.coverEl.onload = () => {
+      if (!current() || LP.coverEl.getAttribute("src") !== source || !LP.coverEl.naturalWidth) return;
+      LP.coverEl.style.display = "block";
+      LP.topEl.classList.add("has-cover");
+    };
+    LP.coverEl.onerror = fail;
+    LP.coverEl.title = [m.title, m.album].filter(Boolean).join(" · ");
+    LP.coverEl.src = source;
+    if (LP.coverEl.complete && LP.coverEl.naturalWidth) LP.coverEl.onload();
+  };
+  loader.onerror = fail;
+  loader.src = source;
+}
+
+async function loadSong(i, autoplay) {
+  if (!LP.songs.length) return;
+  const token = ++LP.loadToken;
+  const stateToken = LP.stateToken;
+  ++LP.lyricsToken;
+  LP.idx = (i + LP.songs.length) % LP.songs.length;
+  const s = LP.songs[LP.idx];
+  audio.pause(); LP.playing = false;
+  LP.demo = false; LP.cur = -2;
+  LP.systemActive = false; LP.systemMedia = null; LP.systemKey = "";
+  LP.systemLyricsKey = ""; LP.systemPlain = "";
+  LP.badgeEl.style.display = "none";
+  clearPlayerCover();
+  LP.metaEl.textContent = "本地音乐 · 本地 LRC";
+  LP.titleEl.textContent = s.title;
+  LP.titleEl.title = s.title;
+  LP.lines = [];
+  renderLines();
+  setPlayIcon();
+  updateModeButton();
+  let lines = [];
+  if (s.lrc) {
+    try { lines = parseLRC(await window.felt.readLrc(s.lrc)); } catch (e) {}
+  }
+  if (token !== LP.loadToken || stateToken !== LP.stateToken || LP.systemActive) return;
+  LP.lines = lines;
+  renderLines();
+  audio.src = s.audio;
+  if (autoplay !== false) play();
+  else { LP.playing = false; audio.pause(); setPlayIcon(); }
+  updateModeButton();
+}
+function enterDemo() {
+  ++LP.loadToken;
+  ++LP.lyricsToken;
+  LP.systemActive = false; LP.systemMedia = null; LP.systemKey = "";
+  LP.systemLyricsKey = ""; LP.systemPlain = "";
+  // 无系统媒体且无本地歌曲时的空状态：不播放假歌词，只显示等待提示。
+  LP.demo = true; LP.playing = false; LP.cur = -2;
+  LP.badgeEl.style.display = "none";
+  clearPlayerCover();
+  LP.titleEl.textContent = "暂无播放";
+  LP.titleEl.title = "等待系统播放器开始播放";
+  LP.metaEl.textContent = "打开网易云 / QQ音乐 / 酷狗等播放器后自动跟随";
+  LP.demoT = 0; LP.demoLast = performance.now() / 1000;
+  LP.lines = [];
+  renderLines();
+  setPlayIcon();
+  updateModeButton();
+}
+async function initSongs(autoplay = true) {
+  const requestedMode = LP.mode;
+  const stateToken = LP.stateToken;
+  try {
+    LP.songs = (window.felt && window.felt.listSongs) ? await window.felt.listSongs() : [];
+  } catch (e) { LP.songs = []; }
+  if (requestedMode !== LP.mode || stateToken !== LP.stateToken || LP.systemActive) return;
+  if (!LP.songs.length) { enterDemo(); return; }
+  await loadSong(0, autoplay);
+}
+function updateModeButton() {
+  updateSeekUI();
+  const system = LP.systemActive;
+  const playingAction = LP.playing ? "pause" : "play";
+  [[LP.prevEl, "previous", "上一首"], [LP.playEl, playingAction, LP.playing ? "暂停" : "播放"], [LP.nextEl, "next", "下一首"]].forEach(([button, action, label]) => {
+    const reason = system ? systemControlReason(action) : null;
+    button.disabled = system ? !!reason : button !== LP.playEl && !LP.songs.length;
+    const pending = system && LP.systemControlBusy && (LP.systemControlAction === action || (button === LP.playEl && ["play", "pause"].includes(LP.systemControlAction)));
+    button.classList.toggle("control-pending", pending);
+    button.setAttribute("aria-busy", pending ? "true" : "false");
+    button.setAttribute("aria-label", label);
+    button.title = system ? reason || (label + " · " + (LP.systemMedia?.appName || "系统播放器")) : button === LP.playEl ? "播放 / 暂停" : label;
+  });
+  updateRetryButton();
+}
+function updateRetryButton() {
+  const m = LP.systemMedia || {};
+  const available = LP.systemActive && LP.mode === "follow" && typeof window.felt?.retrySystemMedia === "function";
+  const retryable = !!m.canRetry || ["error", "not-found"].includes(m.lookupState);
+  const busy = LP.systemRetryBusy || m.lookupState === "loading";
+  LP.retryEl.hidden = !available || (!retryable && !LP.systemRetryBusy);
+  LP.retryEl.disabled = busy;
+  LP.retryEl.textContent = busy ? "重试中…" : "重试";
+  LP.retryEl.setAttribute("aria-busy", busy ? "true" : "false");
+}
+async function retrySystemTrack() {
+  const m = LP.systemMedia;
+  if (!LP.systemActive || LP.mode !== "follow" || LP.systemRetryBusy || m?.lookupState === "loading" ||
+      typeof window.felt?.retrySystemMedia !== "function" || !m?.sessionId || !m?.trackKey) return;
+  const target = m.sessionId, track = m.trackKey, token = ++LP.systemRetryToken;
+  const stillCurrent = () => token === LP.systemRetryToken && LP.mode === "follow" && LP.systemActive &&
+    LP.systemMedia?.sessionId === target && LP.systemMedia?.trackKey === track;
+  LP.systemRetryBusy = true;
+  updateRetryButton();
+  try {
+    const result = await window.felt.retrySystemMedia(target, track);
+    if (!stillCurrent()) return;
+    if (!result?.ok) {
+      if (typeof showToast === "function") showToast(result?.error === "busy" ? "正在重试，请稍候" : "暂时无法重新匹配，请稍后再试");
+      return;
+    }
+    if (window.felt.getSystemMedia) {
+      const stateToken = LP.stateToken;
+      const current = await window.felt.getSystemMedia();
+      if (stateToken === LP.stateToken && stillCurrent()) await acceptSystemSnapshot(current);
+    }
+  } catch {
+    if (stillCurrent() && typeof showToast === "function") showToast("重新匹配失败，请稍后再试");
+  } finally {
+    if (token === LP.systemRetryToken) LP.systemRetryBusy = false;
+    updateRetryButton();
+  }
+}
+function systemControlReason(action) {
+  if (!LP.systemActive || !LP.systemMedia) return "未检测到系统播放器";
+  if (LP.seekBusy) return "正在定位歌曲进度…";
+  if (LP.systemControlBusy) return "正在等待播放器响应…";
+  if (typeof LP.systemMedia.sessionId !== "string" || !LP.systemMedia.sessionId) return "播放器会话已结束";
+  if (!LP.systemMedia.controlAvailable || !window.felt?.controlSystemMedia) return "系统播放控制暂不可用";
+  const capability = { play: "canPlay", pause: "canPause", previous: "canSkipPrevious", next: "canSkipNext" }[action];
+  if (!capability || !LP.systemMedia.controls?.[capability]) return "当前播放器不支持此操作";
+  return null;
+}
+async function controlSystemPlayer(action) {
+  const reason = systemControlReason(action);
+  if (reason) return;
+  const target = LP.systemMedia.sessionId;
+  LP.systemControlBusy = true;
+  LP.systemControlAction = action;
+  updateModeButton();
+  const stillFollowingTarget = () => LP.mode === "follow" && LP.systemActive && LP.systemMedia?.sessionId === target;
+  try {
+    const result = await window.felt.controlSystemMedia(action, target);
+    if (!stillFollowingTarget()) return;
+    if (!result?.ok) {
+      const messages = {
+        unsupported: "当前播放器不支持此操作", "no-session": "播放器会话已结束，请重新播放音乐",
+        unavailable: "系统播放控制暂不可用，请重启毛毡板", busy: "上一条操作还未完成，请稍后重试",
+        timeout: "播放器响应超时，请稍后重试", "session-changed": "播放器来源已切换，请重新操作",
+      };
+      if (typeof showToast === "function") showToast(messages[result?.error] || "播放器未接受操作，请稍后重试");
+      return;
+    }
+    // 按钮和歌词只跟随真实快照；不在命令发出时抢先切换播放状态。
+    if (window.felt.getSystemMedia) {
+      const stateToken = LP.stateToken;
+      const current = await window.felt.getSystemMedia();
+      if (stateToken === LP.stateToken && stillFollowingTarget()) await acceptSystemSnapshot(current);
+    }
+  } catch {
+    if (stillFollowingTarget() && typeof showToast === "function") showToast("播放控制失败，请稍后重试");
+  } finally {
+    LP.systemControlBusy = false;
+    LP.systemControlAction = "";
+    updateModeButton();
+  }
+}
+function hasSystemTrack(m) {
+  return !!(m && typeof m === "object" && (m.title || m.artist || m.appName));
+}
+function normalizeTrackName(s) {
+  return String(s || "").replace(/\.[a-z0-9]{2,5}$/i, "").trim().toLocaleLowerCase().replace(/[\s_\-–—·]+/g, "");
+}
+async function resolveSystemLyrics(m) {
+  if (typeof m.lyrics === "string" && m.lyrics) return parseLRC(m.lyrics);
+  const title = normalizeTrackName(m.title);
+  const artist = normalizeTrackName(m.artist);
+  const found = LP.songs.find(s => {
+    const name = normalizeTrackName(s.title);
+    return name && (name === title || (artist && (name === artist + title || name === title + artist)));
+  });
+  if (!found || !found.lrc || !window.felt || !window.felt.readLrc) return [];
+  try { return parseLRC(await window.felt.readLrc(found.lrc)); } catch { return []; }
+}
+async function showSystemMedia(m) {
+  if (LP.mode !== "follow" || !hasSystemTrack(m)) return false;
+  if (LP.systemRetryBusy && (LP.systemMedia?.sessionId !== m.sessionId || LP.systemMedia?.trackKey !== m.trackKey)) {
+    ++LP.systemRetryToken; LP.systemRetryBusy = false;
+  }
+  const key = [m.appName || "", m.title || "", m.artist || "", m.album || ""].join("\u0000");
+  // 同一首的歌词可能在网络查询完成后才到达；不能只比较歌名而漏掉补齐的数据。
+  const lyricsKey = [key, m.lyrics || "", m.plainLyrics || "", m.lyricStatus || "", m.lyricSource || "", m.lookupState || "", !!m.canRetry].join("\u0000");
+  ++LP.loadToken;
+  audio.pause();
+  LP.systemActive = true; LP.systemMedia = m; LP.demo = false;
+  LP.playing = !!m.playing;
+  LP.badgeEl.style.display = "block"; LP.badgeEl.textContent = "系统";
+  updateSystemCover(m);
+  LP.titleEl.textContent = m.title || "正在播放媒体";
+  LP.titleEl.title = [m.title, m.artist, m.album].filter(Boolean).join(" · ");
+  const pos = Number(m.positionMs), dur = Number(m.durationMs);
+  LP.systemPositionMs = Number.isFinite(pos) && m.positionMs != null ? Math.max(0, pos) : null;
+  LP.systemDurationMs = Number.isFinite(dur) && m.durationMs != null && dur > 0 ? dur : null;
+  const stamp = typeof m.updatedAt === "number" ? m.updatedAt : Date.parse(m.updatedAt);
+  LP.systemUpdatedAt = Number.isFinite(stamp) ? stamp : Date.now();
+  LP.timeEl.title = m.timelineSource === "netease-log" ? "网易云播放日志校准（约 1 秒时间精度），暂停和跳转时重新校准"
+    : m.timelineSource === "smtc" ? "Windows 播放器时间线" : "等待播放器提供有效播放位置";
+  syncScroll();
+  if (lyricsKey !== LP.systemLyricsKey) {
+    LP.systemKey = key;
+    LP.systemLyricsKey = lyricsKey;
+    const lyricsToken = ++LP.lyricsToken;
+    LP.lines = [];
+    LP.systemPlain = "";
+    LP.systemLyricsLoading = true;
+    renderLines();
+    updateSystemMeta();
+    setPlayIcon();
+    updateModeButton();
+    const lines = await resolveSystemLyrics(m);
+    if (LP.mode !== "follow" || !LP.systemActive || LP.systemLyricsKey !== lyricsKey || lyricsToken !== LP.lyricsToken) return true;
+    LP.systemLyricsLoading = !lines.length && m.lyricStatus === "loading" && !["error", "not-found"].includes(m.lookupState);
+    LP.lines = lines;
+    LP.systemPlain = !lines.length && typeof m.plainLyrics === "string" ? m.plainLyrics : "";
+    renderLines();
+    syncScroll();
+  }
+  updateSystemMeta();
+  setPlayIcon();
+  updateModeButton();
+  return true;
+}
+function updateSystemMeta() {
+  const m = LP.systemMedia || {};
+  // 电台/部分应用只把"应用名"塞进 title（如 Mineradio），没有真实歌名和歌手。
+  // 这种情况不显示技术化的 AppUserModelId，也不假装去查歌词——如实说明来源限制。
+  const appLikeTitle = !m.artist && m.title && m.appName &&
+    (m.title === m.appName || /^com\./i.test(String(m.sessionId || "")) && m.title === m.appName);
+  const meta = appLikeTitle
+    ? (m.appName + " · 电台音源无曲目信息")
+    : ([m.artist, m.album, m.appName].filter(Boolean).join(" · ") || "由系统媒体会话提供");
+  const source = { local: "本地歌词", netease: "网易云歌词", lrclib: "LRCLIB 歌词" }[m.lyricSource] || "歌词";
+  const lyric = appLikeTitle ? "无曲目信息，无法匹配歌词"
+    : LP.systemLyricsLoading ? "匹配歌词…" : LP.systemPlain ? "普通歌词 · 可滚动"
+    : LP.lines.length ? source : m.lyricStatus === "instrumental" ? "纯音乐"
+    : m.lyricStatus === "error" || m.lookupState === "error" ? "暂未加载 · 可重试" : "暂无歌词";
+  LP.metaEl.textContent = meta + " · " + lyric;
+  LP.metaEl.title = LP.metaEl.textContent + (m.timelineSource === "netease-log" ? " · 进度由本机网易云日志校准" : LP.lines.length && LP.systemPositionMs == null ? " · 播放位置未知，暂不自动滚动" : "");
+}
+async function showLocalFallback(autoplay) {
+  if (LP.mode !== "follow") return;
+  const stateToken = LP.stateToken;
+  if (LP.systemActive) {
+    LP.systemActive = false; LP.systemMedia = null; LP.systemKey = "";
+    ++LP.systemRetryToken; LP.systemRetryBusy = false;
+    clearPlayerCover();
+    audio.pause();
+  }
+  // 纯跟随模式：没有系统媒体就显示空状态，不再回退到本地歌曲或演示
+  enterDemo();
+  if (LP.mode !== "follow" || LP.systemActive || stateToken !== LP.stateToken) return;
+  updateModeButton();
+}
+async function acceptSystemSnapshot(m, revision = m?.revision) {
+  if (LP.mode !== "follow") return;
+  // 快速连续推送可能倒序到达；旧 loading 不能覆盖新 ready/error。
+  // 相同版本允许重新应用，支持从本地模式返回同一首系统歌曲。
+  if (Number.isSafeInteger(revision)) {
+    if (revision < LP.systemRevision) return;
+    LP.systemRevision = revision;
+  }
+  ++LP.stateToken;
+  if (hasSystemTrack(m)) await showSystemMedia(m);
+  else if (LP.systemActive) await showLocalFallback(false);
+}
+async function initPlayback() {
+  const initToken = LP.stateToken;
+  try { LP.songs = ((window.felt && window.felt.listSongs) ? await window.felt.listSongs() : []) || []; }
+  catch { LP.songs = []; }
+  if (window.felt && window.felt.onSystemMedia) {
+    try { LP.systemUnsubscribe = window.felt.onSystemMedia(acceptSystemSnapshot); } catch {}
+  }
+  if (initToken !== LP.stateToken) { updateModeButton(); return; }
+  if (LP.mode === "follow" && window.felt && window.felt.getSystemMedia) {
+    const getToken = LP.stateToken;
+    try {
+      const current = await window.felt.getSystemMedia();
+      if (getToken !== LP.stateToken || LP.mode !== "follow") return;
+      if (hasSystemTrack(current)) { await acceptSystemSnapshot(current); updateModeButton(); return; }
+    } catch {}
+    if (getToken !== LP.stateToken || LP.mode !== "follow") return;
+  }
+  if (LP.mode === "local") await initSongs(true);
+  else if (!LP.systemActive) await showLocalFallback(false);
+  updateModeButton();
+}
+initPlayback();
+addEventListener("beforeunload", () => {
+  try { if (typeof LP.systemUnsubscribe === "function") LP.systemUnsubscribe(); } catch {}
+});
+
+// 跟随/本地切换按钮已移除：播放器纯跟随系统媒体（按用户要求）
+LP.retryEl.addEventListener("mousedown", e => e.stopPropagation());
+LP.retryEl.addEventListener("click", retrySystemTrack);
+LP.seekEl.addEventListener("mousedown", e => e.stopPropagation());
+LP.seekEl.addEventListener("pointerdown", e => {
+  e.stopPropagation();
+  if (e.button !== 0 || LP.seekEl.disabled) return;
+  e.preventDefault();
+  beginSeek("pointer");
+  LP.seekDrag.pointerId = e.pointerId;
+  try { LP.seekEl.setPointerCapture(e.pointerId); } catch {}
+  previewSeekAt(e);
+});
+// Desktop mode forwards events from a transparent companion window. Its
+// elementFromPoint target changes while dragging, so keep seek tracking at the
+// document level and match the original pointer until release/cancel.
+document.addEventListener("pointermove", e => {
+  const drag = LP.seekDrag;
+  if (drag?.kind !== "pointer" || e.pointerId !== drag.pointerId) return;
+  e.preventDefault(); e.stopPropagation(); previewSeekAt(e);
+}, { capture: true, passive: false });
+LP.seekEl.addEventListener("input", previewSeek);
+LP.seekEl.addEventListener("change", () => {
+  // Chromium may emit change on the initial track press. Keep pointer
+  // scrubbing as a preview until release, then send exactly one command.
+  if (LP.seekDrag?.kind !== "pointer") void commitSeek();
+});
+document.addEventListener("pointerup", e => {
+  const drag = LP.seekDrag;
+  if (drag?.kind !== "pointer" || e.pointerId !== drag.pointerId) return;
+  e.preventDefault(); e.stopPropagation(); previewSeekAt(e); void commitSeek();
+}, true);
+document.addEventListener("pointercancel", e => {
+  const drag = LP.seekDrag;
+  if (drag?.kind !== "pointer" || e.pointerId !== drag.pointerId) return;
+  e.preventDefault(); e.stopPropagation(); cancelSeek();
+}, true);
+LP.seekEl.addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cancelSeek(); LP.seekEl.blur(); return; }
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key) || LP.seekEl.disabled) return;
+  e.preventDefault(); e.stopPropagation();
+  if (!LP.seekDrag && !beginSeek("keyboard")) return;
+  const durationMs = LP.seekDrag.durationMs;
+  const delta = ["ArrowLeft", "ArrowDown"].includes(e.key) ? -5000 : 5000;
+  const target = e.key === "Home" ? 0 : e.key === "End" ? durationMs : LP.seekPreviewMs + delta;
+  LP.seekEl.value = String(Math.round(Math.min(durationMs, Math.max(0, target)) / durationMs * 1000));
+  previewSeek();
+});
+LP.seekEl.addEventListener("keyup", e => {
+  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key) && LP.seekDrag?.kind === "keyboard") void commitSeek();
+});
+LP.seekEl.addEventListener("blur", () => { cancelSeek(); releaseEditFocus(); });
+addEventListener("blur", () => { if (LP.seekDrag) cancelSeek(); });
+LP.seekEl.parentElement.addEventListener("pointerdown", e => {
+  e.stopPropagation();
+  if (LP.seekEl.disabled && !LP.seekBusy) showToast(getSeekState().reason);
+});
+["loadedmetadata", "durationchange", "emptied"].forEach(name => audio.addEventListener(name, updateSeekUI));
+LP.winEl.addEventListener("mousedown", e => { if (LP.systemPlain) e.stopPropagation(); });
+LP.winEl.addEventListener("wheel", e => { if (LP.systemPlain) e.stopPropagation(); }, { passive: true });
+
+LP.playEl.addEventListener("click", () => {
+  if (LP.systemActive) { controlSystemPlayer(LP.playing ? "pause" : "play"); return; }
+  ++LP.stateToken;
+  toggle();
+});
+LP.prevEl.addEventListener("click", () => {
+  if (LP.systemActive) { controlSystemPlayer("previous"); return; }
+  ++LP.stateToken;
+  if (LP.songs.length) loadSong(LP.idx - 1, LP.playing);
+});
+LP.nextEl.addEventListener("click", () => {
+  if (LP.systemActive) { controlSystemPlayer("next"); return; }
+  ++LP.stateToken;
+  if (LP.songs.length) loadSong(LP.idx + 1, LP.playing);
+});
+[LP.prevEl, LP.playEl, LP.nextEl].forEach(button => button.addEventListener("mousedown", e => e.stopPropagation()));
+audio.addEventListener("ended", () => { if (!LP.systemActive && LP.songs.length) loadSong(LP.idx + 1, true); });
+
+/* ══════════ 足迹地图：毛毡板拉开 → 3D 中国地图（省市两级 + 城市照片点亮）══════════ */
+const MAPD = { cities: null, photos: {}, geoCache: {}, chart: null, view: "china", curProv: null, gl: false, popAd: null,
+               vc: { alpha: 47, beta: 0, distance: 118 } };
+const MUNI = new Set(["110000", "120000", "310000", "500000"]);   // 直辖市：市级=直辖市本身
+const mapStage = document.getElementById("mapStage"), mapPanel = document.getElementById("mapPanel"),
+      mapChartEl = document.getElementById("mapChart"), mapTag = document.getElementById("mapTag"),
+      mpBack = document.getElementById("mpBack"), mpClose = document.getElementById("mpClose"),
+      mpTitle = document.getElementById("mpTitle"), mpPop = document.getElementById("mpPop"),
+      mppName = document.getElementById("mppName"), mppAdd = document.getElementById("mppAdd"),
+      mppClose = document.getElementById("mppClose"), mppStack = document.getElementById("mppStack"),
+      mppTrack = document.getElementById("mppTrack"), mppHint = document.getElementById("mppHint");
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+async function readDataFile(name) {
+  if (window.felt && window.felt.readData) return window.felt.readData(name);
+  const r = await fetch("mapdata/" + name);          // 无 IPC 环境兜底（浏览器测试）
+  if (!r.ok) throw new Error(name);
+  return r.text();
+}
+async function getGeo(name, file) {
+  if (MAPD.geoCache[name]) return MAPD.geoCache[name];
+  const j = JSON.parse(await readDataFile(file));
+  if (j && j.features) {
+    // 全国图：移除"南海诸岛"附图框（个人足迹相册不需要；正式出版地图请务必保留）
+    j.features = j.features.filter(f =>
+      !(f.properties && (f.properties.name === "南海诸岛" || String(f.properties.adcode || "").indexOf("100000_JD") === 0)));
+    // 全国图的海南省(460000) MultiPolygon 里混着南海岛礁（纬度低到 3.8°N）→ 主图下方散点。
+    // 过滤：外环平均纬度 < 17.8°N 的多边形视为南海岛礁丢弃（海南主岛 18.1~20.1°N 保留）。
+    // 对省级下钻图(460000_full)同样生效：下钻视野聚焦主岛，三沙(460300)另被重映射到主岛旁。
+    const hainan = j.features.find(f => f.properties && String(f.properties.adcode) === "460000");
+    if (hainan && hainan.geometry && hainan.geometry.type === "MultiPolygon") {
+      hainan.geometry.coordinates = hainan.geometry.coordinates.filter(poly => {
+        const ring = poly[0] || [];
+        if (!ring.length) return true;
+        let sum = 0;
+        ring.forEach(pt => { sum += pt[1]; });
+        return sum / ring.length >= 17.8;
+      });
+    }
+    // 海南：三沙市辖区覆盖整个南海，会把下钻视野拉到"主岛缩成一角"。
+    // 保留 feature，但把它的坐标缩小并平移到主岛东南近海 —— 三沙"放在旁边"。
+    const san = j.features.find(f => f.properties && String(f.properties.adcode) === "460300");
+    if (san && san.geometry) {
+      let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      const walk = a => {
+        if (typeof a[0] === "number") {
+          if (a[0] < minX) minX = a[0]; if (a[0] > maxX) maxX = a[0];
+          if (a[1] < minY) minY = a[1]; if (a[1] > maxY) maxY = a[1];
+        } else a.forEach(walk);
+      };
+      walk(san.geometry.coordinates);
+      const tX0 = 112.8, tX1 = 114.2, tY0 = 17.0, tY1 = 18.2;   // 主岛东南近海的目标框
+      const sx = (tX1 - tX0) / ((maxX - minX) || 1), sy = (tY1 - tY0) / ((maxY - minY) || 1);
+      const movePoint = a => {
+        a[0] = tX0 + (a[0] - minX) * sx;
+        a[1] = tY0 + (a[1] - minY) * sy;
+      };
+      const mv = a => {
+        if (typeof a[0] === "number") {
+          movePoint(a);
+        } else a.forEach(mv);
+      };
+      mv(san.geometry.coordinates);
+      for (const key of ["center", "centroid"]) {
+        if (window.MapAdmin.coordinate(san.properties[key])) movePoint(san.properties[key]);
+      }
+    }
+  }
+  echarts.registerMap(name, j);
+  MAPD.geoCache[name] = j;
+  return j;
+}
+function litCities() {
+  const out = [];
+  for (const ad in MAPD.photos) {
+    const c = mapArea(ad);
+    const n = (MAPD.photos[ad] || []).length;
+    if (c?.center && n) out.push({ ...c, count: n });
+  }
+  return out;
+}
+function mapArea(adcode, expectedProvince = null) {
+  return window.MapAdmin?.resolveArea(adcode, { cities: MAPD.cities, national: MAPD.geoCache.china,
+    geoCache: MAPD.geoCache, expectedProvince }) || null;
+}
+function mapProvince(adcode) { return window.MapAdmin?.provinceByCode(adcode, MAPD.geoCache.china) || null; }
+function mapFeature(name) {
+  const province = mapProvince(MAPD.curProv);
+  const matches = (MAPD.geoCache[province?.name]?.features || []).filter(feature => feature.properties?.name === name);
+  return matches.length === 1 ? matches[0] : null;
+}
+function mapFullName(adcode, fallbackName = "") { return mapArea(adcode)?.fullName || fallbackName; }
+function litProvSet() { const s = new Set(); litCities().forEach(c => s.add(c.prov.adcode)); return s; }
+function provByName(name) {
+  const j = MAPD.geoCache["china"];
+  if (!j) return null;
+  const f = (j.features || []).find(f => f.properties && f.properties.name === name && String(f.properties.adcode || "").length === 6);
+  return f ? { adcode: String(f.properties.adcode), name } : null;
+}
+
+/* —— 地形：离散高程锚点（山脉/高原/平原，按中国三级阶梯布点）+ 反距离加权 —— */
+const TERRAIN = [
+  // 第一阶梯 · 青藏高原
+  [88, 33, 4800], [92, 35, 4500], [86, 28.5, 5800], [84, 36, 5200], [74, 38, 4800], [96, 34.5, 4600], [95, 36.5, 2800],
+  // 第二阶梯 · 高原盆地
+  [98.5, 38.2, 3800], [99, 39, 1500], [82.5, 39.5, 1000], [84, 43, 3800], [86, 45.5, 500], [89, 48, 3000],
+  [112, 42.5, 1100], [111, 41, 1600], [107, 40.5, 1000], [121.5, 50.5, 900], [128, 42, 1000],
+  [108, 36.5, 1400], [112, 37.5, 800], [113.5, 36.5, 1500], [108.5, 33.8, 2600],
+  [105.5, 30.2, 450], [100, 28, 3500], [103.5, 26, 1700],
+  // 第三阶梯 · 平原丘陵
+  [125, 45, 140], [124, 43.5, 200], [122, 41, 30],
+  [116, 35.5, 60], [117, 33.5, 40], [115, 30.5, 40], [120.5, 32, 20], [120, 30.3, 30], [116, 31.2, 800], [115.9, 28.7, 40],
+  [116, 26.5, 500], [112, 25, 900], [117.8, 27, 1100], [112, 23.5, 150], [114, 22.4, 40],
+  [121, 23.8, 1500], [109.7, 19, 600],
+];
+function elevAt(lng, lat) {
+  let ws = 0, es = 0;
+  for (let i = 0; i < TERRAIN.length; i++) {
+    const t = TERRAIN[i];
+    const d2 = (lng - t[0]) * (lng - t[0]) * .72 + (lat - t[1]) * (lat - t[1]);
+    const w = 1 / (Math.pow(d2, 1.3) + .02);
+    ws += w; es += w * t[2];
+  }
+  return es / ws;
+}
+function featCenter(f) {   // 多边形外环均值 ≈ 视觉中心
+  const g = f?.geometry; if (!g) return null;
+  const polys = g.type === "Polygon" ? [g.coordinates] : (g.coordinates || []);
+  let sx = 0, sy = 0, n = 0;
+  for (const poly of polys) for (const pt of (poly[0] || [])) { sx += pt[0]; sy += pt[1]; n++; }
+  return n ? [sx / n, sy / n] : null;
+}
+const ELEV_STOPS = [[0, "#dbd0b4"], [500, "#d3c29f"], [1200, "#c8b28b"], [2200, "#b99f75"], [3200, "#a98c62"], [4500, "#96794f"]];
+function terrainColor(e, lit) {   // 海拔越高颜色越深褐，足迹点亮为金色
+  if (lit) return "#d99a3d";
+  let c = ELEV_STOPS[0][1];
+  for (const s of ELEV_STOPS) if (e >= s[0]) c = s[1];
+  return c;
+}
+function terrainH(e) { return +Math.min(4.6, .85 + Math.max(0, e) / 900 * .62).toFixed(2); }
+
+/* —— 选项构建（3D 真挤出：高度/颜色按真实地形；2D 伪 3D 阴影）—— */
+function regionOpts(geoName, isChina) {
+  const litP = isChina ? litProvSet() : null;
+  const litAll = !isChina && MAPD.curProv && (MAPD.photos[MAPD.curProv] || []).length;
+  const feats = (MAPD.geoCache[geoName].features || []).filter(f => f.properties && f.properties.name);
+  return feats.map(f => {
+    const p = f.properties;
+    const lit = isChina ? litP.has(String(p.adcode))
+      : (litAll || !!(MAPD.photos[String(p.adcode)] || []).length);
+    const ctr = (MAPD.cities && MAPD.cities[String(p.adcode)] && MAPD.cities[String(p.adcode)].center) || featCenter(f);
+    const e = ctr ? elevAt(ctr[0], ctr[1]) : 300;
+    return { name: p.name, ad: String(p.adcode || ""), lit, elev: e, color: terrainColor(e, lit), height: terrainH(e) };
+  });
+}
+function cityPts(isChina, hMap) {
+  let list = litCities();
+  if (isChina) list = list.filter(c => c.adcode !== "460300"); // 全国主图省略三沙附图，海南仍按该市照片点亮。
+  else list = list.filter(c => c.prov.adcode === MAPD.curProv);
+  return list.map(c => {
+    // 第三维 = 高度：光点悬浮在所属区域顶面之上（抬升量 ≥ 球体半径，避免半球被面吃掉）
+    const size = 10 + Math.min(c.count, 6) * 2.2;
+    const h = ((hMap && (hMap[isChina ? c.prov.adcode : c.adcode])) || terrainH(elevAt(c.center[0], c.center[1]))) + .3 + size * .14;
+    let center = c.center;
+    // 三沙轮廓采用既有附图位置时，照片点也必须落在同一示意轮廓旁。
+    if (!isChina && c.adcode === "460300") center = c.feature?.properties?.center || featCenter(c.feature) || center;
+    return { name: c.name, fullName: c.fullName, provAdcode: c.prov.adcode,
+      value: [center[0], center[1], +h.toFixed(2)], adcode: c.adcode, count: c.count };
+  });
+}
+const TOOLTIP = {
+  trigger: "item", backgroundColor: "rgba(42,31,16,.93)", borderWidth: 0,
+  textStyle: { color: "#f3ead6", fontSize: 12 },
+  formatter: p => {
+    const safe = text => echarts.format.encodeHTML(String(text || ""));
+    if (p.data && p.data.count) return safe(p.data.fullName || mapFullName(p.data.adcode, p.data.name)) + " · " + p.data.count + " 张照片 · 点开照片堆";
+    if (MAPD.view === "china") return safe(p.name) + " · 点击放大";
+    const feature = mapFeature(p.name);
+    return safe(mapFullName(feature?.properties?.adcode, p.name));
+  },
+};
+function opt3D(geoName, isChina, o) {
+  const regs = regionOpts(geoName, isChina);
+  const hMap = {}; regs.forEach(r => { hMap[r.ad] = r.height; });   // 区域顶面高度 → 光点浮于其上
+  const vc = Object.assign({}, MAPD.vc);
+  if (o && o.rise) Object.assign(vc, { alpha: 12, distance: 240 });   // 开场：镜头压得极低极远，随后升起
+  return {
+    tooltip: TOOLTIP,
+    geo3D: {
+      map: geoName, boxWidth: 92, boxDepth: 76, regionHeight: 1.1,
+      shading: "lambert",                                              // 侧面受光，挤出立体感
+      viewControl: vc,
+      light: { main: { intensity: 1.1, alpha: 42, beta: -30 }, ambient: { intensity: .5 } },
+      itemStyle: { color: "#cfc3a8", borderColor: "#8a7c63", borderWidth: .5 },
+      label: { show: !isChina, formatter: p => window.MapAdmin.areaLabel(p.name, isChina),
+        textStyle: { color: "#503a1c", fontSize: 11, fontWeight: 600 } },
+      emphasis: { itemStyle: { color: "#e6b45c" }, label: { show: true } },
+      regions: regs.map(r => ({
+        name: r.name, regionHeight: r.height,
+        itemStyle: { color: r.color, borderColor: "#8a7c63", borderWidth: .6 },
+        label: { show: !isChina || r.lit, formatter: p => window.MapAdmin.areaLabel(p.name || r.name, isChina),
+          textStyle: { color: "#503a1c", fontSize: 11, fontWeight: 600 } },
+      })),
+    },
+    series: [{
+      type: "scatter3D", coordinateSystem: "geo3D",
+      data: cityPts(isChina, hMap),
+      symbolSize: (val, params) => 10 + Math.min((params && params.data && params.data.count) || 1, 6) * 2.2,
+      itemStyle: { color: "#e8543a", opacity: .95, borderColor: "#7e2718", borderWidth: .6 },
+      label: { show: true, distance: 1.5,
+        formatter: p => p.data.count > 1 ? "×" + p.data.count : "",
+        textStyle: { color: "#4a3115", fontSize: 12, fontWeight: 700 } },
+    }],
+  };
+}
+function opt2D(geoName, isChina) {
+  const regs = regionOpts(geoName, isChina);
+  // 全国省名可简称；省内保留“市/自治州/区”等全名，避免承德/常德等混淆。
+  const shortName = n => window.MapAdmin.areaLabel(n, isChina);
+  const fs = isChina ? 15 : 13;
+  return {
+    tooltip: TOOLTIP,
+    geo: {
+      map: geoName, roam: false,
+      layoutCenter: ["50%", "51%"], layoutSize: "100%",   // 铺满面板（默认 75% 会显得地图很小）
+      itemStyle: { areaColor: "#cfc3a8", borderColor: "#8a7c63", borderWidth: .6,
+        shadowColor: "rgba(28,18,7,.4)", shadowOffsetY: 5, shadowBlur: 5 },
+      label: { show: true, color: "#503a1c", fontSize: fs, fontWeight: 600,
+        formatter: p => shortName(p.name) },
+      emphasis: { label: { show: true, color: "#3a2a12", fontWeight: 700,
+        formatter: p => shortName(p.name) } },
+      regions: regs.map(r => ({
+        name: r.name,
+        itemStyle: { areaColor: r.color },
+        // 名字全部常显（地图放大后小省也放得下了）；亮起的用更深的字色区分
+        label: { show: true,
+          color: r.lit ? "#5c3d12" : "#6b5636",
+          fontSize: fs, fontWeight: r.lit ? 700 : 600,
+          formatter: p => shortName(p && p.name || r.name) },
+      })),
+    },
+    series: [{
+      type: "scatter", coordinateSystem: "geo", zlevel: 2,
+      data: cityPts(isChina),
+      symbolSize: (val, params) => 10 + Math.min((params && params.data && params.data.count) || 1, 6) * 2.2,
+      itemStyle: { color: "#e8543a", borderColor: "#7e2718", borderWidth: 1 },
+      label: { show: true, position: "top",
+        formatter: p => p.data.count > 1 ? "×" + p.data.count : "",
+        color: "#4a3115", fontSize: 11, fontWeight: 700,
+        textBorderColor: "rgba(250,244,225,.9)", textBorderWidth: 2 },
+    }],
+  };
+}
+
+function showMapError(e) {
+  const el = document.getElementById("mapError");
+  const det = document.getElementById("mapErrorDetail");
+  if (det) det.textContent = String((e && e.message) || e || "").slice(0, 220);
+  if (el) el.hidden = false;
+}
+function hideMapError() {
+  const el = document.getElementById("mapError");
+  if (el) el.hidden = true;
+}
+
+async function showView(v, o = {}) {
+  if (!MAPD.chart) return;
+  try {
+    hideMapError();
+    if (v === "china") {
+      MAPD.view = "china"; MAPD.curProv = null;
+      mpTitle.textContent = "足迹地图"; mpBack.hidden = true;
+      document.querySelector(".mp-hint").textContent = "点省份进入该省 · 亮起 = 已存照片";
+      await getGeo("china", "china.json");
+      MAPD.chart.setOption(MAPD.gl ? opt3D("china", true, o) : opt2D("china", true), true);
+    } else {
+      await getGeo(v.name, v.adcode + "_full.json");
+      MAPD.view = "prov"; MAPD.curProv = v.adcode;
+      mpTitle.textContent = v.name; mpBack.hidden = false;
+      document.querySelector(".mp-hint").textContent = "点城市查看或添加照片" + (v.adcode === "460000" ? " · 三沙市为缩略示意" : "");
+      MAPD.chart.setOption(MAPD.gl ? opt3D(v.name, false, o) : opt2D(v.name, false), true);
+    }
+    if (o.rise && MAPD.gl) setTimeout(() => {     // 升起：压低的镜头缓缓抬到常规视角
+      if (MAPD.chart) MAPD.chart.setOption({ geo3D: { viewControl: Object.assign({}, MAPD.vc) } });
+    }, 520);
+  } catch (e) { console.warn("map view fail:", e); showMapError(e); }
+}
+/* —— 省份下钻/返回：画面先向点击处推近（或缩远），换图后再落回 —— */
+let zoomBusy = false;
+async function zoomSwap(run, origin, mode) {
+  if (zoomBusy || !MAPD.chart) return;
+  zoomBusy = true;
+  const el = mapChartEl;
+  el.style.transformOrigin = origin || "50% 55%";
+  el.style.transition = "transform .42s cubic-bezier(.62,0,.83,.35), opacity .42s ease";
+  el.style.transform = mode === "out" ? "scale(.62)" : "scale(1.62)";
+  el.style.opacity = "0";
+  await new Promise(r => setTimeout(r, 450));
+  try { await run(); } catch (e) { console.warn("zoom swap fail:", e); }
+  el.style.transition = "none";
+  el.style.transform = "scale(1.32)";
+  void el.offsetWidth;
+  el.style.transition = "transform .6s cubic-bezier(.18,.72,.28,1), opacity .5s ease";
+  el.style.transform = "scale(1)";
+  el.style.opacity = "1";
+  setTimeout(() => { zoomBusy = false; }, 340);
+}
+
+/* ★ viewControl.center 在 echarts-gl 里是"场景坐标"而非经纬度：
+   传 [lng, lat] 会把相机推到地图外、画面糊成条纹（实测踩过）。
+   所以这里完全不碰 center —— 点击省份直接换图。 */
+let switching = false;          // 换图进行中，挡住重复点击
+
+async function drillToProv(prov) {   // 点省份 → 直接进该省地图（不做相机飞行）
+  if (switching || !MAPD.chart) return;
+  switching = true;
+  try {
+    await getGeo(prov.name, prov.adcode + "_full.json");   // 先取到数据再切，取不到就不动，避免白屏
+    closePop();
+    await swapView(async () => {
+      MAPD.vc = { alpha: 47, beta: 0, distance: 118 };      // 省图占满自己的 92 盒子
+      await showView(prov);
+    });
+  } catch (e) { console.warn("drill fail:", e); }
+  switching = false;
+}
+
+async function backToChina() {       // 返回全国：同样直接换图
+  if (switching || !MAPD.chart) return;
+  switching = true;
+  await swapView(async () => {
+    MAPD.vc = { alpha: 47, beta: 0, distance: 118 };
+    closePop();
+    await showView("china");
+  });
+  switching = false;
+}
+function cancelSwitch() { switching = false; }
+/* 换图时用极短淡出淡入掩盖"地图数据切换"的跳变（3D 下 distance 必须复位，否则省图会爆框）*/
+async function swapView(fn) {
+  mapChartEl.style.transition = "opacity .16s ease";
+  mapChartEl.style.opacity = "0";
+  await new Promise(r => setTimeout(r, 180));
+  try { await fn(); } catch (e) { console.warn("swap view fail:", e); }
+  mapChartEl.style.transition = "opacity .28s ease";
+  mapChartEl.style.opacity = "1";
+}
+function rerender() {
+  if (!MAPD.chart) return;
+  showView(MAPD.view === "china" ? "china" : mapProvince(MAPD.curProv) || "china");
+}
+
+/* —— 城市弹窗：照片堆（收拢/一字排开）+ 插 / 删 —— */
+function saveMapPhotos() { try { window.felt.saveMapPhotos(MAPD.photos); } catch (e) {} }
+function renderPopGrid() {
+  const list = MAPD.photos[MAPD.popAd] || [];
+  const n = list.length;
+  mppStack.classList.remove("spread");
+  mppStack.classList.toggle("flat", n < 2);
+  mppHint.textContent = n > 1 ? "收成一小摞 · 点它一字排开" : "";
+  if (!n) { mppTrack.innerHTML = '<div class="mpp-empty">还没有照片<br>点击下方按钮插入</div>'; return; }
+  const W = Math.max(120, mppTrack.clientWidth || 224);
+  const gap = Math.min(80, (W - 78) / Math.max(n - 1, 1));   // 一字排开：再多张也压进弹窗宽
+  mppTrack.innerHTML = list.map((rel, i) => {
+    const rr = n < 2 ? 0 : +(((i * 47.3) % 26) - 13).toFixed(1);   // 收拢时随手撒的歪斜
+    const tx = n < 2 ? 0 : +(((i * 31.7 + n * 9) % 30) - 15).toFixed(1);
+    const ty = n < 2 ? 0 : +(((i * 17.9) % 12) - 6).toFixed(1);
+    const sx = +((i - (n - 1) / 2) * gap).toFixed(1);
+    return '<div class="th" style="z-index:' + (i + 1) +
+      ';--tx:' + tx + 'px;--ty:' + ty + 'px;--rr:' + rr + 'deg;--sx:' + sx + 'px">' +
+      '<img src="' + rel + '" alt="" onerror="this.parentNode.style.display=\'none\'">' +
+      '<button data-del="' + rel + '" title="删除">×</button></div>';
+  }).join("");
+}
+function openPop(adcode) {
+  const area = mapArea(adcode, MAPD.curProv);
+  if (!area) return;
+  MAPD.popAd = area.adcode;
+  mppName.textContent = area.fullName;
+  mppName.title = area.fullName;
+  mppName.style.overflowWrap = "anywhere";
+  renderPopGrid();
+  mpPop.hidden = false;
+}
+function closePop() { mpPop.hidden = true; MAPD.popAd = null; }
+mppClose.addEventListener("click", closePop);
+
+/* —— 照片灯箱：从缩略图位置飞到屏幕中心 —— */
+function openLightbox(src, fromEl) {
+  const lb = document.getElementById("lightbox"), img = document.getElementById("lbImg");
+  if (!lb || !img || !src) return;
+  const from = fromEl ? fromEl.getBoundingClientRect() : null;
+  lb.hidden = false;
+  img.style.transition = "none";
+  img.style.transform = "none";
+  img.style.opacity = "1";
+
+  let flew = false;
+  const fly = () => {
+    if (flew || !from || lb.hidden) return;
+    // 用 offsetWidth/Height（不受 transform 影响）当基准，再取 rect 的位置
+    const tw = img.offsetWidth, th = img.offsetHeight;
+    const to = img.getBoundingClientRect();
+    if (!tw || !th) return;                        // 图片还没量出尺寸，留给下次
+    flew = true;
+    const sx = from.width / tw, sy = from.height / th;
+    const tx = (from.left + from.width / 2) - (to.left + to.width / 2);
+    const ty = (from.top + from.height / 2) - (to.top + to.height / 2);
+    img.style.transformOrigin = "center";
+    img.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")";
+    img.style.opacity = ".5";
+    // 必须隔一帧再设过渡：同步连改两次 transform 会被合并，动画永远停在起始帧
+    setTimeout(() => {
+      if (lb.hidden) return;
+      img.style.transition = "transform .44s cubic-bezier(.2,.85,.25,1), opacity .28s ease";
+      img.style.transform = "translate(0,0) scale(1,1)";
+      img.style.opacity = "1";
+    }, 24);
+  };
+
+  img.onload = fly;                                // 必须等图加载完再量，否则尺寸是 0
+  img.src = src;
+  if (img.complete && img.naturalWidth) fly();     // 缓存命中：onload 不会再触发
+}
+function closeLightbox() {
+  const lb = document.getElementById("lightbox"), img = document.getElementById("lbImg");
+  if (!lb || lb.hidden) return;
+  // 直接隐藏：关闭是高频操作，不能依赖定时器（窗口不可见时定时器会被节流）
+  lb.hidden = true;
+  lb.style.pointerEvents = "";
+  img.onload = null;
+  img.src = "";
+  img.style.transition = "none";
+  img.style.transform = "none";
+  img.style.opacity = "1";
+}
+/* 关闭：用 document 捕获阶段，避免 lightbox 自身的 click 因层级/指针状态收不到 */
+document.addEventListener("click", e => {
+  const lb = document.getElementById("lightbox");
+  if (!lb || lb.hidden) return;
+  if (e.target && e.target.closest && e.target.closest("#lightbox")) closeLightbox();
+}, true);
+
+/* —— 照片排开层：屏幕正中一字排开（点某张看大图；可删单张 / 一键删全部） —— */
+function openSpread(ad) {
+  const layer = document.getElementById("spreadLayer");
+  const row = document.getElementById("spRow");
+  const list = MAPD.photos[ad] || [];
+  row.innerHTML = list.map(rel =>
+    '<div class="sp-item">' +
+    '<button class="sp-del" data-del="' + rel + '" title="删除这张">×</button>' +
+    '<img src="' + rel + '" alt=""></div>'
+  ).join("");
+  layer._ad = ad;
+  layer.hidden = false;
+  document.getElementById("spDelAll").hidden = list.length === 0;
+}
+function closeSpread() {
+  const layer = document.getElementById("spreadLayer");
+  layer.hidden = true;
+  layer._ad = null;
+}
+document.getElementById("spRow").addEventListener("click", async e => {
+  const layer = document.getElementById("spreadLayer");
+  const ad = layer._ad;
+  if (!ad) return;
+  const del = e.target.closest(".sp-del");
+  if (del) {
+    const rel = del.dataset.del;
+    try { if (window.felt && window.felt.deleteMapPhoto) await window.felt.deleteMapPhoto(rel); } catch (err) {}
+    MAPD.photos[ad] = (MAPD.photos[ad] || []).filter(x => x !== rel);
+    saveMapPhotos();
+    openSpread(ad);
+    renderPopGrid(); rerender();
+    return;
+  }
+  const item = e.target.closest(".sp-item");
+  if (item) {
+    const img = item.querySelector("img");
+    if (img) openLightbox(img.src, img);
+  }
+});
+document.getElementById("spDelAll").addEventListener("click", async () => {
+  const layer = document.getElementById("spreadLayer");
+  const ad = layer._ad;
+  const list = MAPD.photos[ad] || [];
+  if (!list.length) return;
+  const cityName = mapFullName(ad, ad);
+  if (!confirm("确定删除 " + cityName + " 的全部 " + list.length + " 张照片？此操作不可撤销。")) return;
+  for (const rel of list) {
+    try { if (window.felt && window.felt.deleteMapPhoto) await window.felt.deleteMapPhoto(rel); } catch (err) {}
+  }
+  MAPD.photos[ad] = [];
+  saveMapPhotos();
+  closeSpread();
+  renderPopGrid(); rerender();
+});
+document.getElementById("spClose").addEventListener("click", closeSpread);
+document.getElementById("spreadLayer").addEventListener("click", e => {
+  if (e.target.id === "spreadLayer") closeSpread();   // 点背景收起
+});
+
+/* 照片堆：点一下 → 屏幕正中一字排开（排开层里看大图 / 删除） */
+mppStack.addEventListener("click", e => {
+  if (e.target.closest("button")) return;
+  if (MAPD.popAd) openSpread(MAPD.popAd);
+});
+mppAdd.addEventListener("click", async () => {
+  const ad = MAPD.popAd;
+  if (!(window.felt && window.felt.pickCityPhoto) || !mapArea(ad, MAPD.curProv)) return;
+  let files;
+  try { files = await window.felt.pickCityPhoto(ad); }
+  catch (e) { showToast("照片导入失败，请重试"); return; }
+  if (Array.isArray(files) && files.length) {
+    MAPD.photos[ad] = [...(MAPD.photos[ad] || []), ...files];
+    saveMapPhotos();
+    if (MAPD.popAd === ad) renderPopGrid();
+    rerender();
+  }
+});
+mppTrack.addEventListener("click", async e => {
+  const b = e.target.closest("button[data-del]");
+  const ad = MAPD.popAd;
+  if (!b || !ad) return;
+  const rel = b.dataset.del;
+  try { if (window.felt && window.felt.deleteMapPhoto) await window.felt.deleteMapPhoto(rel); } catch (err) {}
+  MAPD.photos[ad] = (MAPD.photos[ad] || []).filter(x => x !== rel);
+  if (!MAPD.photos[ad].length) delete MAPD.photos[ad];
+  saveMapPhotos();
+  if (MAPD.popAd === ad) renderPopGrid();
+  rerender();
+});
+
+/* —— 点击：光点→城市弹窗；省份→下钻；市级区域→弹窗 —— */
+function onMapClick(p) {
+  if (switching || !p) return;
+  const name = p.name || p.region?.name || p.data?.name || "";
+  const eventCode = p.data?.adcode ?? p.region?.properties?.adcode ?? p.region?.adcode;
+  if (MAPD.view === "china") {
+    const area = eventCode != null ? mapArea(eventCode) : null;
+    const prov = eventCode != null ? mapProvince(area?.prov.adcode) : provByName(name);
+    if (prov) drillToProv(prov);
+    return;
+  }
+  // 有代码先核对父省。没有代码的区域事件只在当前省的 GeoJSON 内精确匹配。
+  const area = mapArea(eventCode ?? mapFeature(name)?.properties?.adcode, MAPD.curProv);
+  if (!area) return;
+  openPop(MUNI.has(MAPD.curProv) ? MAPD.curProv : area.adcode);
+}
+
+/* —— 惰性引导：echarts → echarts-gl → 建图 —— */
+function hasWebGL() {
+  try { const c = document.createElement("canvas");
+    return !!(c.getContext("webgl") || c.getContext("experimental-webgl")); }
+  catch (e) { return false; }
+}
+let mapBooted = false;
+async function bootMap() {
+  if (mapBooted) return;
+  mapBooted = true;
+  try { MAPD.photos = (window.felt && window.felt.loadMapPhotos) ? await window.felt.loadMapPhotos() : {}; }
+  catch (e) { MAPD.photos = {}; }
+  try { MAPD.cities = JSON.parse(await readDataFile("city-centers.json")); }
+  catch (e) { MAPD.cities = {}; }
+  try { await Promise.all([loadScript("map-admin.js"), loadScript("lib/echarts.min.js")]); }
+  catch (e) { mapBooted = false; showMapError("地图库加载失败，请检查应用文件"); return; }
+  try { await loadScript("lib/echarts-gl.min.js"); MAPD.gl = hasWebGL() && !(window.felt && window.felt.force2D); }
+  catch (e) { MAPD.gl = false; }
+  MAPD.chart = echarts.init(mapChartEl);
+  MAPD.chart.on("click", onMapClick);
+  addEventListener("resize", () => MAPD.chart && MAPD.chart.resize());
+  if (mapStage.classList.contains("open")) showView("china", { rise: true });
+}
+
+/* —— 托盘切换 3D/2D：3D 在部分显卡/驱动上会渲染成竖条纹或空白，可当场切兼容模式 —— */
+if (window.felt && window.felt.onMapMode) {
+  window.felt.onMapMode(mode => {
+    MAPD.gl = mode === "3d" && hasWebGL();
+    if (!MAPD.chart) return;
+    const wasOpen = mapStage.classList.contains("open");
+    const viewName = MAPD.view;
+    const currentProvince = mapProvince(MAPD.curProv);
+    try { MAPD.chart.dispose(); } catch (e) {}      // 彻底销毁，避免 geo3D 的 WebGL 上下文残留
+    MAPD.chart = echarts.init(mapChartEl);
+    MAPD.chart.on("click", onMapClick);
+    if (wasOpen) {
+      if (viewName === "china") showView("china");
+      else showView(currentProvince || "china");
+    }
+  });
+}
+
+// Desktop icon input stays with Explorer. A transparent companion window gets
+// only the widget rectangles which do not overlap current desktop icon bounds,
+// then forwards their pointer events back into this renderer.
+if (window.felt?.showDesktopContextMenu) {
+  addEventListener("contextmenu", window.FeltDesktopInput.createContextMenuHandler(window, showToast));
+}
+if (window.felt?.onDesktopOverlayInput) {
+  const forwardedPointerTypes = new Set(["pointerdown", "pointermove", "pointerup", "pointercancel"]);
+  const applyForwardedDefault = window.FeltDesktopInput.createDefaultHandler(window);
+  let desktopHoverPath = [];
+  const updateDesktopHover = (target, common, packet) => {
+    const path = [];
+    for (let node = target; node; node = node.parentElement) path.push(node);
+    const previous = desktopHoverPath[0] || null;
+    if (previous === target) return;
+    const oldPath = desktopHoverPath; desktopHoverPath = path;
+    const boundary = (node, type, relatedTarget, bubbles) => {
+      const EventType = type.startsWith("pointer") ? PointerEvent : MouseEvent;
+      node.dispatchEvent(new EventType(type, { ...common, bubbles, relatedTarget,
+        pointerId: packet.pointerId || 1, pointerType: packet.pointerType || "mouse", isPrimary: true }));
+    };
+    if (previous) {
+      boundary(previous, "pointerout", target, true); boundary(previous, "mouseout", target, true);
+      for (const node of oldPath) {
+        if (path.includes(node)) continue;
+        node.classList?.remove("desktop-hover");
+        boundary(node, "pointerleave", target, false); boundary(node, "mouseleave", target, false);
+      }
+    }
+    if (target) {
+      boundary(target, "pointerover", previous, true); boundary(target, "mouseover", previous, true);
+      for (const node of [...path].reverse()) {
+        if (oldPath.includes(node)) continue;
+        if (node.matches?.(".item,.polaroid,.ai-widget,.mpp-stack .th")) node.classList.add("desktop-hover");
+        boundary(node, "pointerenter", previous, false); boundary(node, "mouseenter", previous, false);
+      }
+    }
+  };
+  addEventListener("blur", () => updateDesktopHover(null, { bubbles: false, cancelable: false, view: window }, {}));
+  window.felt.onDesktopOverlayInput(packet => {
+    if (!packet || typeof packet.type !== "string") return;
+    let target = document.elementFromPoint(packet.x, packet.y) || document.body;
+    // A rotation knob sits beyond the photo's box. Keep the short gap between
+    // a hovered item and its controls interactive, without covering other items.
+    const hoveredItem = desktopHoverPath.find(node => node.matches?.(".item"));
+    const corridors = hoveredItem?.__desktopInputControlRegions || [];
+    if (target.contains?.(hoveredItem) && corridors.some(rect => packet.x >= rect.left && packet.x < rect.right &&
+        packet.y >= rect.top && packet.y < rect.bottom)) target = hoveredItem;
+    const common = {
+      bubbles: true, cancelable: true, composed: true, view: window,
+      clientX: packet.x, clientY: packet.y, screenX: packet.screenX, screenY: packet.screenY,
+      button: packet.button, buttons: packet.buttons,
+      ctrlKey: packet.ctrlKey, shiftKey: packet.shiftKey, altKey: packet.altKey, metaKey: packet.metaKey,
+    };
+    if (packet.type === "pointerleave" || packet.type === "pointercancel") updateDesktopHover(null, common, packet);
+    else if (packet.pointerType !== "touch") updateDesktopHover(target, common, packet);
+    // Boundary notifications have already been routed along the changed path.
+    if (packet.type === "pointerenter" || packet.type === "pointerleave") return;
+    let event;
+    if (forwardedPointerTypes.has(packet.type)) {
+      event = new PointerEvent(packet.type, { ...common, pointerId: packet.pointerId, pointerType: packet.pointerType, isPrimary: true, width: 1, height: 1, pressure: packet.buttons ? 0.5 : 0 });
+    } else if (packet.type === "wheel") {
+      event = new WheelEvent(packet.type, { ...common, deltaX: packet.deltaX, deltaY: packet.deltaY, deltaMode: WheelEvent.DOM_DELTA_PIXEL });
+    } else {
+      event = new MouseEvent(packet.type, common);
+    }
+    target.dispatchEvent(event);
+    if (packet.type === "pointermove" && packet.pointerType !== "touch") target.dispatchEvent(new MouseEvent("mousemove", common));
+    applyForwardedDefault(target, event);
+  });
+}
+
+if (window.felt?.setDesktopInputRegions) {
+  const desktopControlPlacement = window.FeltDesktopControls?.createController(window, { notify: showToast });
+  const desktopHitTargets = [
+    "#quickPhoto", "#editToggle", "#editBar", "#themePanel", "#mp3ThemePanel",
+    "#widgetLib", "#mapTag", "#sceneryBtn", "#sceneryMenu",
+    "#wallpaperLibraryButton", "#wallpaperMuteButton", "#wallpaperImmersiveButton", "#wallpaperBackButton",
+    "#appToast:not([hidden])", "#spreadLayer:not([hidden])", "#lightbox:not([hidden])", "#cityPicker:not([hidden])",
+  ];
+  const desktopElementVisible = element => {
+    const style = getComputedStyle(element);
+    if (style.visibility === "hidden" || style.visibility === "collapse" || style.pointerEvents === "none") return false;
+    // A button can retain a non-zero rectangle inside an opacity:0 toolbar.
+    // Check the ancestors as well as the button before claiming desktop input.
+    for (let node = element; node; node = node.parentElement) {
+      const parentStyle = getComputedStyle(node);
+      if (node.hidden || parentStyle.display === "none" || Number(parentStyle.opacity) === 0) return false;
+    }
+    return true;
+  };
+  let lastDesktopRegions = "";
+  const reportDesktopInputRegions = () => {
+    const regions = [];
+    const sceneryOpen = document.body.classList.contains("scenery-open");
+    const mapOpen = document.body.classList.contains("map-open");
+    const selectors = [...desktopHitTargets];
+    // Covered board widgets still have visible CSS and non-zero geometry.
+    // Their stale rectangles must not intercept Explorer through the scenery.
+    if (!sceneryOpen && !mapOpen) selectors.push(".item");
+    if (mapOpen) selectors.push("#mapStage.open .map-panel");
+    if (sceneryOpen) selectors.push("#wallpaperSurface .wp-native-video");
+    // The library is intentionally modal: its backdrop closes it on click.
+    // Outside that modal, the image/video/Scene surface stays click-through.
+    selectors.push("#wallpaperLibrary:not([hidden])");
+    document.querySelectorAll(selectors.join(",")).forEach(element => {
+      if (!desktopElementVisible(element)) return;
+      const ownRect = element.getBoundingClientRect();
+      const controls = [];
+      for (const control of element.querySelectorAll?.(":scope > .scale-h,:scope > .rot-h,:scope > .del,:scope > .aiw-hide") || []) {
+        if (!desktopElementVisible(control)) continue;
+        const controlRect = control.getBoundingClientRect();
+        if (controlRect.right <= controlRect.left || controlRect.bottom <= controlRect.top) continue;
+        // Include the control plus only its narrow route to the item edge;
+        // unused space beside a knob remains Explorer's desktop.
+        controls.push({ left: Math.min(controlRect.left, ownRect.right), top: Math.min(controlRect.top, ownRect.bottom),
+          right: Math.max(controlRect.right, ownRect.left), bottom: Math.max(controlRect.bottom, ownRect.top) });
+      }
+      element.__desktopInputControlRegions = controls;
+      for (const rect of [ownRect, ...controls]) {
+        const left = Math.max(0, Math.floor(rect.left)), top = Math.max(0, Math.floor(rect.top));
+        const right = Math.min(innerWidth, Math.ceil(rect.right)), bottom = Math.min(innerHeight, Math.ceil(rect.bottom));
+        if (right <= left || bottom <= top) continue;
+        regions.push({ x: left, y: top, width: right - left, height: bottom - top });
+      }
+    });
+    const controlBounds = desktopControlPlacement?.measure() || null;
+    const signature = JSON.stringify([regions, controlBounds]);
+    if (signature === lastDesktopRegions) return;
+    lastDesktopRegions = signature;
+    window.felt.setDesktopInputRegions(regions, controlBounds);
+  };
+  let desktopRegionFrame = null;
+  const scheduleDesktopInputRegions = () => {
+    if (desktopRegionFrame != null) return;
+    desktopRegionFrame = requestAnimationFrame(() => {
+      desktopRegionFrame = null;
+      reportDesktopInputRegions();
+    });
+  };
+  // Switch input ownership as soon as a view/dialog changes, rather than
+  // leaving the previous view's hit regions active for the polling interval.
+  const desktopRegionObserver = new MutationObserver(scheduleDesktopInputRegions);
+  desktopRegionObserver.observe(document.body, {
+    subtree: true, childList: true, attributes: true, attributeFilter: ["class", "style", "hidden"],
+  });
+  addEventListener("resize", reportDesktopInputRegions);
+  document.addEventListener("transitionend", scheduleDesktopInputRegions, true);
+  addEventListener("desktop-control-layout", scheduleDesktopInputRegions);
+  setInterval(reportDesktopInputRegions, 250);
+  setTimeout(reportDesktopInputRegions, 0);
+}
+
+/* —— 幕布开合 —— */
+function openMap() {
+  // 全国视图重新打开时回到默认机位：否则上次残留的省中心会让镜头一开始就偏
+  if (MAPD.view === "china" || !MAPD.view) {
+    MAPD.vc.distance = 118; MAPD.vc.alpha = 47;   // 不设 center：见 drillToProv 上方注释（会推飞相机）
+  }
+  document.body.classList.add("map-open");
+  mapStage.classList.add("open");
+  // 强制一次回流让幕布先以"合上"状态渲染，再滑开（比双 rAF 在各种环境下都稳）
+  void document.querySelector(".shutter.l").offsetWidth;
+  setTimeout(() => {
+    document.body.classList.add("map-opened");
+    bootMap();
+    if (MAPD.chart) {
+      MAPD.chart.resize();
+      if (MAPD.view === "china") showView("china", { rise: true });
+      else rerender();
+    }
+    // 地图面板从毡板下方"升起"：沉底 → 绕底边立起 → 落定
+    setTimeout(() => {
+      mapPanel.classList.add("in");
+      mapStage.classList.add("risen");
+    }, 240);
+  }, 50);
+}
+function closeMap() {
+  cancelSwitch();                    // 换图途中关板：放开锁，避免下次打开点不动
+  mapPanel.classList.remove("in");
+  mapStage.classList.remove("risen");
+  closePop();
+  document.body.classList.remove("map-opened");
+  setTimeout(() => {
+    mapStage.classList.remove("open");
+    document.body.classList.remove("map-open");
+  }, 800);
+}
+mapTag.addEventListener("click", openMap);
+mpClose.addEventListener("click", closeMap);
+mpBack.addEventListener("click", backToChina);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && mapStage.classList.contains("open")) closeMap();
+});
+</script>
+</body>
+</html>

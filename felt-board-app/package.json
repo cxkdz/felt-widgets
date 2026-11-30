@@ -1,0 +1,16 @@
+{
+  "name": "felt-board",
+  "version": "1.0.0",
+  "description": "毛毡板桌面 - Electron 版",
+  "main": "main.js",
+  "scripts": {
+    "start": "node scripts/launch.cjs --no-sandbox"
+  },
+  "devDependencies": {
+    "electron": "33.4.11"
+  },
+  "dependencies": {
+    "koffi": "^2.9.0",
+    "windows-media-sessions": "1.0.3"
+  }
+}

@@ -1,0 +1,141 @@
+/* Felt Board · 桌面调色 + 播放器精修
+   加载顺序：board-polish.css 之后。只覆盖颜色/质感变量，不碰位置、变换、媒体几何。 */
+
+/* ── 主题变量（由 renderer/index.html 的 applyTheme() 动态写入 documentElement.style） ── */
+:root {
+  --theme-felt: #798174;
+  --theme-felt-surface: radial-gradient(ellipse 95% 100% at 34% 27%, #c8d0b720, transparent 72%), linear-gradient(135deg, #868c7e 0%, #798274 52%, #6e786c 100%);
+  --theme-ink: #3e3d32;
+  --theme-muted: #726a57;
+  --theme-accent: #a24c3b;
+  --theme-paper: radial-gradient(ellipse at 12% 0%, #ffffffb8, transparent 68%), linear-gradient(165deg, #faf6ec 0%, #f3ecdc 100%);
+  --theme-polaroid: linear-gradient(150deg, #fffdf7, #f5f0e4 82%, #ede6d7);
+  /* MP3 独立配色（未设置时用 --mp3-follow=1 表示跟随桌面主题） */
+  --mp3-accent: var(--theme-accent);
+  --mp3-shell-a: color-mix(in srgb, var(--theme-muted) 58%, #2c2f2b);
+  --mp3-shell-b: color-mix(in srgb, var(--theme-ink) 78%, #2c2f2b);
+  --mp3-screen-a: #1b2a23;
+  --mp3-screen-b: #101a15;
+}
+
+/* 毛毡表面跟随主题（board-polish.css 的 .felt / shutter 使用 --bp-felt-surface） */
+.felt, .shutter.l, .shutter.r { background: var(--theme-felt-surface); }
+.shutter.l { background-position: left center; }
+.shutter.r { background-position: right center; }
+
+/* 纸卡 / 拍立得 / 小卡跟随主题 */
+.widget:not(.ai-widget), .news-card { background: var(--theme-paper); color: var(--theme-ink); }
+.polaroid, .mini-card { background: var(--theme-polaroid); }
+.widget:not(.ai-widget) > .wg-title { color: var(--theme-muted); border-bottom-color: color-mix(in srgb, var(--theme-ink) 24%, transparent); }
+
+/* ── MP3：深色磨砂随身听（覆盖 index.html 里的奶油色外观） ── */
+#mp3 {
+  width: 286px;
+  padding: 12px 13px 13px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--theme-ink) 22%, #ffffff 32%);
+  background:
+    radial-gradient(ellipse 120% 60% at 30% -10%, #ffffff12, transparent 60%),
+    linear-gradient(155deg,
+      var(--mp3-shell-a) 0%,
+      var(--mp3-shell-b) 55%,
+      color-mix(in srgb, var(--mp3-shell-b) 88%, #000 12%) 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff2e, inset 0 -2px 5px #00000059,
+    0 14px 28px #00000059, 0 3px 7px #00000040;
+}
+#mp3 .tape.tc { filter: drop-shadow(0 2px 3px #0006); }
+.mp3-brand {
+  padding: 1px 4px 8px;
+  color: #d8d4c1ad;
+  font: 9px/1.1 Consolas, monospace;
+  letter-spacing: .26em;
+}
+.mp3-screen {
+  border-radius: 9px;
+  padding: 12px 11px 10px;
+  background:
+    radial-gradient(ellipse 90% 70% at 40% 0%, #ffffff0a, transparent 70%),
+    linear-gradient(160deg, var(--mp3-screen-a) 0%, var(--mp3-screen-b) 100%);
+  box-shadow:
+    inset 0 2px 7px #000000b3, inset 0 0 22px #00000061,
+    0 1px 0 #ffffff2b, 0 0 0 1px #00000073;
+  color: #d8e6d0;
+}
+.mp3-screen::before { background: repeating-linear-gradient(180deg, #00000010 0 1px, transparent 1px 3px); }
+.mp3-screen::after { opacity: .32; }
+.ms-top { border-bottom-color: #c9e0c414; }
+.ms-transport { border-top-color: #c9e0c414; }
+.ms-mode { color: #c4d2b6; border-color: #c8d4b84a; }
+.ms-mode:hover { color: #f2f8ea; border-color: #e6f5dcbf; }
+.ms-mode:focus-visible { outline-color: #d4e4c9; }
+.ms-cover { box-shadow: 0 2px 6px #0008; }
+#msProg { background: color-mix(in srgb, var(--mp3-accent) 38%, #9fd08a); }
+.ms-seek::-webkit-slider-thumb { background: #e8f7dd; box-shadow: 0 0 0 2px #162a1bcc; }
+.ms-seek:hover::-webkit-slider-thumb, .ms-seek:focus-visible::-webkit-slider-thumb { background: #f4ffe9; box-shadow: 0 0 0 3px #b4d89e4d; }
+#lpList li.on { color: #f2ffe9; text-shadow: 0 0 9px #b4ff9638; }
+
+/* 实体按键：拉丝金属 + 主题色中心键 */
+.mp3-keys { gap: 19px; margin-top: 11px; }
+.mk {
+  background: linear-gradient(155deg, #f2efe6 0%, #d9d5c9 42%, #b8b4a8 100%);
+  box-shadow:
+    0 3px 5px #0007, 0 1px 1px #ffffff8c inset,
+    inset 0 -2px 3px #5a5a4f47, 0 0 0 1px #0000002e;
+}
+.mk:active { box-shadow: 0 1px 2px #0009, inset 0 2px 4px #5a5a4f80, 0 0 0 1px #0000002e; }
+.mk svg { fill: #3c3b33; }
+.mk-main {
+  background:
+    radial-gradient(circle at 36% 28%, #ffffff4d, transparent 55%),
+    linear-gradient(155deg,
+      color-mix(in srgb, var(--mp3-accent) 70%, #fff 8%) 0%,
+      var(--mp3-accent) 58%,
+      color-mix(in srgb, var(--mp3-accent) 76%, #000 18%) 100%);
+  box-shadow:
+    0 4px 8px #0008, inset 0 1px 0 #ffffff66, inset 0 -2px 4px #0000004d,
+    0 0 0 1px #0000004d;
+}
+.mk-main svg { fill: #fff8ec; }
+.mk.control-pending::after { border-color: #0000003d; border-top-color: var(--mp3-accent); }
+
+/* mp3 调色入口：小色轮，悬停显示（body.edit 常显） */
+#mp3 .mp3-tint {
+  position: absolute; top: -10px; left: -10px; z-index: 31;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid #ffffffcc; padding: 0; cursor: pointer;
+  background: conic-gradient(#d05a44, #d8b24a, #6fb98a, #4a90c2, #9166b8, #d05a44);
+  box-shadow: 0 2px 6px #0008;
+  display: block;  /* 永久可见，不依赖悬停/编辑模式 */
+}
+#mp3 .mp3-tint:hover { filter: brightness(1.18); transform: scale(1.08); }
+
+/* ── 调色面板（桌面调色 + 播放器调色共用同一套样式）── */
+#themePanel, #mp3ThemePanel {
+  position: fixed; z-index: 96; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; gap: 12px; width: min(420px, 90vw); padding: 18px 20px 16px;
+  border: 1px solid #5a4a2f66; border-radius: 12px;
+  background: linear-gradient(180deg, #f1e6cd, #e2d3b2);
+  box-shadow: 0 20px 60px #0008;
+  color: #4a3a22;
+  font-family: "KaiTi", "STKaiti", cursive;
+}
+#themePanel[hidden], #mp3ThemePanel[hidden] { display: none; }
+#themePanel h3, #mp3ThemePanel h3 { margin: 0; font-size: 16px; letter-spacing: .18em; font-weight: 600; text-align: center; }
+#themePanel .tp-hint, #mp3ThemePanel .tp-hint { margin: -6px 0 0; font-size: 11px; color: #8a7757; text-align: center; }
+.tp-swatches { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.tp-swatch {
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  border: 2px solid #ffffffb0; box-shadow: 0 2px 5px #0005;
+  padding: 0;
+}
+.tp-swatch:hover { transform: translateY(-2px); }
+.tp-swatch[aria-pressed="true"] { outline: 2px solid #4a3a22; outline-offset: 2px; }
+.tp-custom { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; }
+.tp-custom input[type="color"] { width: 42px; height: 30px; padding: 0; border: 1px solid #8a7757; border-radius: 5px; background: none; cursor: pointer; }
+.tp-actions { display: flex; justify-content: center; gap: 10px; }
+.tp-actions button {
+  border: 1px solid #8a7757; border-radius: 5px; padding: 6px 14px; cursor: pointer;
+  background: #fffaf0a8; color: #4a3a22; font-family: inherit; font-size: 13px;
+}
+.tp-actions button:hover { background: #fffdf6; }
