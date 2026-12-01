@@ -11,7 +11,7 @@
       "WASD按相机朝向移动"
     ],
     "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-11-30T08:01:54+08:00"
+    "updated": "2026-12-01T08:02:13+08:00"
   },
   {
     "id": "test",
@@ -29,48 +29,48 @@
       "改PlayerController",
       "锁定隐藏鼠标"
     ],
-    "updated": "2026-11-30T08:01:54+08:00"
+    "updated": "2026-12-01T08:02:13+08:00"
   },
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-11-30T08:01:54+08:00",
+    "updated": "2026-12-01T08:02:13+08:00",
     "items": [
       {
-        "title": "Gemini 4 Carbon 全面开放",
-        "summary": "谷歌将 Gemini 4 Carbon 向开发者与消费者开放，主打多步编码与科研推理；优惠价 11 月 30 日截止，12 月 1 日起输入/输出价翻倍。",
-        "source": "DEV Community（引谷歌博客）",
-        "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-november-30-2026-gemini-4-carbon-opens-wide-cursor-agents-go-multiplayer-and-1d1k"
+        "title": "Anthropic 推迟下一代模型训练",
+        "summary": "Amodei 称下一代模型预训练从 11 月推迟至少六周到 1 月，用于加强权重安全与对齐，并呼吁立法设 60–90 天的自我改进等待期；消息公布后股价开盘涨约 7%。",
+        "source": "Singularity.Kiwi",
+        "url": "https://singularity.kiwi/anthropic-delays-next-model-six-weeks-2026/"
       },
       {
-        "title": "Cursor 云端智能体支持多人协作",
-        "summary": "团队成员可在 Slack、Linear、GitHub 等处共同驱动同一个云端 agent，以团队服务账号运行，并保留各人的权限与提交署名。",
-        "source": "DEV Community（引 Cursor 更新日志）",
-        "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-november-30-2026-gemini-4-carbon-opens-wide-cursor-agents-go-multiplayer-and-1d1k"
+        "title": "阶跃星辰正式发布旗舰 Step 5",
+        "summary": "上下文 1M，推理强度增至五档，API 价格与 Preview 相同（输入 $1/输出 $2.70 每百万 token）；权重未开源，Artificial Analysis 综合指数 40，低于对比模型中位数。",
+        "source": "ORIENS",
+        "url": "https://ai-oriens.com/en/news/stepfun-step-5-official/"
       },
       {
-        "title": "Anthropic 将 API 核心改写为 Rust",
-        "summary": "Messages API 从 Python 迁至 Rust，单请求 CPU 降约 70%、首 token 延迟中位数缩短约 20%；靠与旧版并行比对线上流量才把匹配率拉到 99.6%。",
-        "source": "BYOBot",
-        "url": "https://byobot.ai/ai-news/all-things-agentic-november-30-2026"
+        "title": "Ai2 开源 Olmicro 小模型系列",
+        "summary": "五个 275M–2.7B 全开源混合架构模型，支持 64K 上下文；2.7B 版以不到一半的训练 token 追平 SmolLM3 3B，长上下文内存约 1.55 GiB。",
+        "source": "AI123（引 Hugging Face）",
+        "url": "https://cn.ai123.com/news/19517"
       },
       {
-        "title": "蚂蚁开源 Ling-3.2-air",
-        "summary": "MIT 协议，总参数 124B、每 token 仅激活约 5.5B，支持文本/图像/视频，面向工具调用型 agent；性能数字为官方自测。",
-        "source": "BYOBot",
-        "url": "https://byobot.ai/ai-news/all-things-agentic-november-30-2026"
+        "title": "Mistral 开源多模态嵌入 Clipstral",
+        "summary": "1.24B 参数，将图像、视频和多语言文本映射到同一 1024 维空间，Apache 2.0 许可，单卡 H100 可部署。",
+        "source": "AIsa Studio AI 日报",
+        "url": "https://studio.aisa.one/explore/ai-daily/2026-12-01"
       },
       {
-        "title": "Character.AI 聊天记录拍卖遭围堵",
-        "summary": "破产重组计划要拍卖逾 2100 万账号的对话记录，42 个州总检察长联手反对；拍卖定于 12 月 1 日，唯一披露的买家背景不明。",
-        "source": "BYOBot",
-        "url": "https://byobot.ai/ai-news/all-things-agentic-november-30-2026"
+        "title": "ElevenLabs 发布 Unity 语音 NPC SDK",
+        "summary": "ElevenAgents Unity SDK 让玩家对着 NPC 说话并实时得到语音回应，支持客户端工具调用游戏逻辑；编辑器、桌面与 WebGL 已支持，移动端和 XR 为 Beta。",
+        "source": "ElevenLabs 博客",
+        "url": "https://elevenlabs.io/blog/unity-sdk-release"
       },
       {
-        "title": "Unity 6000.6.11f1 发布",
-        "summary": "11 月 26 日发布，大场景下 Hierarchy 响应改善并新增 Update Time Budget（默认 0.5ms），修复多项 DX12 崩溃；仍有 2 个已知阻塞问题。",
-        "source": "Unity Releases",
-        "url": "https://unityreleases.com/releases/6000.6.11f1"
+        "title": "Unity 免费示例工程 Atrio 上线",
+        "summary": "无烘焙光照的 URP 庭院场景，展示 Surface Cache GI、SSR、GTAO、AgX 调色，并预览 Building Blocks 组件；需 Unity 6.7 beta，资源可自由商用。",
+        "source": "Unity Discussions",
+        "url": "https://discussions.unity.com/t/atrio-is-here-a-new-sample-project-announced-during-unite-tokyo-2026/1742672/2"
       }
     ]
   }
