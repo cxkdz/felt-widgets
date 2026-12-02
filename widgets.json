@@ -11,7 +11,7 @@
       "WASD按相机朝向移动"
     ],
     "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-01T08:02:13+08:00"
+    "updated": "2026-12-02T08:03:39+08:00"
   },
   {
     "id": "test",
@@ -29,48 +29,48 @@
       "改PlayerController",
       "锁定隐藏鼠标"
     ],
-    "updated": "2026-12-01T08:02:13+08:00"
+    "updated": "2026-12-02T08:03:39+08:00"
   },
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-12-01T08:02:13+08:00",
+    "updated": "2026-12-02T08:03:39+08:00",
     "items": [
       {
-        "title": "Anthropic 推迟下一代模型训练",
-        "summary": "Amodei 称下一代模型预训练从 11 月推迟至少六周到 1 月，用于加强权重安全与对齐，并呼吁立法设 60–90 天的自我改进等待期；消息公布后股价开盘涨约 7%。",
-        "source": "Singularity.Kiwi",
-        "url": "https://singularity.kiwi/anthropic-delays-next-model-six-weeks-2026/"
+        "title": "亚马逊发布首个开源权重模型 Ergo",
+        "summary": "1.1 万亿参数 MoE、激活约 550 亿，面向编程与智能体；Bedrock 输入 $1/输出 $3 每百万 token，权重已上 Hugging Face。基准数据为亚马逊自报。",
+        "source": "HIMIAO视界",
+        "url": "https://himiao.ai/news/2026-12-01-amazon-ergo"
       },
       {
-        "title": "阶跃星辰正式发布旗舰 Step 5",
-        "summary": "上下文 1M，推理强度增至五档，API 价格与 Preview 相同（输入 $1/输出 $2.70 每百万 token）；权重未开源，Artificial Analysis 综合指数 40，低于对比模型中位数。",
-        "source": "ORIENS",
-        "url": "https://ai-oriens.com/en/news/stepfun-step-5-official/"
+        "title": "DeepMind 开源 CellGemma 预测细胞反应",
+        "summary": "基于 Gemma 4 E4B 的 Apache 2.0 开源模型，单张工作站 GPU 即可虚拟筛选药物，并在实验室验证了让耐药肿瘤细胞对 CAR T 敏感的候选药。",
+        "source": "Google Blog",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
       },
       {
-        "title": "Ai2 开源 Olmicro 小模型系列",
-        "summary": "五个 275M–2.7B 全开源混合架构模型，支持 64K 上下文；2.7B 版以不到一半的训练 token 追平 SmolLM3 3B，长上下文内存约 1.55 GiB。",
-        "source": "AI123（引 Hugging Face）",
-        "url": "https://cn.ai123.com/news/19517"
+        "title": "Ai2 发布 DR Tulu 2 深度研究智能体",
+        "summary": "4B 参数、纯 RL 训练，在 10 项基准中 9 项领先开源方案；用离线模拟搜索环境把训练搜索成本从约 $4,548 降到 $17.52。",
+        "source": "Ai2",
+        "url": "https://allenai.org/blog/dr-tulu2"
       },
       {
-        "title": "Mistral 开源多模态嵌入 Clipstral",
-        "summary": "1.24B 参数，将图像、视频和多语言文本映射到同一 1024 维空间，Apache 2.0 许可，单卡 H100 可部署。",
-        "source": "AIsa Studio AI 日报",
-        "url": "https://studio.aisa.one/explore/ai-daily/2026-12-01"
+        "title": "DeepSeek 开源昇腾平台生产级推理代码",
+        "summary": "DeepInfer 框架在华为昇腾上的生产级代码开源，已承接 V4.1 Flash 大规模线上流量，国内厂商可直接用其部署同等质量模型。",
+        "source": "财新网",
+        "url": "https://www.caixin.com/2026-12-02/102510689.html"
       },
       {
-        "title": "ElevenLabs 发布 Unity 语音 NPC SDK",
-        "summary": "ElevenAgents Unity SDK 让玩家对着 NPC 说话并实时得到语音回应，支持客户端工具调用游戏逻辑；编辑器、桌面与 WebGL 已支持，移动端和 XR 为 Beta。",
-        "source": "ElevenLabs 博客",
-        "url": "https://elevenlabs.io/blog/unity-sdk-release"
+        "title": "Unity 7 将移除 Built-In 管线",
+        "summary": "Built-In 在 6.7 LTS 中支持至 2028 年底，Unity 7.0 移除；HDRP 在 7.0 弃用。Unity 7 预览版预计 12 月，正式版 2027 Q1，旧项目需迁移到 URP。",
+        "source": "Unity Developers",
+        "url": "https://unitydevelopers.co.uk/unity-hdrp-built-in-deprecation-upgrade-plan/"
       },
       {
-        "title": "Unity 免费示例工程 Atrio 上线",
-        "summary": "无烘焙光照的 URP 庭院场景，展示 Surface Cache GI、SSR、GTAO、AgX 调色，并预览 Building Blocks 组件；需 Unity 6.7 beta，资源可自由商用。",
+        "title": "Unity Platform Toolkit 1.3.0 强化 Steam",
+        "summary": "Steam 包改用新的 Steamworks API 包作 C# 接口，6.7 起支持 Steam 构建配置与 Linux 玩家构建；平台支持包仍需 Pro 及以上授权。",
         "source": "Unity Discussions",
-        "url": "https://discussions.unity.com/t/atrio-is-here-a-new-sample-project-announced-during-unite-tokyo-2026/1742672/2"
+        "url": "https://discussions.unity.com/t/platform-toolkit-is-improving-steam-support/1743057/1"
       }
     ]
   }
