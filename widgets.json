@@ -6,12 +6,12 @@
     "sub": "第三人称相机跟随",
     "items": [
       "相机平滑跟随无抖动",
-      "鼠标环绕一整圈",
-      "俯仰角限制-30°~70°",
-      "WASD按相机朝向移动"
+      "鼠标绕玩家环绕一圈",
+      "俯仰角限制 -30°~70°",
+      "WASD 按相机朝向移动"
     ],
     "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-02T08:03:39+08:00"
+    "updated": "2026-12-03T08:02:42+08:00"
   },
   {
     "id": "test",
@@ -25,52 +25,46 @@
     "value": "实战任务 2",
     "sub": "做完 5 题再切到第 2 天变体题",
     "items": [
-      "搭相机跟随脚本",
-      "改PlayerController",
-      "锁定隐藏鼠标"
+      "LateUpdate 里写相机跟随",
+      "Clamp 限制俯仰角",
+      "WASD 改按相机朝向"
     ],
-    "updated": "2026-12-02T08:03:39+08:00"
+    "updated": "2026-12-03T08:02:42+08:00"
   },
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-12-02T08:03:39+08:00",
+    "updated": "2026-12-03T08:02:42+08:00",
     "items": [
       {
-        "title": "亚马逊发布首个开源权重模型 Ergo",
-        "summary": "1.1 万亿参数 MoE、激活约 550 亿，面向编程与智能体；Bedrock 输入 $1/输出 $3 每百万 token，权重已上 Hugging Face。基准数据为亚马逊自报。",
-        "source": "HIMIAO视界",
-        "url": "https://himiao.ai/news/2026-12-01-amazon-ergo"
-      },
-      {
-        "title": "DeepMind 开源 CellGemma 预测细胞反应",
-        "summary": "基于 Gemma 4 E4B 的 Apache 2.0 开源模型，单张工作站 GPU 即可虚拟筛选药物，并在实验室验证了让耐药肿瘤细胞对 CAR T 敏感的候选药。",
+        "title": "Gemini 4 Live 延迟降至 0.39 秒",
+        "summary": "谷歌发布 Gemini 4 Live 与 Live Translate：首音延迟比 3.8 Live 快 3 倍以上，翻译支持 70+ 语言，并新增主动视频与 2000+ 预设音色。",
         "source": "Google Blog",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
       },
       {
-        "title": "Ai2 发布 DR Tulu 2 深度研究智能体",
-        "summary": "4B 参数、纯 RL 训练，在 10 项基准中 9 项领先开源方案；用离线模拟搜索环境把训练搜索成本从约 $4,548 降到 $17.52。",
+        "title": "Ai2 开源 MolmoWeb 2 网页智能体",
+        "summary": "4B 到 27B 三种尺寸，用强化学习训练；27B 在 Online-Mind2Web 达 75.3%，对有害请求拒绝率 95.5%，权重、数据与代码均开放。",
         "source": "Ai2",
-        "url": "https://allenai.org/blog/dr-tulu2"
+        "url": "https://allenai.org/blog/molmoweb2"
       },
       {
-        "title": "DeepSeek 开源昇腾平台生产级推理代码",
-        "summary": "DeepInfer 框架在华为昇腾上的生产级代码开源，已承接 V4.1 Flash 大规模线上流量，国内厂商可直接用其部署同等质量模型。",
-        "source": "财新网",
-        "url": "https://www.caixin.com/2026-12-02/102510689.html"
+        "title": "Anthropic 格密码量子算法引热议",
+        "summary": "Trail of Bits 解读：新算法仅在极大维度下渐近成立，不影响 ML-KEM/ML-DSA 现有参数，部署方暂无需行动，但密码学界需继续评估。",
+        "source": "Trail of Bits",
+        "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
       },
       {
-        "title": "Unity 7 将移除 Built-In 管线",
-        "summary": "Built-In 在 6.7 LTS 中支持至 2028 年底，Unity 7.0 移除；HDRP 在 7.0 弃用。Unity 7 预览版预计 12 月，正式版 2027 Q1，旧项目需迁移到 URP。",
-        "source": "Unity Developers",
-        "url": "https://unitydevelopers.co.uk/unity-hdrp-built-in-deprecation-upgrade-plan/"
+        "title": "Unity Spark 入门指南与封测",
+        "summary": "Unity 官方发布 Spark 新手教程：在浏览器里用对话描述游戏，由 AI 代理配合 Asset Store 素材搭建并自动试玩；目前为受邀封闭测试，需 18 岁以上。",
+        "source": "Unity Blog",
+        "url": "https://unity.com/blog/how-to-use-unity-spark"
       },
       {
-        "title": "Unity Platform Toolkit 1.3.0 强化 Steam",
-        "summary": "Steam 包改用新的 Steamworks API 包作 C# 接口，6.7 起支持 Steam 构建配置与 Linux 玩家构建；平台支持包仍需 Pro 及以上授权。",
-        "source": "Unity Discussions",
-        "url": "https://discussions.unity.com/t/platform-toolkit-is-improving-steam-support/1743057/1"
+        "title": "Steam 取消 2027 年 2 月新品节",
+        "summary": "Valve 称游戏与 Demo 审核积压严重，决定取消下一届 Next Fest，目标是 6 月版本恢复；对准备发行的独立开发者影响很大。",
+        "source": "GameFromScratch",
+        "url": "https://gamefromscratch.com/steam-next-fest-cancelled/"
       }
     ]
   }
