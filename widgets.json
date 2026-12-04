@@ -11,7 +11,7 @@
       "WASD 按相机朝向移动"
     ],
     "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-03T08:02:42+08:00"
+    "updated": "2026-12-04T08:02:02+08:00"
   },
   {
     "id": "test",
@@ -29,42 +29,42 @@
       "Clamp 限制俯仰角",
       "WASD 改按相机朝向"
     ],
-    "updated": "2026-12-03T08:02:42+08:00"
+    "updated": "2026-12-04T08:02:02+08:00"
   },
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-12-03T08:02:42+08:00",
+    "updated": "2026-12-04T08:02:02+08:00",
     "items": [
       {
-        "title": "Gemini 4 Live 延迟降至 0.39 秒",
-        "summary": "谷歌发布 Gemini 4 Live 与 Live Translate：首音延迟比 3.8 Live 快 3 倍以上，翻译支持 70+ 语言，并新增主动视频与 2000+ 预设音色。",
-        "source": "Google Blog",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        "title": "MiniMax M4：2.74 万亿参数开源模型",
+        "summary": "MiniMax 发布 M4（MoE，660 亿激活参数、100 万上下文），在华为昇腾 950DT 上跑出每芯片 1589 token/秒；API 输出价 3.1 美元/百万 token，权重承诺稍后开放。",
+        "source": "VentureBeat",
+        "url": "https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come"
       },
       {
-        "title": "Ai2 开源 MolmoWeb 2 网页智能体",
-        "summary": "4B 到 27B 三种尺寸，用强化学习训练；27B 在 Online-Mind2Web 达 75.3%，对有害请求拒绝率 95.5%，权重、数据与代码均开放。",
-        "source": "Ai2",
-        "url": "https://allenai.org/blog/molmoweb2"
+        "title": "Ai2 发布 Molmo 3 空间理解模型",
+        "summary": "开源 4B/8B 视觉语言模型，融合深度、表面朝向、3D 定位与分割；在多项深度与距离估计基准上超过 Gemini 4 Argon 和 GPT-6 Astra，数据与训练代码同步开放。",
+        "source": "Hugging Face / Ai2",
+        "url": "https://huggingface.co/blog/allenai/molmo3"
       },
       {
-        "title": "Anthropic 格密码量子算法引热议",
-        "summary": "Trail of Bits 解读：新算法仅在极大维度下渐近成立，不影响 ML-KEM/ML-DSA 现有参数，部署方暂无需行动，但密码学界需继续评估。",
-        "source": "Trail of Bits",
-        "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
+        "title": "Decagon 发布客服专用模型 Arcus",
+        "summary": "自研 Arcus 在开源基准 adherence-bench 上通过 76% 任务，高于 GPT-6.2 Sol（74%）和 Opus 5.5（69%），响应更快 2–3 倍；基准的任务与评测代码已开源。",
+        "source": "Decagon",
+        "url": "https://decagon.ai/blog/arcus-and-adherence-bench"
       },
       {
-        "title": "Unity Spark 入门指南与封测",
-        "summary": "Unity 官方发布 Spark 新手教程：在浏览器里用对话描述游戏，由 AI 代理配合 Asset Store 素材搭建并自动试玩；目前为受邀封闭测试，需 18 岁以上。",
+        "title": "Unity Spark 开启封闭测试",
+        "summary": "Unity 称 12 月 2 日起开启 Spark 封测：在浏览器里用自然语言描述游戏，AI 代理基于 Unity 运行时与 Asset Store 素材生成可玩游戏，并可在网页编辑器中迭代。",
+        "source": "DigitalToday",
+        "url": "https://www.digitaltoday.co.kr/en/view/134277/unity-begins-closed-beta-of-unity-spark-ai-game-creation-platform"
+      },
+      {
+        "title": "Unity 联手 Google Play 培训非洲开发者",
+        "summary": "面向尼日利亚、南非、肯尼亚的免费五个月线上课程，含 30+ 小时自学与 Unity 认证考试券，2027 年 1 月开课，报名截止 12 月 13 日。",
         "source": "Unity Blog",
-        "url": "https://unity.com/blog/how-to-use-unity-spark"
-      },
-      {
-        "title": "Steam 取消 2027 年 2 月新品节",
-        "summary": "Valve 称游戏与 Demo 审核积压严重，决定取消下一届 Next Fest，目标是 6 月版本恢复；对准备发行的独立开发者影响很大。",
-        "source": "GameFromScratch",
-        "url": "https://gamefromscratch.com/steam-next-fest-cancelled/"
+        "url": "https://unity.com/blog/google-play-unity-program"
       }
     ]
   }
