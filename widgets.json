@@ -1,71 +1,71 @@
 [
-  {
-    "id": "hark-unity",
-    "title": "Unity · 实战任务",
-    "value": "2/20",
-    "sub": "第三人称相机跟随",
-    "items": [
-      "相机平滑跟随无抖动",
-      "鼠标绕玩家环绕一圈",
-      "俯仰角限制 -30°~70°",
-      "WASD 按相机朝向移动"
-    ],
-    "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-04T08:02:02+08:00"
-  },
-  {
-    "id": "test",
-    "title": "连接测试",
-    "value": "已连接",
-    "updated": "2026-11-20T22:27:00+08:00"
-  },
-  {
-    "id": "hark-today",
-    "title": "今日任务",
-    "value": "实战任务 2",
-    "sub": "做完 5 题再切到第 2 天变体题",
-    "items": [
-      "LateUpdate 里写相机跟随",
-      "Clamp 限制俯仰角",
-      "WASD 改按相机朝向"
-    ],
-    "updated": "2026-12-04T08:02:02+08:00"
-  },
-  {
-    "id": "news",
-    "title": "热点资讯",
-    "updated": "2026-12-04T08:02:02+08:00",
-    "items": [
-      {
-        "title": "MiniMax M4：2.74 万亿参数开源模型",
-        "summary": "MiniMax 发布 M4（MoE，660 亿激活参数、100 万上下文），在华为昇腾 950DT 上跑出每芯片 1589 token/秒；API 输出价 3.1 美元/百万 token，权重承诺稍后开放。",
-        "source": "VentureBeat",
-        "url": "https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come"
-      },
-      {
-        "title": "Ai2 发布 Molmo 3 空间理解模型",
-        "summary": "开源 4B/8B 视觉语言模型，融合深度、表面朝向、3D 定位与分割；在多项深度与距离估计基准上超过 Gemini 4 Argon 和 GPT-6 Astra，数据与训练代码同步开放。",
-        "source": "Hugging Face / Ai2",
-        "url": "https://huggingface.co/blog/allenai/molmo3"
-      },
-      {
-        "title": "Decagon 发布客服专用模型 Arcus",
-        "summary": "自研 Arcus 在开源基准 adherence-bench 上通过 76% 任务，高于 GPT-6.2 Sol（74%）和 Opus 5.5（69%），响应更快 2–3 倍；基准的任务与评测代码已开源。",
-        "source": "Decagon",
-        "url": "https://decagon.ai/blog/arcus-and-adherence-bench"
-      },
-      {
-        "title": "Unity Spark 开启封闭测试",
-        "summary": "Unity 称 12 月 2 日起开启 Spark 封测：在浏览器里用自然语言描述游戏，AI 代理基于 Unity 运行时与 Asset Store 素材生成可玩游戏，并可在网页编辑器中迭代。",
-        "source": "DigitalToday",
-        "url": "https://www.digitaltoday.co.kr/en/view/134277/unity-begins-closed-beta-of-unity-spark-ai-game-creation-platform"
-      },
-      {
-        "title": "Unity 联手 Google Play 培训非洲开发者",
-        "summary": "面向尼日利亚、南非、肯尼亚的免费五个月线上课程，含 30+ 小时自学与 Unity 认证考试券，2027 年 1 月开课，报名截止 12 月 13 日。",
-        "source": "Unity Blog",
-        "url": "https://unity.com/blog/google-play-unity-program"
-      }
-    ]
-  }
+ {
+  "id": "hark-unity",
+  "title": "Unity · 实战任务",
+  "value": "2/20",
+  "sub": "第三人称相机跟随",
+  "items": [
+   "相机平滑跟随无抖动",
+   "鼠标绕玩家环绕一圈",
+   "俯仰角限制 -30°~70°",
+   "WASD 按相机朝向移动"
+  ],
+  "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
+  "updated": "2026-12-05T08:03:22+08:00"
+ },
+ {
+  "id": "test",
+  "title": "连接测试",
+  "value": "已连接",
+  "updated": "2026-11-20T22:27:00+08:00"
+ },
+ {
+  "id": "hark-today",
+  "title": "今日任务",
+  "value": "实战任务 2",
+  "sub": "做完 5 题再切到第 2 天变体题",
+  "items": [
+   "LateUpdate 里写相机跟随",
+   "Clamp 限制俯仰角",
+   "WASD 改按相机朝向"
+  ],
+  "updated": "2026-12-05T08:03:22+08:00"
+ },
+ {
+  "id": "news",
+  "title": "热点资讯",
+  "updated": "2026-12-05T08:03:22+08:00",
+  "items": [
+   {
+    "title": "Qwen4-35B-A3B 开源发布",
+    "summary": "阿里 Qwen 团队发布原生多模态 MoE 模型，总参数约 35B、每 token 激活约 3.8B，支持 100 万上下文，Apache-2.0 协议。",
+    "source": "Hugging Face 博客",
+    "url": "https://huggingface.co/blog/qwen4"
+   },
+   {
+    "title": "Google 开源医疗模型 MedGemma 2",
+    "summary": "基于 Gemma 4，含 26B MoE 与端侧 E4B 两个版本，支持工具调用、读取 FHIR 病历并引用临床指南，可离线运行。",
+    "source": "Google 官方博客",
+    "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+   },
+   {
+    "title": "承诺调优：无需推理标注训练",
+    "summary": "Google 提出以单一“承诺”参数在 RLVR 与 SFT 间连续插值的损失族，仅用问答对即可让模型摆脱冷启动并学会推理，对噪声标签更稳健。",
+    "source": "Google Research",
+    "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+   },
+   {
+    "title": "Unity 6.7 新增放大框架",
+    "summary": "Upscaling Framework 通过 IUpscaler 接口统一接入 STP、DLSS、FSR3、MetalFX 等，按平台优先级列表自动选择，也可自定义放大器。",
+    "source": "Unity Discussions",
+    "url": "https://discussions.unity.com/t/upscaling-improvements-a-new-framework-and-more-upscalers-than-ever/1743195"
+   },
+   {
+    "title": "Unity：未来开发者或无需打开引擎",
+    "summary": "Unity 产品副总裁称，AI 代理可经 CLI 与插件直接用 Unity 做游戏，但仍需按授权付费；外界担忧 AI 低质游戏泛滥。",
+    "source": "Kotaku",
+    "url": "https://kotaku.com/unity-promises-ai-vibecoding-tools-that-would-let-anyone-make-a-game-without-even-booting-its-engine-2001003448"
+   }
+  ]
+ }
 ]
