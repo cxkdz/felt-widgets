@@ -1,71 +1,77 @@
 [
- {
-  "id": "hark-unity",
-  "title": "Unity · 实战任务",
-  "value": "2/20",
-  "sub": "第三人称相机跟随",
-  "items": [
-   "相机平滑跟随无抖动",
-   "鼠标绕玩家环绕一圈",
-   "俯仰角限制 -30°~70°",
-   "WASD 按相机朝向移动"
-  ],
-  "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-  "updated": "2026-12-05T08:03:22+08:00"
- },
- {
-  "id": "test",
-  "title": "连接测试",
-  "value": "已连接",
-  "updated": "2026-11-20T22:27:00+08:00"
- },
- {
-  "id": "hark-today",
-  "title": "今日任务",
-  "value": "实战任务 2",
-  "sub": "做完 5 题再切到第 2 天变体题",
-  "items": [
-   "LateUpdate 里写相机跟随",
-   "Clamp 限制俯仰角",
-   "WASD 改按相机朝向"
-  ],
-  "updated": "2026-12-05T08:03:22+08:00"
- },
- {
-  "id": "news",
-  "title": "热点资讯",
-  "updated": "2026-12-05T08:03:22+08:00",
-  "items": [
-   {
-    "title": "Qwen4-35B-A3B 开源发布",
-    "summary": "阿里 Qwen 团队发布原生多模态 MoE 模型，总参数约 35B、每 token 激活约 3.8B，支持 100 万上下文，Apache-2.0 协议。",
-    "source": "Hugging Face 博客",
-    "url": "https://huggingface.co/blog/qwen4"
-   },
-   {
-    "title": "Google 开源医疗模型 MedGemma 2",
-    "summary": "基于 Gemma 4，含 26B MoE 与端侧 E4B 两个版本，支持工具调用、读取 FHIR 病历并引用临床指南，可离线运行。",
-    "source": "Google 官方博客",
-    "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
-   },
-   {
-    "title": "承诺调优：无需推理标注训练",
-    "summary": "Google 提出以单一“承诺”参数在 RLVR 与 SFT 间连续插值的损失族，仅用问答对即可让模型摆脱冷启动并学会推理，对噪声标签更稳健。",
-    "source": "Google Research",
-    "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
-   },
-   {
-    "title": "Unity 6.7 新增放大框架",
-    "summary": "Upscaling Framework 通过 IUpscaler 接口统一接入 STP、DLSS、FSR3、MetalFX 等，按平台优先级列表自动选择，也可自定义放大器。",
-    "source": "Unity Discussions",
-    "url": "https://discussions.unity.com/t/upscaling-improvements-a-new-framework-and-more-upscalers-than-ever/1743195"
-   },
-   {
-    "title": "Unity：未来开发者或无需打开引擎",
-    "summary": "Unity 产品副总裁称，AI 代理可经 CLI 与插件直接用 Unity 做游戏，但仍需按授权付费；外界担忧 AI 低质游戏泛滥。",
-    "source": "Kotaku",
-    "url": "https://kotaku.com/unity-promises-ai-vibecoding-tools-that-would-let-anyone-make-a-game-without-even-booting-its-engine-2001003448"
-   }
-  ]
- }
+  {
+    "id": "hark-unity",
+    "title": "Unity · 实战任务",
+    "value": "2/20",
+    "sub": "第三人称相机跟随",
+    "items": [
+      "相机平滑跟随，无抖动",
+      "鼠标可绕玩家环绕一圈",
+      "俯仰角限制 -30°~70°",
+      "W 键按相机朝向前进"
+    ],
+    "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
+    "updated": "2026-12-06T08:00:45+08:00"
+  },
+  {
+    "id": "test",
+    "title": "连接测试",
+    "value": "已连接",
+    "updated": "2026-11-20T22:27:00+08:00"
+  },
+  {
+    "id": "hark-today",
+    "title": "今日任务",
+    "value": "实战任务 2",
+    "sub": "做完 5 题再切到第 2 天变体题",
+    "items": [
+      "LateUpdate 里写相机跟随",
+      "Clamp 限制俯仰角",
+      "WASD 改为按相机朝向"
+    ],
+    "updated": "2026-12-06T08:00:45+08:00"
+  },
+  {
+    "id": "news",
+    "title": "热点资讯",
+    "updated": "2026-12-06T08:00:45+08:00",
+    "items": [
+      {
+        "title": "MiniMax M4 发布，跑在国产芯片上",
+        "summary": "MiniMax 推出 2.74T 参数 MoE 模型 M4（激活 66B、百万上下文），在 AA 智能指数上与 Kimi K3.1 Pro 并列 47 分，单任务成本不到一半；开源权重待安全评估后发布。",
+        "source": "The Decoder",
+        "url": "https://the-decoder.com/minimax-m4-ties-kimi-k3-1-pro-as-the-top-open-chinese-ai-model-while-cutting-task-costs-by-more-than-half/"
+      },
+      {
+        "title": "阶跃星辰发布 Step 5 旗舰模型",
+        "summary": "600B 总参数、27B 激活的稀疏 MoE，支持图文视频与百万上下文，AA 指数从 29 升至 40，输出 token 平均减少 53%；目前权重闭源。",
+        "source": "GROM.PRESS",
+        "url": "https://grom.press/en/read/stepfun-releases-step-5-a-600-billion-parameter-ai-model-with-one-million-token-context-a8c52f2bb670/"
+      },
+      {
+        "title": "亚马逊开放 1.1T 编程模型 Ergo",
+        "summary": "Ergo 是亚马逊首个开放权重模型，MoE 架构、每步激活 55B，自测 DeepSWE 解决率 74.2%，Bedrock 定价每百万 token 输入 1 美元、输出 3 美元。",
+        "source": "Dosa AI Tools 日报",
+        "url": "https://ai.dosa.dev/blog/today-in-ai-2026-12-05"
+      },
+      {
+        "title": "FLUNG 8B：用流匹配训练的语言模型",
+        "summary": "Black Forest Labs 不用自回归、而以变分流匹配从零训练 8B 语言模型，并行解码下质量优于离散扩散，蒸馏后最高可提速 13 倍。",
+        "source": "AI Weekly",
+        "url": "https://aiweekly.co/alerts/black-forest-labs-posts-flung-8b-a-language-flow-model"
+      },
+      {
+        "title": "Unity Spark 启动 AI 造游戏封测",
+        "summary": "Unity 于 12 月 2 日开启 Spark 封闭测试：浏览器里用自然语言描述游戏，由 AI 代理生成并可在网页编辑器中微调，直连 Asset Store。",
+        "source": "Inven Global",
+        "url": "https://www.invenglobal.com/articles/29428/unity-spark-launches-closed-beta-for-ai-game-creation"
+      },
+      {
+        "title": "Unity 7 移除 Built-In 管线",
+        "summary": "Unity 7.0 将移除内置渲染管线，需先在 6.7 LTS 迁到 URP；Built-In 在 6.7 中支持至 2028 年底，HDRP 在 7.0 起弃用。Unity 7 预览版预计 12 月。",
+        "source": "Unity Developers",
+        "url": "https://unitydevelopers.co.uk/unity-hdrp-built-in-deprecation-upgrade-plan/"
+      }
+    ]
+  }
 ]
