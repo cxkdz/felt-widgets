@@ -11,7 +11,7 @@
       "W 键按相机朝向前进"
     ],
     "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-07T08:02:58+08:00"
+    "updated": "2026-12-08T08:02:41+08:00"
   },
   {
     "id": "test",
@@ -29,48 +29,48 @@
       "Clamp 限制俯仰角",
       "WASD 改为按相机朝向"
     ],
-    "updated": "2026-12-07T08:02:58+08:00"
+    "updated": "2026-12-08T08:02:41+08:00"
   },
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-12-07T08:02:58+08:00",
+    "updated": "2026-12-08T08:02:41+08:00",
     "items": [
       {
-        "title": "OpenAI 与 Anthropic 联合披露加密弱点",
-        "summary": "两家实验室在测试未发布模型时，各自发现部分互联网加密算法的数学弱点；不影响 NIST 后量子标准，也无即时威胁，双方将自身系统迁移提前到 2027 年上半年。",
-        "source": "OpenAI",
-        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+        "title": "OpenAI 发布 GPT-6.1 Terra",
+        "summary": "中型模型升级，API 价格每百万 token 输入 1 美元、输出 5 美元，据称任务速度比 Astra 快 3 倍以上；复杂编程仍推荐 Sol 或 Astra。",
+        "source": "FeaturedDaily",
+        "url": "https://featureddaily.com/news/openai-launches-gpt-6-1-terra-a-faster-cheaper-medium-sized-model"
       },
       {
-        "title": "OpenAI 称模型证伪四维光滑庞加莱猜想",
-        "summary": "OpenAI 于 12 月 4 日发布六份手稿，称其模型证伪了广义庞加莱猜想的最后一个未解情形；独立评审尚未完成，其中一条论证据报道已在 Lean 中验证。",
-        "source": "The Decoder",
-        "url": "https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/"
+        "title": "亚马逊开源 1.1 万亿参数 Ergo",
+        "summary": "面向软件工程与智能体的 MoE 模型，每 token 激活 550 亿参数、上下文 100 万，Bedrock 定价输入 1 美元、输出 3 美元。",
+        "source": "Analytics India Magazine",
+        "url": "https://analyticsindiamag.com/newsletters/the-belamy/2026-12-07-the-biggest-ai-week-of-2026"
       },
       {
-        "title": "Qwen4 首个开源模型 35B-A3B 发布",
-        "summary": "阿里 Qwen4-35B-A3B 为原生多模态 MoE，约 35B 参数、每 token 激活约 3.8B，支持 100 万上下文，Apache-2.0 许可，首日适配 transformers、vLLM、llama.cpp 等。",
-        "source": "Hugging Face 博客",
-        "url": "https://huggingface.co/blog/qwen4"
+        "title": "MiniMax M4 跑在华为昇腾上",
+        "summary": "2.74 万亿参数多模态模型，激活 660 亿、上下文 100 万，在昇腾芯片上运行，体现中国厂商降低对英伟达依赖。",
+        "source": "Analytics India Magazine",
+        "url": "https://analyticsindiamag.com/newsletters/the-belamy/2026-12-07-the-biggest-ai-week-of-2026"
       },
       {
-        "title": "中国电信发布 Xing4.1-Preview",
-        "summary": "星辰新模型总参数 285B、激活 17B，原生支持 1M 上下文，基于 8192 张昇腾 NPU 和 MindSpore 训练完成。",
-        "source": "财联社",
-        "url": "https://www.cls.cn/detail/2553976"
+        "title": "蚂蚁 Ling-3.2-flash 开放权重",
+        "summary": "inclusionAI 12 月 7 日放出 5600 亿参数多模态 MoE 权重，MIT 协议、上下文 100 万，DeepSWE 由 59.7% 升至 72.1%（厂商自报）。",
+        "source": "GPUJournal",
+        "url": "https://gpujournal.ai/story/ling-3-2-flash-weights-dec-7"
       },
       {
-        "title": "面壁 MiniCPM5 端侧 MoE 开源",
-        "summary": "MiniCPM5-15B-A2.5B 为稀疏 MoE，Apache 2.0 开放权重；官方称在 iPhone 18 Pro Max 上解码约 52 token/秒。",
-        "source": "MLQ.ai",
-        "url": "https://mlq.ai/news/ai-models-shipped-this-week-qwen4-amazon-ergo-and-gemini-4-live/"
+        "title": "Unity Spark AI 做游戏进入封测",
+        "summary": "在浏览器里用自然语言生成可玩游戏，接入 Asset Store，可发布到 Google Playground 或 Unity Play；目前仅邀请制。",
+        "source": "Mobilegamer.biz",
+        "url": "https://mobilegamer.biz/unity-spark-the-firms-ai-game-making-tool-is-now-in-closed-beta/"
       },
       {
-        "title": "Unity 6.7 推出统一超分框架",
-        "summary": "Upscaling Framework 通过 IUpscaler 接口统一接入 STP、DLSS、FSR3、MetalFX 等，并支持按平台优先级列表自动选择，开发者也可接入自研超分。",
-        "source": "Unity Discussions",
-        "url": "https://discussions.unity.com/t/upscaling-improvements-a-new-framework-and-more-upscalers-than-ever/1743195"
+        "title": "Unity：未来开发者或无需打开引擎",
+        "summary": "Unity 产品高级副总裁称，AI 智能体可通过 Unity CLI 搭建流程并选用 Unity；即便没人打开编辑器，仍按构建报告收取授权费。",
+        "source": "Kotaku",
+        "url": "https://kotaku.com/unity-promises-ai-vibecoding-tools-that-would-let-anyone-make-a-game-without-even-booting-its-engine-2001003448"
       }
     ]
   }
