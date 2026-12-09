@@ -34,43 +34,49 @@
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-12-09T08:03:34+08:00",
+    "updated": "2026-12-10T07:59:32+08:00",
     "items": [
       {
-        "title": "阿里 HappyWan 单次直出 45 秒视频",
-        "summary": "阿里发布视频生成模型 HappyWan，支持 70 组全模态参考，720p API 价格 0.6 元/秒，约为 Seedance 2.5 的 30–50%。",
-        "source": "财联社",
-        "url": "https://www.cls.cn/detail/2556546"
+        "title": "AI 发现加密数学弱点，P-256 被弃用",
+        "summary": "Anthropic 与 OpenAI 确认内部未公开模型各自发现现有密码学的数学弱点；Chrome、Edge 将于 2027 年 3 月起不再信任 P-256 CA，两家公司把后量子迁移提前到 2027 上半年。",
+        "source": "SecurityWeek",
+        "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/"
       },
       {
-        "title": "谷歌发布 Nano Banana 3 图像模型",
-        "summary": "支持自定义风格、对象级局部编辑和透明背景，同步上线 Gemini 与 Google Search，OpenRouter 已提供 API。",
-        "source": "IlPunto.AI",
-        "url": "https://ilpunto-ai.it/en/news/google-unveils-nano-banana-3-with-custom-image-styles"
+        "title": "MiniMax M4：2.74 万亿参数跑在昇腾上",
+        "summary": "MiniMax 发布 M4，总参数 2.74T、激活 66B、上下文 100 万 token，用 SSD 卸载 KV 缓存让 Ascend 950DT 对标 GB300；权重尚未公开，数据为论文自述。",
+        "source": "AI Weekly",
+        "url": "https://aiweekly.co/alerts/minimaxs-m4-is-a-274t-open-weight-moe-built-for-ascend"
       },
       {
-        "title": "Meta 发布 Muse Ember 1.1，token 降价 30%",
-        "summary": "Artificial Analysis 智能指数 41 分，较上一版提升 5 分；输入 0.07 美元/百万 token，Meta API 免费至 12 月 15 日。",
-        "source": "HaiAI123（汇总 Artificial Analysis 等）",
-        "url": "https://www.haiai123.com/en/hot/12585"
+        "title": "小米 MiMiMo：循环层仅增 0.74% 参数",
+        "summary": "小米论文在约 7000 亿参数 MoE 上循环执行部分层并共享路由专家，三项智能体基准通过率提升 8.5–20.9 个百分点，将用于 MiMo-V3。",
+        "source": "DoNews",
+        "url": "https://www.donews.com/news/detail/1/6795722.html"
       },
       {
-        "title": "英伟达 NeurIPS 开源模型，Cascade 获最佳论文",
-        "summary": "14B 的 Nemotron-Cascade 用逐域级联训练，编码基准超过教师模型 DeepSeek-R1-0528；同时开源 GR00T 2、STRATA 等。",
-        "source": "HIMIAO视界",
-        "url": "https://himiao.ai/news/2026-12-08-nvidia-neurips-open-models"
+        "title": "昆仑万维 SkyAudio 开源音频全能模型",
+        "summary": "12 月 9 日发布，把语音、音乐、音效的理解、生成与编辑合一，宣称支持 74 种编辑功能、400 多种语言；权重已上 GitHub，性能为官方自述。",
+        "source": "HotNews",
+        "url": "https://hotnews.pub/en/ai/20261210-ai-kunluns-skyaudio-unifies-voice-music-and/"
       },
       {
-        "title": "Highrise 两人团队用 Claude 弃 Unity",
-        "summary": "Pocket Worlds 两名工程师借 Claude 两周搭出自研引擎 Spindle，Highrise 崩溃率降至 Unity 版的 1/4 至 1/10。",
-        "source": "Pocket Labs",
-        "url": "https://pocketlabs.ai/blog/two-engineers-and-their-agents-replaced-unity-in-two-weeks"
+        "title": "蚂蚁 LingDT：非自回归决策小模型",
+        "summary": "基于 Ling-3.0-tiny，不逐 token 生成，直接做判断、单选、评分与信息抽取；单选吞吐最高提升 183%，已开源，结果为内部评测。",
+        "source": "前途科技",
+        "url": "https://accesspath.com/ai-models/lingdt-decision-fast-1-0-mxfwn0oad5h9"
       },
       {
-        "title": "Unity 6.7 推出 Upscaling Framework",
-        "summary": "统一 IUpscaler 接口与优先级列表，一份 URP 配置按平台自动选择 DLSS、FSR3、MetalFX 或 STP，也可接入自研超分。",
-        "source": "Unity Discussions",
-        "url": "https://discussions.unity.com/t/upscaling-improvements-a-new-framework-and-more-upscalers-than-ever/1743195"
+        "title": "Unity 6.7 LTS 正式发布",
+        "summary": "12 月 9 日上线，含 Project Auditor、Surface Cache 实时 GI、神经纹理压缩和 Unity CLI，是迁移 Unity 7（2027 年初）的过渡版本。",
+        "source": "Unity Blog",
+        "url": "https://unity.com/blog/unity-6.7-lts-is-now-available"
+      },
+      {
+        "title": "Unity Spark 进入封闭测试",
+        "summary": "Unity 的浏览器端 AI 游戏引擎开启邀请制内测，内置 AI 代理，可用 Asset Store 资源；需 18 岁以上，中国大陆等地区不可用。",
+        "source": "Game Developer News",
+        "url": "https://gamedevelopernews.com/news/2026-12-07-unity-spark-enters-closed-beta-ai-based-browser-game-engine"
       }
     ]
   }
