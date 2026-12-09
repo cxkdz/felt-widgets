@@ -11,7 +11,7 @@
       "W 键按相机朝向前进"
     ],
     "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-08T08:02:41+08:00"
+    "updated": "2026-12-09T08:03:34+08:00"
   },
   {
     "id": "test",
@@ -29,48 +29,48 @@
       "Clamp 限制俯仰角",
       "WASD 改为按相机朝向"
     ],
-    "updated": "2026-12-08T08:02:41+08:00"
+    "updated": "2026-12-09T08:03:34+08:00"
   },
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-12-08T08:02:41+08:00",
+    "updated": "2026-12-09T08:03:34+08:00",
     "items": [
       {
-        "title": "OpenAI 发布 GPT-6.1 Terra",
-        "summary": "中型模型升级，API 价格每百万 token 输入 1 美元、输出 5 美元，据称任务速度比 Astra 快 3 倍以上；复杂编程仍推荐 Sol 或 Astra。",
-        "source": "FeaturedDaily",
-        "url": "https://featureddaily.com/news/openai-launches-gpt-6-1-terra-a-faster-cheaper-medium-sized-model"
+        "title": "阿里 HappyWan 单次直出 45 秒视频",
+        "summary": "阿里发布视频生成模型 HappyWan，支持 70 组全模态参考，720p API 价格 0.6 元/秒，约为 Seedance 2.5 的 30–50%。",
+        "source": "财联社",
+        "url": "https://www.cls.cn/detail/2556546"
       },
       {
-        "title": "亚马逊开源 1.1 万亿参数 Ergo",
-        "summary": "面向软件工程与智能体的 MoE 模型，每 token 激活 550 亿参数、上下文 100 万，Bedrock 定价输入 1 美元、输出 3 美元。",
-        "source": "Analytics India Magazine",
-        "url": "https://analyticsindiamag.com/newsletters/the-belamy/2026-12-07-the-biggest-ai-week-of-2026"
+        "title": "谷歌发布 Nano Banana 3 图像模型",
+        "summary": "支持自定义风格、对象级局部编辑和透明背景，同步上线 Gemini 与 Google Search，OpenRouter 已提供 API。",
+        "source": "IlPunto.AI",
+        "url": "https://ilpunto-ai.it/en/news/google-unveils-nano-banana-3-with-custom-image-styles"
       },
       {
-        "title": "MiniMax M4 跑在华为昇腾上",
-        "summary": "2.74 万亿参数多模态模型，激活 660 亿、上下文 100 万，在昇腾芯片上运行，体现中国厂商降低对英伟达依赖。",
-        "source": "Analytics India Magazine",
-        "url": "https://analyticsindiamag.com/newsletters/the-belamy/2026-12-07-the-biggest-ai-week-of-2026"
+        "title": "Meta 发布 Muse Ember 1.1，token 降价 30%",
+        "summary": "Artificial Analysis 智能指数 41 分，较上一版提升 5 分；输入 0.07 美元/百万 token，Meta API 免费至 12 月 15 日。",
+        "source": "HaiAI123（汇总 Artificial Analysis 等）",
+        "url": "https://www.haiai123.com/en/hot/12585"
       },
       {
-        "title": "蚂蚁 Ling-3.2-flash 开放权重",
-        "summary": "inclusionAI 12 月 7 日放出 5600 亿参数多模态 MoE 权重，MIT 协议、上下文 100 万，DeepSWE 由 59.7% 升至 72.1%（厂商自报）。",
-        "source": "GPUJournal",
-        "url": "https://gpujournal.ai/story/ling-3-2-flash-weights-dec-7"
+        "title": "英伟达 NeurIPS 开源模型，Cascade 获最佳论文",
+        "summary": "14B 的 Nemotron-Cascade 用逐域级联训练，编码基准超过教师模型 DeepSeek-R1-0528；同时开源 GR00T 2、STRATA 等。",
+        "source": "HIMIAO视界",
+        "url": "https://himiao.ai/news/2026-12-08-nvidia-neurips-open-models"
       },
       {
-        "title": "Unity Spark AI 做游戏进入封测",
-        "summary": "在浏览器里用自然语言生成可玩游戏，接入 Asset Store，可发布到 Google Playground 或 Unity Play；目前仅邀请制。",
-        "source": "Mobilegamer.biz",
-        "url": "https://mobilegamer.biz/unity-spark-the-firms-ai-game-making-tool-is-now-in-closed-beta/"
+        "title": "Highrise 两人团队用 Claude 弃 Unity",
+        "summary": "Pocket Worlds 两名工程师借 Claude 两周搭出自研引擎 Spindle，Highrise 崩溃率降至 Unity 版的 1/4 至 1/10。",
+        "source": "Pocket Labs",
+        "url": "https://pocketlabs.ai/blog/two-engineers-and-their-agents-replaced-unity-in-two-weeks"
       },
       {
-        "title": "Unity：未来开发者或无需打开引擎",
-        "summary": "Unity 产品高级副总裁称，AI 智能体可通过 Unity CLI 搭建流程并选用 Unity；即便没人打开编辑器，仍按构建报告收取授权费。",
-        "source": "Kotaku",
-        "url": "https://kotaku.com/unity-promises-ai-vibecoding-tools-that-would-let-anyone-make-a-game-without-even-booting-its-engine-2001003448"
+        "title": "Unity 6.7 推出 Upscaling Framework",
+        "summary": "统一 IUpscaler 接口与优先级列表，一份 URP 配置按平台自动选择 DLSS、FSR3、MetalFX 或 STP，也可接入自研超分。",
+        "source": "Unity Discussions",
+        "url": "https://discussions.unity.com/t/upscaling-improvements-a-new-framework-and-more-upscalers-than-ever/1743195"
       }
     ]
   }
