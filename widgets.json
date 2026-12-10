@@ -11,7 +11,7 @@
       "W 键按相机朝向前进"
     ],
     "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-09T08:03:34+08:00"
+    "updated": "2026-12-11T07:59:34+08:00"
   },
   {
     "id": "test",
@@ -29,54 +29,48 @@
       "Clamp 限制俯仰角",
       "WASD 改为按相机朝向"
     ],
-    "updated": "2026-12-09T08:03:34+08:00"
+    "updated": "2026-12-11T07:59:34+08:00"
   },
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-12-10T07:59:32+08:00",
+    "updated": "2026-12-11T07:59:34+08:00",
     "items": [
       {
-        "title": "AI 发现加密数学弱点，P-256 被弃用",
-        "summary": "Anthropic 与 OpenAI 确认内部未公开模型各自发现现有密码学的数学弱点；Chrome、Edge 将于 2027 年 3 月起不再信任 P-256 CA，两家公司把后量子迁移提前到 2027 上半年。",
-        "source": "SecurityWeek",
-        "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/"
+        "title": "BFL 发布扩散语言模型 Flung 8B",
+        "summary": "Black Forest Labs 把 Flux 的加噪去噪思路用于文本，单次最多生成 6.5 个 token；强化学习后知识题错答率从 97% 降到 34%，权重在 Hugging Face 供研究使用。",
+        "source": "The Decoder",
+        "url": "https://the-decoder.com/black-forest-labs-releases-flung-8b-its-first-language-model-built-with-its-flux-image-generation-technique/"
       },
       {
-        "title": "MiniMax M4：2.74 万亿参数跑在昇腾上",
-        "summary": "MiniMax 发布 M4，总参数 2.74T、激活 66B、上下文 100 万 token，用 SSD 卸载 KV 缓存让 Ascend 950DT 对标 GB300；权重尚未公开，数据为论文自述。",
-        "source": "AI Weekly",
-        "url": "https://aiweekly.co/alerts/minimaxs-m4-is-a-274t-open-weight-moe-built-for-ascend"
+        "title": "AWS 推出开源权重模型 Ergo",
+        "summary": "亚马逊 Ergo 面向软件工程与智能体，在 Bedrock 上开放；AWS 称其比 Kimi K3.1 Pro 快 50%、便宜 10%。同时预览 Greenlight，用规则约束 AI 智能体行为。",
+        "source": "eCommerceNews UK",
+        "url": "https://ecommercenews.uk/story/aws-launches-ergo-model-greenlight-for-ai-agents"
       },
       {
-        "title": "小米 MiMiMo：循环层仅增 0.74% 参数",
-        "summary": "小米论文在约 7000 亿参数 MoE 上循环执行部分层并共享路由专家，三项智能体基准通过率提升 8.5–20.9 个百分点，将用于 MiMo-V3。",
-        "source": "DoNews",
-        "url": "https://www.donews.com/news/detail/1/6795722.html"
+        "title": "Ideogram 4.6 Dev 开放权重",
+        "summary": "9.3B 参数图像生成/编辑模型，量化版可在 24GB 显卡运行；但许可证并非真正宽松，年收入超 100 万美元需另行授权。",
+        "source": "Sulat",
+        "url": "https://news.sulat.com/2026/12/11/ideogram-open-weights/"
       },
       {
-        "title": "昆仑万维 SkyAudio 开源音频全能模型",
-        "summary": "12 月 9 日发布，把语音、音乐、音效的理解、生成与编辑合一，宣称支持 74 种编辑功能、400 多种语言；权重已上 GitHub，性能为官方自述。",
-        "source": "HotNews",
-        "url": "https://hotnews.pub/en/ai/20261210-ai-kunluns-skyaudio-unifies-voice-music-and/"
+        "title": "中国电信发布星辰 Xing4.1-Preview",
+        "summary": "285B 总参数、17B 激活的 MoE 模型，全流程基于国产芯片与框架训练，主打代码与长程智能体，支持 1M 上下文。",
+        "source": "经济参考网",
+        "url": "http://jjckb.xinhuanet.com/20261210/f63be0d89b6b47999b57b9e8155b4a20/c.html"
       },
       {
-        "title": "蚂蚁 LingDT：非自回归决策小模型",
-        "summary": "基于 Ling-3.0-tiny，不逐 token 生成，直接做判断、单选、评分与信息抽取；单选吞吐最高提升 183%，已开源，结果为内部评测。",
-        "source": "前途科技",
-        "url": "https://accesspath.com/ai-models/lingdt-decision-fast-1-0-mxfwn0oad5h9"
+        "title": "Unity 7 预览版 12 月 14 日到来",
+        "summary": "随 6.7 LTS 发布，Unity 透露 Unity 7 预览版将于 12 月 14 日推出，引擎核心迁移到 CoreCLR；Project Auditor 可提前排查 Mono 依赖。",
+        "source": "GamesBeat",
+        "url": "https://gamesbeat.com/unity-6-7-lts-update-completes-unity-6-and-bridges-to-unity-7/"
       },
       {
-        "title": "Unity 6.7 LTS 正式发布",
-        "summary": "12 月 9 日上线，含 Project Auditor、Surface Cache 实时 GI、神经纹理压缩和 Unity CLI，是迁移 Unity 7（2027 年初）的过渡版本。",
-        "source": "Unity Blog",
-        "url": "https://unity.com/blog/unity-6.7-lts-is-now-available"
-      },
-      {
-        "title": "Unity Spark 进入封闭测试",
-        "summary": "Unity 的浏览器端 AI 游戏引擎开启邀请制内测，内置 AI 代理，可用 Asset Store 资源；需 18 岁以上，中国大陆等地区不可用。",
-        "source": "Game Developer News",
-        "url": "https://gamedevelopernews.com/news/2026-12-07-unity-spark-enters-closed-beta-ai-based-browser-game-engine"
+        "title": "Unity 高管：未来或无需打开编辑器",
+        "summary": "Adam Smith 预测开发者只需给 Claude 等智能体下指令，由其选择 Unity、配置环境并造游戏；他强调引擎授权费用依然适用。",
+        "source": "App2Top",
+        "url": "https://app2top.com/news/unity-suggested-that-in-the-future-creating-games-might-not-even-require-opening-the-engine-editor-as-ai-will-handle-everything-for-developers-299725.html"
       }
     ]
   }
