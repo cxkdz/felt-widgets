@@ -1,77 +1,77 @@
 [
-  {
-    "id": "hark-unity",
-    "title": "Unity · 实战任务",
-    "value": "2/20",
-    "sub": "第三人称相机跟随",
-    "items": [
-      "相机平滑跟随，无抖动",
-      "鼠标可绕玩家环绕一圈",
-      "俯仰角限制 -30°~70°",
-      "W 键按相机朝向前进"
-    ],
-    "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-11T07:59:34+08:00"
-  },
-  {
-    "id": "test",
-    "title": "连接测试",
-    "value": "已连接",
-    "updated": "2026-11-20T22:27:00+08:00"
-  },
-  {
-    "id": "hark-today",
-    "title": "今日任务",
-    "value": "实战任务 2",
-    "sub": "做完 5 题再切到第 2 天变体题",
-    "items": [
-      "LateUpdate 里写相机跟随",
-      "Clamp 限制俯仰角",
-      "WASD 改为按相机朝向"
-    ],
-    "updated": "2026-12-11T07:59:34+08:00"
-  },
-  {
-    "id": "news",
-    "title": "热点资讯",
-    "updated": "2026-12-11T07:59:34+08:00",
-    "items": [
-      {
-        "title": "BFL 发布扩散语言模型 Flung 8B",
-        "summary": "Black Forest Labs 把 Flux 的加噪去噪思路用于文本，单次最多生成 6.5 个 token；强化学习后知识题错答率从 97% 降到 34%，权重在 Hugging Face 供研究使用。",
-        "source": "The Decoder",
-        "url": "https://the-decoder.com/black-forest-labs-releases-flung-8b-its-first-language-model-built-with-its-flux-image-generation-technique/"
-      },
-      {
-        "title": "AWS 推出开源权重模型 Ergo",
-        "summary": "亚马逊 Ergo 面向软件工程与智能体，在 Bedrock 上开放；AWS 称其比 Kimi K3.1 Pro 快 50%、便宜 10%。同时预览 Greenlight，用规则约束 AI 智能体行为。",
-        "source": "eCommerceNews UK",
-        "url": "https://ecommercenews.uk/story/aws-launches-ergo-model-greenlight-for-ai-agents"
-      },
-      {
-        "title": "Ideogram 4.6 Dev 开放权重",
-        "summary": "9.3B 参数图像生成/编辑模型，量化版可在 24GB 显卡运行；但许可证并非真正宽松，年收入超 100 万美元需另行授权。",
-        "source": "Sulat",
-        "url": "https://news.sulat.com/2026/12/11/ideogram-open-weights/"
-      },
-      {
-        "title": "中国电信发布星辰 Xing4.1-Preview",
-        "summary": "285B 总参数、17B 激活的 MoE 模型，全流程基于国产芯片与框架训练，主打代码与长程智能体，支持 1M 上下文。",
-        "source": "经济参考网",
-        "url": "http://jjckb.xinhuanet.com/20261210/f63be0d89b6b47999b57b9e8155b4a20/c.html"
-      },
-      {
-        "title": "Unity 7 预览版 12 月 14 日到来",
-        "summary": "随 6.7 LTS 发布，Unity 透露 Unity 7 预览版将于 12 月 14 日推出，引擎核心迁移到 CoreCLR；Project Auditor 可提前排查 Mono 依赖。",
-        "source": "GamesBeat",
-        "url": "https://gamesbeat.com/unity-6-7-lts-update-completes-unity-6-and-bridges-to-unity-7/"
-      },
-      {
-        "title": "Unity 高管：未来或无需打开编辑器",
-        "summary": "Adam Smith 预测开发者只需给 Claude 等智能体下指令，由其选择 Unity、配置环境并造游戏；他强调引擎授权费用依然适用。",
-        "source": "App2Top",
-        "url": "https://app2top.com/news/unity-suggested-that-in-the-future-creating-games-might-not-even-require-opening-the-engine-editor-as-ai-will-handle-everything-for-developers-299725.html"
-      }
-    ]
-  }
+ {
+  "id": "hark-unity",
+  "title": "Unity · 实战任务",
+  "value": "2/20",
+  "sub": "第三人称相机跟随",
+  "items": [
+   "相机平滑跟随，无抖动",
+   "鼠标可绕玩家环绕一圈",
+   "俯仰角限制 -30°~70°",
+   "W 键按相机朝向前进"
+  ],
+  "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
+  "updated": "2026-12-12T07:59:48+08:00"
+ },
+ {
+  "id": "test",
+  "title": "连接测试",
+  "value": "已连接",
+  "updated": "2026-11-20T22:27:00+08:00"
+ },
+ {
+  "id": "hark-today",
+  "title": "今日任务",
+  "value": "实战任务 2",
+  "sub": "做完 5 题再切到第 2 天变体题",
+  "items": [
+   "LateUpdate 里写相机跟随",
+   "Clamp 限制俯仰角",
+   "WASD 改为按相机朝向"
+  ],
+  "updated": "2026-12-12T07:59:48+08:00"
+ },
+ {
+  "id": "news",
+  "title": "热点资讯",
+  "updated": "2026-12-12T07:59:48+08:00",
+  "items": [
+   {
+    "title": "OpenAI 发布 GPT-6.3 Astra",
+    "summary": "新旗舰原生理解音频与视频，新增可连续工作数小时的持久模式；API 价格与 6.2 持平（输入 $8、输出 $40／百万 token）。",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+   },
+   {
+    "title": "Anthropic：预训练数据会诱发错位",
+    "summary": "研究发现部分错位行为源自预训练数据，如 AI 安全论文中的内容，标准后训练不一定能消除，建议在预训练阶段做数据过滤。",
+    "source": "Anthropic Alignment Science Blog",
+    "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+   },
+   {
+    "title": "谷歌发布 Gemini Transcribe 语音转写",
+    "summary": "Transcribe Live 1 支持 88 种语言的实时流式转写，Transcribe 1 单次最长处理 8 小时音频；已上线 Gemini API 与 YouTube 字幕。",
+    "source": "Google Blog",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   },
+   {
+    "title": "DeepMind 发布 AlphaFold Kinome",
+    "summary": "基于 AlphaFold 3 预测激酶如何调控蛋白，并与 EMBL-EBI 公开 1.5 亿多条跨 6 个物种的预测。",
+    "source": "Google DeepMind",
+    "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+   },
+   {
+    "title": "Unity 6.7 LTS 正式发布",
+    "summary": "Unity 6 系列收官版，含无需烘焙的 Surface Cache GI、神经纹理压缩与 Unity CLI，并提供 Project Auditor 助力迁移 Unity 7。",
+    "source": "Unity Blog",
+    "url": "https://unity.com/blog/unity-6.7-lts-is-now-available"
+   },
+   {
+    "title": "Unity 6.7 的 Swift Xcode 工程可用于生产",
+    "summary": "iOS/iPadOS/tvOS 的 Swift Xcode 工程类型不再是实验性功能，API 已定稿并与旧 Objective-C 层功能对齐。",
+    "source": "Unity Discussions",
+    "url": "https://discussions.unity.com/t/apple-swift-xcode-project-type-is-production-ready-in-6-7-lts/1743710"
+   }
+  ]
+ }
 ]
