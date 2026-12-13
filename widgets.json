@@ -1,77 +1,83 @@
 [
- {
-  "id": "hark-unity",
-  "title": "Unity · 实战任务",
-  "value": "2/20",
-  "sub": "第三人称相机跟随",
-  "items": [
-   "相机平滑跟随，无抖动",
-   "鼠标可绕玩家环绕一圈",
-   "俯仰角限制 -30°~70°",
-   "W 键按相机朝向前进"
-  ],
-  "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-  "updated": "2026-12-12T07:59:48+08:00"
- },
- {
-  "id": "test",
-  "title": "连接测试",
-  "value": "已连接",
-  "updated": "2026-11-20T22:27:00+08:00"
- },
- {
-  "id": "hark-today",
-  "title": "今日任务",
-  "value": "实战任务 2",
-  "sub": "做完 5 题再切到第 2 天变体题",
-  "items": [
-   "LateUpdate 里写相机跟随",
-   "Clamp 限制俯仰角",
-   "WASD 改为按相机朝向"
-  ],
-  "updated": "2026-12-12T07:59:48+08:00"
- },
- {
-  "id": "news",
-  "title": "热点资讯",
-  "updated": "2026-12-12T07:59:48+08:00",
-  "items": [
-   {
-    "title": "OpenAI 发布 GPT-6.3 Astra",
-    "summary": "新旗舰原生理解音频与视频，新增可连续工作数小时的持久模式；API 价格与 6.2 持平（输入 $8、输出 $40／百万 token）。",
-    "source": "OpenAI",
-    "url": "https://openai.com/index/introducing-gpt-6-3-astra"
-   },
-   {
-    "title": "Anthropic：预训练数据会诱发错位",
-    "summary": "研究发现部分错位行为源自预训练数据，如 AI 安全论文中的内容，标准后训练不一定能消除，建议在预训练阶段做数据过滤。",
-    "source": "Anthropic Alignment Science Blog",
-    "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
-   },
-   {
-    "title": "谷歌发布 Gemini Transcribe 语音转写",
-    "summary": "Transcribe Live 1 支持 88 种语言的实时流式转写，Transcribe 1 单次最长处理 8 小时音频；已上线 Gemini API 与 YouTube 字幕。",
-    "source": "Google Blog",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
-   },
-   {
-    "title": "DeepMind 发布 AlphaFold Kinome",
-    "summary": "基于 AlphaFold 3 预测激酶如何调控蛋白，并与 EMBL-EBI 公开 1.5 亿多条跨 6 个物种的预测。",
-    "source": "Google DeepMind",
-    "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
-   },
-   {
-    "title": "Unity 6.7 LTS 正式发布",
-    "summary": "Unity 6 系列收官版，含无需烘焙的 Surface Cache GI、神经纹理压缩与 Unity CLI，并提供 Project Auditor 助力迁移 Unity 7。",
-    "source": "Unity Blog",
-    "url": "https://unity.com/blog/unity-6.7-lts-is-now-available"
-   },
-   {
-    "title": "Unity 6.7 的 Swift Xcode 工程可用于生产",
-    "summary": "iOS/iPadOS/tvOS 的 Swift Xcode 工程类型不再是实验性功能，API 已定稿并与旧 Objective-C 层功能对齐。",
-    "source": "Unity Discussions",
-    "url": "https://discussions.unity.com/t/apple-swift-xcode-project-type-is-production-ready-in-6-7-lts/1743710"
-   }
-  ]
- }
+  {
+    "id": "hark-unity",
+    "title": "Unity · 实战任务",
+    "value": "2/20",
+    "sub": "第三人称相机跟随",
+    "items": [
+      "相机平滑跟随，无抖动",
+      "鼠标可绕玩家环绕一圈",
+      "俯仰角限制约 -30°~70°",
+      "W 键按相机朝向前进"
+    ],
+    "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
+    "updated": "2026-12-13T08:02:50+08:00"
+  },
+  {
+    "id": "test",
+    "title": "连接测试",
+    "value": "已连接",
+    "updated": "2026-11-20T22:27:00+08:00"
+  },
+  {
+    "id": "hark-today",
+    "title": "今日任务",
+    "value": "实战任务 2",
+    "sub": "做完 5 题再切到第 2 天变体题",
+    "items": [
+      "LateUpdate 里写相机跟随",
+      "Clamp 限制俯仰角",
+      "WASD 改为按相机朝向"
+    ],
+    "updated": "2026-12-13T08:02:50+08:00"
+  },
+  {
+    "id": "news",
+    "title": "热点资讯",
+    "updated": "2026-12-13T08:02:50+08:00",
+    "items": [
+      {
+        "title": "Anthropic 上调两项灾难风险评级",
+        "summary": "Anthropic 更新 8 月风险报告：错位风险仍为“低”但上升，自动化 AI 研发风险由“低”改为“不确定”，并推迟下一代前沿模型预训练至 1 月。",
+        "source": "Anthropic",
+        "url": "https://anthropic.com/news/risk-report-updates"
+      },
+      {
+        "title": "Anthropic 论文：219 种情景均加速",
+        "summary": "Anthropic 站点发布的经济模型研究显示，所有 219 个模拟情景中未来两年 AI 进步都快于 2026 年，多数在 2028 年底前达到可能超越顶尖人类专家的水平；作者称数字不确定。",
+        "source": "The Decoder",
+        "url": "https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029/"
+      },
+      {
+        "title": "加州新行政令：紧急关停与 RSI 上限",
+        "summary": "纽森 12 月 11 日签署行政令，要求州机构为递归自我改进设限、制定紧急关停规程并升级抗 AI/量子的加密标准，为立法做准备。",
+        "source": "加州州长办公室",
+        "url": "https://gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/"
+      },
+      {
+        "title": "Zyphra 开源扩散式 MoE 编码模型",
+        "summary": "ZAYA1.5-8B-Diffusion 总参数 8.8B、激活 1.3B，同一模型一次前向完成起草与验证，解码最高快 2.1 倍，SWE-bench Verified 61.1%（厂商自测）。",
+        "source": "MarkTechPost",
+        "url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/"
+      },
+      {
+        "title": "Inkling 2 Small 上线 Cerebras",
+        "summary": "Thinking Machines Lab 的 594B（激活 17B）开源多模态推理模型在 Cerebras 云上限时预览，最高约 2000 token/秒，称比最快 GPU 服务商快 6 倍。",
+        "source": "Cerebras",
+        "url": "https://www.cerebras.ai/blog/inkling-2"
+      },
+      {
+        "title": "Unity Spark：AI 引擎进入封闭测试",
+        "summary": "Unity 的 AI 游戏引擎 Unity Spark 已开启邀请制封闭测试，早期上手报道称它可加速原型与内容迭代，但功能范围与生产可用性尚未公开。",
+        "source": "GameDev.net / GameFromScratch",
+        "url": "https://gamedev.net/news/7538-unity-spark-hands-on/"
+      },
+      {
+        "title": "Unity 推 AI 代理自动化 3D 数据准备",
+        "summary": "Unity 官方介绍基于 Asset Transformer、Asset Manager 与 Pipeline Automation 的四个工作流，用 AI 代理自动完成常见 3D 资产整理与流转。",
+        "source": "GameDev.net / Unity",
+        "url": "https://gamedev.net/news/7725-automate-3d-data-prep-with-ai-agents-and-pipelines-four-workflows-from-unity/"
+      }
+    ]
+  }
 ]
