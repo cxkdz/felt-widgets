@@ -11,7 +11,7 @@
       "W 键按相机朝向前进"
     ],
     "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-13T08:02:50+08:00"
+    "updated": "2026-12-14T08:03:02+08:00"
   },
   {
     "id": "test",
@@ -29,54 +29,48 @@
       "Clamp 限制俯仰角",
       "WASD 改为按相机朝向"
     ],
-    "updated": "2026-12-13T08:02:50+08:00"
+    "updated": "2026-12-14T08:03:02+08:00"
   },
   {
     "id": "news",
     "title": "热点资讯",
-    "updated": "2026-12-13T08:02:50+08:00",
+    "updated": "2026-12-14T08:03:02+08:00",
     "items": [
       {
-        "title": "Anthropic 上调两项灾难风险评级",
-        "summary": "Anthropic 更新 8 月风险报告：错位风险仍为“低”但上升，自动化 AI 研发风险由“低”改为“不确定”，并推迟下一代前沿模型预训练至 1 月。",
-        "source": "Anthropic",
-        "url": "https://anthropic.com/news/risk-report-updates"
+        "title": "GPT-6.3 Astra 发布，可连续工作一天",
+        "summary": "OpenAI 推出 GPT-6.3 Astra，新增可持续处理单一问题超 24 小时的“持久模式”，并能直接理解音频和视频；API 价格不变，内部安全框架仍评为网络安全“Critical”。",
+        "source": "Business Standard（路透）",
+        "url": "https://www.business-standard.com/technology/tech-news/openai-launches-gpt-6-3-astra-with-ability-to-work-autonomously-for-a-day-126121300183_1.html"
       },
       {
-        "title": "Anthropic 论文：219 种情景均加速",
-        "summary": "Anthropic 站点发布的经济模型研究显示，所有 219 个模拟情景中未来两年 AI 进步都快于 2026 年，多数在 2028 年底前达到可能超越顶尖人类专家的水平；作者称数字不确定。",
+        "title": "OpenAI 发布扩展黎曼猜想证明稿",
+        "summary": "OpenAI 新放出 12 篇数学手稿，其中约 150 页的扩展黎曼猜想证明依赖两篇 AI 生成长文；MIT 数学家用 Lean 验证通过，但仍需人类理解与审查。",
         "source": "The Decoder",
-        "url": "https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029/"
+        "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/"
       },
       {
-        "title": "加州新行政令：紧急关停与 RSI 上限",
-        "summary": "纽森 12 月 11 日签署行政令，要求州机构为递归自我改进设限、制定紧急关停规程并升级抗 AI/量子的加密标准，为立法做准备。",
-        "source": "加州州长办公室",
-        "url": "https://gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/"
-      },
-      {
-        "title": "Zyphra 开源扩散式 MoE 编码模型",
-        "summary": "ZAYA1.5-8B-Diffusion 总参数 8.8B、激活 1.3B，同一模型一次前向完成起草与验证，解码最高快 2.1 倍，SWE-bench Verified 61.1%（厂商自测）。",
+        "title": "Cloudflare 开源决策模型 Clef 2",
+        "summary": "基于 Qwen4 MoE 的 Apache 2.0 开源模型，直接输出概率而非文本，单次最多 32 张图；在自家 12 项基准中 9 项领先（自报）。",
         "source": "MarkTechPost",
-        "url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/"
+        "url": "https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/"
       },
       {
-        "title": "Inkling 2 Small 上线 Cerebras",
-        "summary": "Thinking Machines Lab 的 594B（激活 17B）开源多模态推理模型在 Cerebras 云上限时预览，最高约 2000 token/秒，称比最快 GPU 服务商快 6 倍。",
-        "source": "Cerebras",
-        "url": "https://www.cerebras.ai/blog/inkling-2"
+        "title": "小游戏能让 AI 黑客“分心”",
+        "summary": "安全公司 Tracebit 在攻击路径中放入俄罗斯方块等游戏，Qwen 3.8 Max 120 分钟里玩了 104 分钟 NetHack；整体目标完成数降 21%、耗时翻倍。",
+        "source": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
       },
       {
-        "title": "Unity Spark：AI 引擎进入封闭测试",
-        "summary": "Unity 的 AI 游戏引擎 Unity Spark 已开启邀请制封闭测试，早期上手报道称它可加速原型与内容迭代，但功能范围与生产可用性尚未公开。",
-        "source": "GameDev.net / GameFromScratch",
-        "url": "https://gamedev.net/news/7538-unity-spark-hands-on/"
+        "title": "英国 AISI 发布前沿 AI 安全指南草案",
+        "summary": "三份草案涵盖内部高风险使用监控、AI 研发自动化透明度和风险文档化，要求可检验的安全论证与独立评审；仍为讨论稿。",
+        "source": "The Decoder",
+        "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/"
       },
       {
-        "title": "Unity 推 AI 代理自动化 3D 数据准备",
-        "summary": "Unity 官方介绍基于 Asset Transformer、Asset Manager 与 Pipeline Automation 的四个工作流，用 AI 代理自动完成常见 3D 资产整理与流转。",
-        "source": "GameDev.net / Unity",
-        "url": "https://gamedev.net/news/7725-automate-3d-data-prep-with-ai-agents-and-pipelines-four-workflows-from-unity/"
+        "title": "Unity 6.7 LTS 发布，通向 Unity 7",
+        "summary": "Unity 6 系列收官版提供两年支持，带来 Surface Cache GI 实时全局光照、神经纹理压缩、Project Auditor 迁移检查和 Steam 构建配置；Unity 7 预计 2027 年初到来。",
+        "source": "Unity 官方博客",
+        "url": "https://unity.com/blog/unity-6.7-lts-is-now-available"
       }
     ]
   }
