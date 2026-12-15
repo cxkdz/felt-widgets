@@ -1,77 +1,77 @@
 [
-  {
-    "id": "hark-unity",
-    "title": "Unity · 实战任务",
-    "value": "2/20",
-    "sub": "第三人称相机跟随",
-    "items": [
-      "相机平滑跟随，无抖动",
-      "鼠标可绕玩家环绕一圈",
-      "俯仰角限制约 -30°~70°",
-      "W 键按相机朝向前进"
-    ],
-    "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
-    "updated": "2026-12-14T08:03:02+08:00"
-  },
-  {
-    "id": "test",
-    "title": "连接测试",
-    "value": "已连接",
-    "updated": "2026-11-20T22:27:00+08:00"
-  },
-  {
-    "id": "hark-today",
-    "title": "今日任务",
-    "value": "实战任务 2",
-    "sub": "做完 5 题再切到第 2 天变体题",
-    "items": [
-      "LateUpdate 里写相机跟随",
-      "Clamp 限制俯仰角",
-      "WASD 改为按相机朝向"
-    ],
-    "updated": "2026-12-14T08:03:02+08:00"
-  },
-  {
-    "id": "news",
-    "title": "热点资讯",
-    "updated": "2026-12-14T08:03:02+08:00",
-    "items": [
-      {
-        "title": "GPT-6.3 Astra 发布，可连续工作一天",
-        "summary": "OpenAI 推出 GPT-6.3 Astra，新增可持续处理单一问题超 24 小时的“持久模式”，并能直接理解音频和视频；API 价格不变，内部安全框架仍评为网络安全“Critical”。",
-        "source": "Business Standard（路透）",
-        "url": "https://www.business-standard.com/technology/tech-news/openai-launches-gpt-6-3-astra-with-ability-to-work-autonomously-for-a-day-126121300183_1.html"
-      },
-      {
-        "title": "OpenAI 发布扩展黎曼猜想证明稿",
-        "summary": "OpenAI 新放出 12 篇数学手稿，其中约 150 页的扩展黎曼猜想证明依赖两篇 AI 生成长文；MIT 数学家用 Lean 验证通过，但仍需人类理解与审查。",
-        "source": "The Decoder",
-        "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/"
-      },
-      {
-        "title": "Cloudflare 开源决策模型 Clef 2",
-        "summary": "基于 Qwen4 MoE 的 Apache 2.0 开源模型，直接输出概率而非文本，单次最多 32 张图；在自家 12 项基准中 9 项领先（自报）。",
-        "source": "MarkTechPost",
-        "url": "https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/"
-      },
-      {
-        "title": "小游戏能让 AI 黑客“分心”",
-        "summary": "安全公司 Tracebit 在攻击路径中放入俄罗斯方块等游戏，Qwen 3.8 Max 120 分钟里玩了 104 分钟 NetHack；整体目标完成数降 21%、耗时翻倍。",
-        "source": "The Verge",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
-      },
-      {
-        "title": "英国 AISI 发布前沿 AI 安全指南草案",
-        "summary": "三份草案涵盖内部高风险使用监控、AI 研发自动化透明度和风险文档化，要求可检验的安全论证与独立评审；仍为讨论稿。",
-        "source": "The Decoder",
-        "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/"
-      },
-      {
-        "title": "Unity 6.7 LTS 发布，通向 Unity 7",
-        "summary": "Unity 6 系列收官版提供两年支持，带来 Surface Cache GI 实时全局光照、神经纹理压缩、Project Auditor 迁移检查和 Steam 构建配置；Unity 7 预计 2027 年初到来。",
-        "source": "Unity 官方博客",
-        "url": "https://unity.com/blog/unity-6.7-lts-is-now-available"
-      }
-    ]
-  }
+ {
+  "id": "hark-unity",
+  "title": "Unity · 实战任务",
+  "value": "2/20",
+  "sub": "第三人称相机跟随",
+  "items": [
+   "相机平滑跟随，无抖动",
+   "鼠标可绕玩家环绕一圈",
+   "俯仰角限制约 -30°~70°",
+   "W 键按相机朝向前进"
+  ],
+  "link": "https://leetcode.cn/problems/pacific-atlantic-water-flow/",
+  "updated": "2026-12-15T08:02:51+08:00"
+ },
+ {
+  "id": "test",
+  "title": "连接测试",
+  "value": "已连接",
+  "updated": "2026-11-20T22:27:00+08:00"
+ },
+ {
+  "id": "hark-today",
+  "title": "今日任务",
+  "value": "实战任务 2",
+  "sub": "做完 5 题再切到第 2 天变体题",
+  "items": [
+   "LateUpdate 里写相机跟随",
+   "Clamp 限制俯仰角",
+   "WASD 改为按相机朝向"
+  ],
+  "updated": "2026-12-15T08:02:51+08:00"
+ },
+ {
+  "id": "news",
+  "title": "热点资讯",
+  "updated": "2026-12-15T08:02:51+08:00",
+  "items": [
+   {
+    "title": "DeepSeek V4.1-Flash-1214 发布",
+    "summary": "DeepSeek 更新开源 Flash 模型（MIT 许可），新增并行工具调用与更强的电脑操作能力，Terminal-Bench 4.1 从 39.2 升至 61.1，API 价格不变，但仍落后于西方顶尖闭源模型。",
+    "source": "The Decoder",
+    "url": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/"
+   },
+   {
+    "title": "Unity 7 公测版（Preview）开放",
+    "summary": "Unity 官方于 12 月 14 日启动 Unity 7 Beta（7000.0.0b1），之后将尽量每周发布测试构建，用于在正式发布前收集反馈、修复问题。",
+    "source": "Unity Discussions",
+    "url": "https://discussions.unity.com/t/unity-7-beta-preview-is-now-available/1743981"
+   },
+   {
+    "title": "商汤发布日日新 6.9 Flash",
+    "summary": "SenseNova 6.9 Flash 主打三维场景构建与代码生成视频，称在部分评测中超过约 3T 参数旗舰；API 定价输入 1 元、输出 4 元/百万 Token，并适配多种国产芯片。",
+    "source": "商汤科技",
+    "url": "https://sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902"
+   },
+   {
+    "title": "MiniMax 推出 M4 Highspeed",
+    "summary": "MiniMax 上线 M4 高速档并开放 API，官方称输出速度 200+ TPS、约为 M4 的 2–3 倍，价格为 M4 的两倍；速度与“同等智能”目前仅为官方口径。",
+    "source": "AREX Research",
+    "url": "https://www.arex-research.com/articles/167eb6ce-e86f-44c2-97bc-075db877f4b1"
+   },
+   {
+    "title": "字节发布 3D 生成模型 Seed3D 3.0",
+    "summary": "字节跳动官宣 Seed3D 3.0，支持最高 4K 几何、8K 纹理分辨率，并新增多视图参考生成和部件级精修，更贴合实际制作流程（对 3D 美术管线有参考价值）。",
+    "source": "凤凰网/每日经济新闻",
+    "url": "https://news.ifeng.com/c/8yr9GNaKns4"
+   },
+   {
+    "title": "EY 调查：99% 用 AI 智能体的企业遇险情",
+    "summary": "EY 与 Oxford Economics 调查 1,754 位高管：99% 使用 AI 智能体的企业过去一年至少出现一次需人工介入的问题或险情，仅 6% 建立了“智能体控制链”。",
+    "source": "AI Weekly（转述 Fortune）",
+    "url": "https://aiweekly.co/ai-news-today/edition/2026-12-14"
+   }
+  ]
+ }
 ]
